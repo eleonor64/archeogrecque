@@ -94,7 +94,8 @@ v3.8 : en-tête des fiches centré, tampon apposé par-dessus (encre sur fond tr
     plus aucun émoji à l'écran (Run compris) : icônes SVG au trait (dé, boussole, étincelle, cadeau, marteau, lampe…) ;
     textures rognées au bord des cartes (le dither de la carte Succès débordait) ; « Autres modes » rangés en trois
     groupes (Réviser / Commenter une œuvre / Explorer), boutons à icône et sous-titre, deux colonnes sur ordinateur.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (121 tests).
+v3.8.1 : Accueil mobile — les nombres à deux chiffres des pastilles ne se coupent plus (« 27 » s'affichait « 2 » sur « 7 »).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (122 tests).
 -->
 <html lang="fr">
 <head>
@@ -1122,7 +1123,7 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 .content-stats div{border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .content-stats strong{font-family:var(--font-serif);font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.1}
 .content-stats span{font-size:.78rem;color:var(--text-muted)}
-.hero-title{margin:10px 0 14px;font-size:1.8rem;line-height:1.08;letter-spacing:-.01em}.hero-title .ht-sub{display:block;margin-top:5px;font-size:1.02rem;font-weight:500;font-style:italic;line-height:1.3;letter-spacing:0;color:var(--text-muted)}.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.hero-stat{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elevated)}.hero-stat .ico{flex:0 0 auto;width:18px;height:18px;color:var(--terra-text);stroke-width:1.6}.hero-stat strong{font-family:var(--font-serif);font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums}.hero-stat span{font-size:.8rem;line-height:1.2;color:var(--text-muted)}.om-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 2px;font-weight:700;font-size:.95rem;border-top:1px solid var(--border)}.om-sum::-webkit-details-marker{display:none}.om-chev{width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.3,1.4,.5,1)}details[open]>.om-sum .om-chev{transform:translateY(2px) rotate(-135deg)}@media (prefers-reduced-motion: reduce){.om-chev{transition:none}}.tone-d{position:relative;isolation:isolate;overflow:clip;--tone-d:var(--tone-hero)}.tone-d>.badge-terracotta,.tone-d>.badge:not([class*="badge-"]){background:var(--bg-elevated)}.tone-d::before{content:"";position:absolute;top:0;right:0;width:240px;height:170px;max-width:70%;background:var(--tone-d) no-repeat top right/240px 170px;pointer-events:none;z-index:-1;border-top-right-radius:inherit}
+.hero-title{margin:10px 0 14px;font-size:1.8rem;line-height:1.08;letter-spacing:-.01em}.hero-title .ht-sub{display:block;margin-top:5px;font-size:1.02rem;font-weight:500;font-style:italic;line-height:1.3;letter-spacing:0;color:var(--text-muted)}.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.hero-stat{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elevated)}.hero-stat .ico{flex:0 0 auto;width:18px;height:18px;color:var(--terra-text);stroke-width:1.6}.hero-stat:last-child:nth-child(odd){grid-column:1/-1}.hero-stat strong{flex:none;white-space:nowrap;font-family:var(--font-serif);font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums}.hero-stat span{font-size:.8rem;line-height:1.2;color:var(--text-muted)}.om-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 2px;font-weight:700;font-size:.95rem;border-top:1px solid var(--border)}.om-sum::-webkit-details-marker{display:none}.om-chev{width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.3,1.4,.5,1)}details[open]>.om-sum .om-chev{transform:translateY(2px) rotate(-135deg)}@media (prefers-reduced-motion: reduce){.om-chev{transition:none}}.tone-d{position:relative;isolation:isolate;overflow:clip;--tone-d:var(--tone-hero)}.tone-d>.badge-terracotta,.tone-d>.badge:not([class*="badge-"]){background:var(--bg-elevated)}.tone-d::before{content:"";position:absolute;top:0;right:0;width:240px;height:170px;max-width:70%;background:var(--tone-d) no-repeat top right/240px 170px;pointer-events:none;z-index:-1;border-top-right-radius:inherit}
 .tone-d.per-archaique{--tone-d:var(--tone-d-arch,var(--tone-hero))}.tone-d.per-classique{--tone-d:var(--tone-d-clas,none)}.tone-d.per-hellenistique,.tone-d.card-gold{--tone-d:var(--tone-d-hell,none)}
 .next-step,.tone-ht{position:relative;isolation:isolate;overflow:hidden}.next-step::after,.tone-ht::after{content:"";position:absolute;inset:0;background:var(--tone-cta) no-repeat right center/220px 96px;pointer-events:none;z-index:-1}
 .stamp:not(.swipe-stamp){-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-size:120px 120px;mask-size:120px 120px}
@@ -3963,7 +3964,7 @@ const TONE_CTA_INK = "rgba(58,20,6,.34)"; // encre sombre sur le bouton terre cu
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "3.8", APP_CACHE = "agora-v4.0";
+const APP_VERSION = "3.8.1", APP_CACHE = "agora-v4.1";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -8765,6 +8766,14 @@ function runSelfTests() {
       p.remove();
       const ov = getComputedStyle(m.querySelector(".tone-d")).overflow;
       return (home.length === 0 && conv && /clip|hidden/.test(ov)) || `émojis restants : ${home.join(" | ")} ; conversion ${conv} ; overflow ${ov}`;
+    });
+    t("P12.8 Accueil mobile : les nombres à deux chiffres des pastilles (série, cartes, jours avant l'examen) restent sur une ligne", () => {
+      const m = document.getElementById("app-main"), prev = appState.settings.examDate;
+      const d = new Date(); d.setDate(d.getDate() + 27); appState.settings.examDate = d.toISOString().slice(0, 10);
+      navigateTo("accueil");
+      const bad = [...m.querySelectorAll(".hero-stat strong")].filter(s => { const lh = parseFloat(getComputedStyle(s).lineHeight) || s.getBoundingClientRect().height; return s.getBoundingClientRect().height > lh * 1.5 || getComputedStyle(s).whiteSpace !== "nowrap"; }).map(s => s.textContent);
+      appState.settings.examDate = prev; navigateTo("accueil");
+      return bad.length === 0 || "nombres coupés : " + bad.join(", ");
     });
     t("P11.9 Run plus vivant : dégât (cœur + carte + bord rouge + −N), gains (+N échelonnés), salles qui éclosent, butin, nouvel acte ; tout ≤ 400 ms", () => {
       const m = document.getElementById("app-main"), saved = appState.activeRun, prevJ = runJuicePrev;
