@@ -53,8 +53,9 @@ v3.3 (P8) : schéma d'appui ouvert d'office dans les questions (légendes toujou
 v3.4 (P9) : iPhone (appli installée) — l'en-tête reste collé en haut (overflow-x:clip au lieu de hidden, qui cassait le sticky),
     plus rien ne défile flouté sous la barre d'état ; marge sous la barre d'état pour le logo. Flamme de la série redessinée, même taille (18 px) et même trait que l'icône des réglages ; pastille de série à la hauteur du bouton (44 px).
     Run : aperçu de la carte de l'Acte I dès l'écran de départ (la carte n'apparaissait qu'après le choix d'une relique) ;
-    icônes au trait à la place de ▶ / 🔒. Mini-jeux : liste numérotée 01–07, icône, titre et sous-titre, alignés à gauche.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (95 tests).
+    icônes au trait à la place de ▶ / 🔒. Barre d'état iPhone en « default » (et non plus « black-translucent ») : la page
+    commence sous l'heure, plus d'effet de flou d'iOS sur le logo et l'en-tête dans l'appli installée. Mini-jeux : liste numérotée 01–07, icône, titre et sous-titre, alignés à gauche.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (96 tests).
 -->
 <html lang="fr">
 <head>
@@ -65,7 +66,7 @@ Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (95 tests).
 <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Agora">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -6726,6 +6727,11 @@ function runSelfTests() {
       const ok = btns.length === 7 && btns.every(b => b.querySelector(".mg-num") && b.querySelector("svg.ico") && b.querySelector(".mg-title") && b.querySelector(".mg-sub") && !/\p{Extended_Pictographic}/u.test(b.textContent));
       trainingSession = saved;
       return ok || btns.length + " boutons";
+    });
+    t("P9.4 iPhone (appli installée) : barre d'état opaque (default), plus de contenu flouté sous l'heure ; couleur = theme-color", () => {
+      const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      const tc = Array.from(document.querySelectorAll('meta[name="theme-color"]')).map(m => m.content);
+      return (sb && sb.content === "default" && tc.includes("#FDFDF6") && tc.includes("#161616")) || "status-bar " + (sb && sb.content);
     });
     t("P2.21/23 SVG : tholos d'Épidaure = 26 colonnes extérieures, Érechthéion = 6 cariatides", () => {
       const th = SVG_DIAGRAMS.find(d => d.id === "svg_plan_tholos").render();
