@@ -90,7 +90,11 @@ v3.7 (P12) : onglet Run qui ne s'ouvrait plus (état du Run restauré sans ses S
     3 indices progressifs, datation à justifier, 2-3 parallèles à choisir parmi les œuvres du cours, problématique et plan
     détaillé → œuvre révélée, parallèles attendus, plan modèle en 3 parties, piège à éviter, grille de 6 critères.
     Correctif de contenu : la formule 6 × 13 est celle du temple de Zeus à Olympie (l'Héraion compte 6 × 16).
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (120 tests).
+v3.8 : en-tête des fiches centré, tampon apposé par-dessus (encre sur fond translucide, plus de marge réservée) ;
+    plus aucun émoji à l'écran (Run compris) : icônes SVG au trait (dé, boussole, étincelle, cadeau, marteau, lampe…) ;
+    textures rognées au bord des cartes (le dither de la carte Succès débordait) ; « Autres modes » rangés en trois
+    groupes (Réviser / Commenter une œuvre / Explorer), boutons à icône et sous-titre, deux colonnes sur ordinateur.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (121 tests).
 -->
 <html lang="fr">
 <head>
@@ -1070,7 +1074,7 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 .succ-seal .ico{width:20px;height:20px}
 
 .fiche::before{content:"";position:absolute;top:-1px;left:50%;width:24px;height:12px;margin-left:-12px;border:1px solid var(--border);border-top:0;border-radius:0 0 12px 12px;background:var(--bg)}
-.fiche-head{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.fiche-head{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:4px 12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .fiche-head>span{white-space:nowrap}
 .fiche-head .fh-inv{color:var(--text)}
 .fiche-head .badge{border:0;padding:0;min-height:0;font-size:inherit;letter-spacing:inherit;color:inherit}
@@ -1093,7 +1097,10 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 .stamp.double{border:4px double currentColor;padding:4px 9px;--rot:3deg;letter-spacing:.06em}
 .stamp.dated{--rot:3deg;padding:0;display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.15}.stamp.dated small{display:block;padding:2px 8px 1px;border-bottom:1.5px solid currentColor;font-size:.5rem;letter-spacing:.08em}.stamp.dated b{display:block;padding:3px 8px 2px;font-size:.72rem;font-weight:800;letter-spacing:.06em}
 .stamp.round{--rot:-12deg;top:6px;right:8px;width:74px;height:74px;padding:0;border-radius:50%;border:2px solid currentColor;box-shadow:inset 0 0 0 3px var(--bg-elevated),inset 0 0 0 4px currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.1;font-size:.6rem;letter-spacing:.06em}
-.stamp.round small{font-size:.5rem;letter-spacing:.16em;font-weight:700}.stamp.round b{font-size:.54rem;letter-spacing:.02em;max-width:64px}.fiche>.stamp:not(.swipe-stamp):not(.round){top:12px;right:12px}.fiche:has(>.stamp:not(.swipe-stamp)) .fiche-head{padding-right:108px}.fiche:has(>.stamp.round) .fiche-head{padding-right:84px;min-height:64px}
+.stamp.round small{font-size:.5rem;letter-spacing:.16em;font-weight:700}.stamp.round b{font-size:.54rem;letter-spacing:.02em;max-width:64px}.fiche>.stamp:not(.swipe-stamp):not(.round){top:6px;right:10px}
+/* v3.8 : le tampon est apposé sur l'en-tête (encre sans fond, l'en-tête reste centré dessous) */
+.fiche>.stamp:not(.swipe-stamp){background:color-mix(in srgb,var(--bg-elevated) 86%,transparent)}
+.fiche>.stamp.round{top:8px;right:8px;width:66px;height:66px;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px currentColor}
 .stamp.round b{font-weight:800}
 .stamp.just{animation:ag-stamp 180ms cubic-bezier(.2,.9,.3,1) both}
 @keyframes ag-stamp{from{opacity:0;transform:scale(1.35) rotate(calc(var(--rot,-4deg) - 8deg))}70%{opacity:1;transform:scale(.96) rotate(var(--rot,-4deg))}to{opacity:1;transform:scale(1) rotate(var(--rot,-4deg))}}
@@ -1115,7 +1122,7 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 .content-stats div{border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .content-stats strong{font-family:var(--font-serif);font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.1}
 .content-stats span{font-size:.78rem;color:var(--text-muted)}
-.hero-title{margin:10px 0 14px;font-size:1.8rem;line-height:1.08;letter-spacing:-.01em}.hero-title .ht-sub{display:block;margin-top:5px;font-size:1.02rem;font-weight:500;font-style:italic;line-height:1.3;letter-spacing:0;color:var(--text-muted)}.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.hero-stat{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elevated)}.hero-stat .ico{flex:0 0 auto;width:18px;height:18px;color:var(--terra-text);stroke-width:1.6}.hero-stat strong{font-family:var(--font-serif);font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums}.hero-stat span{font-size:.8rem;line-height:1.2;color:var(--text-muted)}.om-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 2px;font-weight:700;font-size:.95rem;border-top:1px solid var(--border)}.om-sum::-webkit-details-marker{display:none}.om-chev{width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.3,1.4,.5,1)}details[open]>.om-sum .om-chev{transform:translateY(2px) rotate(-135deg)}@media (prefers-reduced-motion: reduce){.om-chev{transition:none}}.tone-d{position:relative;isolation:isolate;--tone-d:var(--tone-hero)}.tone-d>.badge-terracotta,.tone-d>.badge:not([class*="badge-"]){background:var(--bg-elevated)}.tone-d::before{content:"";position:absolute;top:0;right:0;width:240px;height:170px;max-width:70%;background:var(--tone-d) no-repeat top right/240px 170px;pointer-events:none;z-index:-1;border-top-right-radius:inherit}
+.hero-title{margin:10px 0 14px;font-size:1.8rem;line-height:1.08;letter-spacing:-.01em}.hero-title .ht-sub{display:block;margin-top:5px;font-size:1.02rem;font-weight:500;font-style:italic;line-height:1.3;letter-spacing:0;color:var(--text-muted)}.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.hero-stat{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elevated)}.hero-stat .ico{flex:0 0 auto;width:18px;height:18px;color:var(--terra-text);stroke-width:1.6}.hero-stat strong{font-family:var(--font-serif);font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums}.hero-stat span{font-size:.8rem;line-height:1.2;color:var(--text-muted)}.om-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 2px;font-weight:700;font-size:.95rem;border-top:1px solid var(--border)}.om-sum::-webkit-details-marker{display:none}.om-chev{width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.3,1.4,.5,1)}details[open]>.om-sum .om-chev{transform:translateY(2px) rotate(-135deg)}@media (prefers-reduced-motion: reduce){.om-chev{transition:none}}.tone-d{position:relative;isolation:isolate;overflow:clip;--tone-d:var(--tone-hero)}.tone-d>.badge-terracotta,.tone-d>.badge:not([class*="badge-"]){background:var(--bg-elevated)}.tone-d::before{content:"";position:absolute;top:0;right:0;width:240px;height:170px;max-width:70%;background:var(--tone-d) no-repeat top right/240px 170px;pointer-events:none;z-index:-1;border-top-right-radius:inherit}
 .tone-d.per-archaique{--tone-d:var(--tone-d-arch,var(--tone-hero))}.tone-d.per-classique{--tone-d:var(--tone-d-clas,none)}.tone-d.per-hellenistique,.tone-d.card-gold{--tone-d:var(--tone-d-hell,none)}
 .next-step,.tone-ht{position:relative;isolation:isolate;overflow:hidden}.next-step::after,.tone-ht::after{content:"";position:absolute;inset:0;background:var(--tone-cta) no-repeat right center/220px 96px;pointer-events:none;z-index:-1}
 .stamp:not(.swipe-stamp){-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-size:120px 120px;mask-size:120px 120px}
@@ -1137,6 +1144,12 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 .in-part{margin-bottom:10px}.in-pt{margin:8px 0 2px;font-weight:800}.in-st{margin:4px 0 0 8px;font-weight:700;font-size:.92rem}
 .in-ul{margin:2px 0 0;padding-left:28px;font-size:.9rem}
 @media (prefers-reduced-motion: reduce){.in-hint,.in-refs .pill.nudge{animation:none}.in-ref-h::after{transition:none}}
+.om-groups{display:grid;grid-template-columns:1fr;gap:6px;margin-top:4px}
+.om-h{margin:10px 0 0;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.om-btn{justify-content:flex-start;text-align:left;gap:12px;min-height:56px;padding:8px 14px;font-weight:700}
+.om-btn>.ico{flex:none;width:22px;height:22px;color:var(--terra-text)}
+.om-t{display:flex;flex-direction:column;gap:1px;line-height:1.2}.om-t small{font-weight:500;font-size:.8rem;color:var(--text-muted)}
+@media (min-width:700px){.om-groups{grid-template-columns:1fr 1fr;column-gap:10px}.om-h{grid-column:1/-1}}
 .hud-stat{position:relative}
 .hud-stat.hit{animation:rj-shake 280ms cubic-bezier(.3,.7,.4,1),rj-flash 300ms ease-out}
 .hud-stat.heal{animation:rj-pop 260ms cubic-bezier(.3,1.6,.5,1),rj-flash-ok 300ms ease-out}
@@ -3687,6 +3700,7 @@ function navigateTo(view) {
   else if (view === "entrainement") renderEntrainement(main);
   else if (view === "run") renderRun(main);
   else if (view === "progres") renderProgres(main);
+  iconize(main); // v3.8 : conversion immédiate (l'observateur couvre les rendus partiels)
   main.scrollTop = 0;
   window.scrollTo(0, 0);
 }
@@ -3949,7 +3963,7 @@ const TONE_CTA_INK = "rgba(58,20,6,.34)"; // encre sombre sur le bouton terre cu
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "3.7", APP_CACHE = "agora-v3.9";
+const APP_VERSION = "3.8", APP_CACHE = "agora-v4.0";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -3995,16 +4009,19 @@ function renderAccueil(main) {
       </button>
       <details class="other-modes" style="margin-top:12px;">
         <summary class="om-sum">Autres modes<span class="om-chev" aria-hidden="true"></span></summary>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-          <button type="button" class="btn btn-blue btn-block" id="home-daily">📅 Session du jour (${dailySessionSize()} questions)</button>
-          <button type="button" class="btn btn-blue btn-block" id="home-quick-5min">⚡ Session rapide (10 questions)</button>
-          <button type="button" class="btn btn-blue btn-block" id="home-blind">🎲 Révision à l'aveugle (tout le programme)</button>
-          <button type="button" class="btn btn-block" id="home-atelier">✍️ Atelier commentaire (fiche, intro, plan)</button>
-          <button type="button" class="btn btn-block" id="home-inconnu">🧭 Œuvre inconnue (plan par parallèles)</button>
-          <button type="button" class="btn btn-gold btn-block" id="home-sujet-type">⏱️ Sujet type contrôle terminal</button>
-          <button type="button" class="btn btn-block" id="home-go-cours">📖 Ouvrir les fiches de cours</button>
-          <button type="button" class="btn btn-block" id="home-go-minigames">🧩 Mini-jeux commentaire d'œuvre</button>
-          <button type="button" class="btn btn-block" id="home-run-cta">${run ? `⚔️ Reprendre le Run (Acte ${run.acte} · Étape ${run.etape}/6)` : `🏛️ Run roguelite (bonus)`}</button>
+        <div class="om-groups">
+          <p class="om-h">Réviser</p>
+          <button type="button" class="btn btn-block om-btn" id="home-daily">${svgIcon("calendar")}<span class="om-t">Session du jour<small>${dailySessionSize()} questions, cartes dues d'abord</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-quick-5min">${svgIcon("bolt")}<span class="om-t">Session rapide<small>10 questions, environ 5 minutes</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-blind">${svgIcon("dice")}<span class="om-t">Révision à l'aveugle<small>15 questions de tout le programme</small></span></button>
+          <p class="om-h">Commenter une œuvre</p>
+          <button type="button" class="btn btn-block om-btn" id="home-atelier">${svgIcon("pen")}<span class="om-t">Atelier commentaire<small>fiche, introduction, plan</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-inconnu">${svgIcon("compass")}<span class="om-t">Œuvre inconnue<small>dater, comparer, bâtir un plan</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-sujet-type">${svgIcon("timer")}<span class="om-t">Sujet type contrôle terminal<small>œuvre tirée au sort, 40 minutes</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-go-minigames">${svgIcon("puzzle")}<span class="om-t">Mini-jeux commentaire<small>plan, fiche, comparaison, image</small></span></button>
+          <p class="om-h">Explorer</p>
+          <button type="button" class="btn btn-block om-btn" id="home-go-cours">${svgIcon("book")}<span class="om-t">Fiches de cours<small>par séance, avec schémas et photos</small></span></button>
+          <button type="button" class="btn btn-block om-btn" id="home-run-cta">${svgIcon(run ? "swords" : "temple")}<span class="om-t">${run ? "Reprendre le Run" : "Run roguelite"}<small>${run ? `Acte ${run.acte} · étape ${run.etape} sur 6` : "révision en expédition, en bonus"}</small></span></button>
         </div>
       </details>
     </div>
@@ -8259,12 +8276,12 @@ function runSelfTests() {
       const exam = document.getElementById("tr-exam").classList.contains("btn-gold") && document.getElementById("tr-recall").classList.contains("btn-blue");
       return (a.querySelectorAll(".btn-primary").length === 1 && e === 1 && exam) || ("accueil " + a.querySelectorAll(".btn-primary").length + ", entraînement " + e);
     });
-    t("P6.14 Icônes SVG au trait dans la nav, l'en-tête et les boutons ; émojis gardés dans le Run", () => {
+    t("P6.14 Icônes SVG au trait dans la nav, l'en-tête et les boutons ; Run converti aussi (v3.8)", () => {
       const navOk = Array.from(document.querySelectorAll(".nav-icon")).every(n => n.querySelector("svg.ico[stroke-width='1.5']") && !/\p{Extended_Pictographic}/u.test(n.textContent));
       const b = document.createElement("div"); b.innerHTML = '<button class="btn">🎓 Examen</button>'; iconize(b);
       const replaced = !!b.querySelector("svg.ico") && !/🎓/.test(b.textContent);
       navigateTo("run"); const r = document.createElement("button"); r.className = "btn"; r.textContent = "❤️ 3"; document.getElementById("app-main").appendChild(r); iconize(r);
-      const kept = r.textContent.includes("❤️");
+      const kept = !r.textContent.includes("❤") && !!r.querySelector("svg.ico");
       navigateTo("accueil");
       const hdr = !!document.querySelector("#btn-open-settings svg.ico");
       return (navOk && replaced && kept && hdr) || [navOk, replaced, kept, hdr].map(Number).join("");
@@ -8617,7 +8634,7 @@ function runSelfTests() {
       const reduced = /prefers-reduced-motion: reduce\)\{\.fiche\.thump,\.option-btn\.correct\.just,\.option-btn\.wrong\.just,\.combo-chip\.just,\.meter-fill\.grow\{animation:none !important\}/.test(css);
       return (miss.length === 0 && reduced) || `manque ${miss.join(", ")} ; réduit ${reduced}`;
     });
-    t("P11.6 Mobile : tampons posés dans la carte (rien de rogné, rien sur l'en-tête) ; Accueil = titre + sous-titre sur sa ligne, pluriels justes", () => {
+    t("P11.6 Mobile : tampons posés dans la carte (rien de rogné), apposés sur l'en-tête centré ; Accueil = titre + sous-titre sur sa ligne, pluriels justes", () => {
       const m = document.getElementById("app-main");
       startTrainingSession({ mode: "daily", label: "test", questions: QUESTION_BANK.slice(40, 44) });
       navigateTo("entrainement");
@@ -8628,8 +8645,9 @@ function runSelfTests() {
         m.querySelector(`[data-opt="${it.correctIndex}"]`).click();
         const st = m.querySelector(".stamp"); st.classList.remove("just");
         const a = st.getBoundingClientRect(), c = m.querySelector(".fiche").getBoundingClientRect();
-        const hit = [...m.querySelectorAll(".fiche-head span")].some(x => { const b = x.getBoundingClientRect(); return !(b.right <= a.left || b.left >= a.right || b.bottom <= a.top || b.top >= a.bottom); });
-        if (a.top < c.top - 1 || a.right > c.right + 1 || hit) bad.push(st.className);
+        const hd = m.querySelector(".fiche-head"), hb = hd.getBoundingClientRect();
+        const onHead = !(hb.bottom <= a.top || hb.top >= a.bottom) && getComputedStyle(hd).justifyContent === "center";
+        if (a.top < c.top - 1 || a.right > c.right + 1 || !onHead) bad.push(st.className);
       }
       trainingSession = null; navigateTo("accueil");
       const h1 = m.querySelector(".hero-title"), sub = h1 && h1.querySelector(".ht-sub");
@@ -8735,6 +8753,18 @@ function runSelfTests() {
     t("P12.6 Contenu : la formule 6 × 13 est attribuée au temple de Zeus à Olympie, pas à l'Héraion", () => {
       const all = JSON.stringify(QUESTION_BANK) + JSON.stringify(OEUVRES_COMMENTAIRE);
       return (!/Héra à Olympie/.test(all) && /13 colonnes, comme au temple de Zeus à Olympie/.test(all)) || "attribution erronée encore présente";
+    });
+    t("P12.7 Plus d'émojis à l'écran : Accueil, Run et textes convertis en icônes SVG ; textures rognées au bord des cartes", () => {
+      const m = document.getElementById("app-main");
+      navigateTo("accueil");
+      const rx = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?/u;
+      const visible = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const out = []; while (w.nextNode()) { const t = w.currentNode; if (!t.parentElement.closest("textarea,option,svg,[data-keep-emoji]") && rx.test(t.nodeValue.replace(/[✓✗✕]/g, ""))) out.push(t.nodeValue.trim().slice(0, 30)); } return out; };
+      const home = visible(m);
+      const p = document.createElement("div"); p.innerHTML = "<p>💔 −1 Endurance ✨ 🎲 🧭 🏺</p>"; m.appendChild(p); iconize(p);
+      const conv = p.querySelectorAll("svg.ico").length === 5 && !rx.test(p.textContent);
+      p.remove();
+      const ov = getComputedStyle(m.querySelector(".tone-d")).overflow;
+      return (home.length === 0 && conv && /clip|hidden/.test(ov)) || `émojis restants : ${home.join(" | ")} ; conversion ${conv} ; overflow ${ov}`;
     });
     t("P11.9 Run plus vivant : dégât (cœur + carte + bord rouge + −N), gains (+N échelonnés), salles qui éclosent, butin, nouvel acte ; tout ≤ 400 ms", () => {
       const m = document.getElementById("app-main"), saved = appState.activeRun, prevJ = runJuicePrev;
@@ -8907,22 +8937,30 @@ const ICONS = {
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>',
   pick: '<path d="M14 10L4 20M5 7c4-3 9-3 13 1M17 4c3 4 3 9 0 13"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  mosaic: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'
+  mosaic: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  gift: '<rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z"/>',
+  hammer: '<path d="M14 6l4 4M11 9l-7 7 4 4 7-7M12 4l6 6 2-2-6-6z"/>',
+  lamp: '<path d="M3 13c3 2 9 2 13 0l4-3h-4c-1-2-4-2-6-1M8 9c0-2 1-3 1-5M7 17h8M9 17v3h4v-3"/>',
+  pin: '<path d="M9 3h6l-1 6 3 3H7l3-3-1-6zM12 12v9"/>',
+  alert: '<path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>'
 };
 function svgIcon(name, cls) {
   return `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ""}</svg>`;
 }
 /* Émojis-icônes de l'interface → icônes SVG (les émojis des textes de jeu — objets, reliques, Run — sont conservés) */
-const EMOJI_ICON = { "🏠": "home", "🏛️": "temple", "🏛": "temple", "🎯": "target", "⚔️": "swords", "📊": "chart", "⚙️": "gear", "🔥": "flame", "📅": "calendar", "🗓️": "calendar", "✍️": "pen", "⏱️": "timer", "⚡": "bolt", "📖": "book", "📚": "book", "📑": "book", "🧩": "puzzle", "🖼️": "image", "⬇️": "download", "⬆️": "upload", "🗑️": "trash", "💡": "bulb", "🧠": "loop", "🃏": "cards", "🎓": "cap", "🩹": "redo", "😎": "check", "🤔": "help", "🤷": "minus", "🗂️": "layers", "🔎": "search", "🔍": "search", "❓": "help", "🏷️": "tag", "⚖️": "scale", "✏️": "pen", "🧱": "mosaic", "📷": "image", "📐": "temple", "🏁": "check", "⏭️": "arrow", "🏅": "star", "⛏️": "pick", "🏆": "star", "🔒": "lock", "📘": "book", "ℹ️": "help" };
+const EMOJI_ICON = { "❤️": "heart", "❤": "heart", "💔": "heart", "✨": "sparkle", "🛡️": "shield", "🪖": "shield", "👑": "crown", "🏺": "amphora", "🪔": "lamp", "🛒": "bag", "🎒": "bag", "✒️": "pen", "👘": "tag", "📜": "scroll", "🌿": "laurel", "🔮": "sparkle", "🎲": "dice", "🧭": "compass", "⛺": "tent", "🎁": "gift", "🔨": "hammer", "🌀": "loop", "🐎": "swords", "🗿": "temple", "🦉": "star", "📌": "pin", "⚕️": "plus", "✅": "check", "💾": "download", "⚠️": "alert", "🏠": "home", "🏛️": "temple", "🏛": "temple", "🎯": "target", "⚔️": "swords", "📊": "chart", "⚙️": "gear", "🔥": "flame", "📅": "calendar", "🗓️": "calendar", "✍️": "pen", "⏱️": "timer", "⚡": "bolt", "📖": "book", "📚": "book", "📑": "book", "🧩": "puzzle", "🖼️": "image", "⬇️": "download", "⬆️": "upload", "🗑️": "trash", "💡": "bulb", "🧠": "loop", "🃏": "cards", "🎓": "cap", "🩹": "redo", "😎": "check", "🤔": "help", "🤷": "minus", "🗂️": "layers", "🔎": "search", "🔍": "search", "❓": "help", "🏷️": "tag", "⚖️": "scale", "✏️": "pen", "🧱": "mosaic", "📷": "image", "📐": "temple", "🏁": "check", "⏭️": "arrow", "🏅": "star", "⛏️": "pick", "🏆": "star", "🔒": "lock", "📘": "book", "ℹ️": "help" };
 const EMOJI_RE = new RegExp("(" + Object.keys(EMOJI_ICON).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, m => "\\" + m)).join("|") + ")\uFE0F?", "g");
 function iconize(root) {
   if (!root || !root.querySelectorAll) return;
-  const scope = root.matches && root.matches("button, .badge, .nav-icon, .btn, .pill, summary, h1, h2, h3") ? [root] : [];
-  root.querySelectorAll("button, .badge, .nav-icon, .btn, .pill, summary, h1, h2, h3").forEach(el => scope.push(el));
-  scope.forEach(el => {
-    if (el.closest("[data-keep-emoji]")) return;
-    if (currentView === "run" && el.closest("#app-main")) return;
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  // v3.8 : tout le texte affiché (Run compris) ; on évite les champs de saisie, <title>, <option> et les zones marquées
+  {
+    const el = root;
+    if (el.closest && el.closest("[data-keep-emoji], textarea, script, style, title, option")) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement && n.parentElement.closest("[data-keep-emoji], textarea, script, style, svg, option") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(t => {
@@ -8932,7 +8970,7 @@ function iconize(root) {
       span.innerHTML = escapeHtml(t.nodeValue).replace(EMOJI_RE, (m, e) => svgIcon(EMOJI_ICON[e]));
       t.replaceWith(...span.childNodes);
     });
-  });
+  }
 }
 let iconObserver = null;
 function startIconObserver() {
