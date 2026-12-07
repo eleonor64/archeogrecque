@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-CHANGELOG — ArchéoGrecque v3 (état sauvegardé v3, clé localStorage inchangée « archeo_grecque_v2_state »)
+CHANGELOG — Agora (ex-ArchéoGrecque) v3 (état sauvegardé v3, clé localStorage inchangée « archeo_grecque_v2_state »)
 P0  Fuites de réponse : longueurs d'options rééquilibrées (bonne réponse la plus longue : < 5 %, écart ≤ ±15 %) ;
     « Repère l'erreur » mélangé, 3 pièges/œuvre ; plan sans préfixes ; comparaison = nom seul, justification après ;
     fiche sans doublons, distracteurs proches ; schémas repliés, titre neutre, légendes/aria masquées avant réponse ;
@@ -37,22 +37,31 @@ P6  Mobile 390 px : calendrier Progrès en minmax(0,1fr), figures/légendes max-
     textes d'accent, bouton principal assombri, succès verrouillés en pointillés au lieu d'opacité réduite.
     Mobile : barre de navigation en icônes seules (libellés gardés pour les lecteurs d'écran), boutons « Réviser »
     sur une ligne, schémas larges (frise, frontons) en pleine largeur et défilables horizontalement.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (77 tests).
+v3.2 — Agora (P7) : l'appli s'appelle Agora (titre, en-tête, écran d'accueil). Refonte « archives tactiles » : fond crème
+    #FDFDF6 / noir #161616, un seul accent terre cuite, la couleur laissée aux œuvres et aux schémas ; serif du système
+    pour les titres, métadonnées en petites capitales, chiffres tabulaires. Questions = fiches d'inventaire (Inv. 042 · TD03),
+    tampons d'archiviste (Acquis / À revoir / Classé sans suite), tiroir des séances sur l'Accueil.
+    Animations (toutes < 400 ms, coupées si mouvement réduit) : flashcard qui suit le doigt (→ su, ← raté, ressort de retour),
+    tiroirs <details> en ressort, enfoncement des options, tampon 160 ms puis explication 220 ms (+140 ms).
+    Corrections : la date d'examen n'est plus redemandée à chaque lancement (✕ ou clic à côté comptaient comme « pas répondu ») ;
+    le fond de la barre du bas descend jusqu'au bord de l'écran sur iPhone. En-tête : frise à méandres gardée, logo = temple de l'icône.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (87 tests).
 -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1C1A18">
+<meta name="theme-color" content="#FDFDF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ArchéoGrecque">
+<meta name="apple-mobile-web-app-title" content="Agora">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b5523b'/%3E%3Cpath d='M12 22h40L32 10zM14 24h36v4H14zM17 30h5v20h-5zM29.5 30h5v20h-5zM42 30h5v20h-5zM12 52h40v4H12z' fill='%23f4ead5'/%3E%3C/svg%3E">
-<title>ArchéoGrecque — Révision & Roguelite · Grèce antique</title>
+<title>Agora — Révision & Roguelite · Grèce antique</title>
 <style>
 :root {
   --svg-ink: #1C1A18;
@@ -874,14 +883,117 @@ figure.svg-card{margin:0 0 14px}
 .ring-btn:focus-visible{outline:3px solid var(--egyptian-blue);outline-offset:2px}
 .ring-lbl{font-weight:700;font-size:.82rem}
 .ring-sub{font-size:.74rem;color:var(--text-muted)}
-main figcaption{overflow-wrap:anywhere}.photo-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:4px 0 8px}.photo-strip figure{margin:0;min-width:0;max-width:100%}.photo-strip img{display:block;width:100%;height:160px;object-fit:cover;max-width:100%;border-radius:8px;border:1px solid var(--border)}.photo-strip figcaption{font-size:.76rem;color:var(--text-muted);margin-top:3px}.reco-photo{display:block;max-width:100%;max-height:52vh;margin:10px auto;border-radius:10px;border:1px solid var(--border)}.commons-link{display:inline-block;font-size:.82rem;color:var(--text-muted);text-decoration:underline;margin:4px 0}.reco-indices li{margin:4px 0}</style>
+main figcaption{overflow-wrap:anywhere}.photo-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:4px 0 8px}.photo-strip figure{margin:0;min-width:0;max-width:100%}.photo-strip img{display:block;width:100%;height:160px;object-fit:cover;max-width:100%;border-radius:8px;border:1px solid var(--border)}.photo-strip figcaption{font-size:.76rem;color:var(--text-muted);margin-top:3px}.reco-photo{display:block;max-width:100%;max-height:52vh;margin:10px auto;border-radius:10px;border:1px solid var(--border)}.commons-link{display:inline-block;font-size:.82rem;color:var(--text-muted);text-decoration:underline;margin:4px 0}.reco-indices li{margin:4px 0}
+/* v3.2 — Agora : « archives tactiles ». Interface neutre (crème / noir), un seul accent terre cuite,
+   la couleur est laissée aux œuvres et aux schémas. Fiches d'inventaire, tampons, tiroirs. */
+:root{--bg:#FDFDF6;--bg-elevated:#FFFFFF;--bg-subtle:#F1F0E8;--text:#161616;--text-muted:#5C5C5C;--border:#DEDEDE;--line:#A1A4A7;
+  --nav-bg:#FDFDF6;--focus-ring:#161616;--shadow:0 1px 0 rgba(22,22,22,.04);--radius:6px;
+  --font-serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --ink:#161616;--ink-inv:#FDFDF6;--olive-ui:#5B5530;--olive-text:#5B5530;--red-text:#9B4826;--blue-text:#2E2E2E;--gold-text:#5C4A12;--terra-text:#9B4826;
+  --stamp-ok:#5B5530;--stamp-ko:#9B4826}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161616;--bg-elevated:#1F2022;--bg-subtle:#2A2B2E;--text:#EDEDE6;--text-muted:#A1A4A7;--border:#34363A;--line:#6E7175;
+  --nav-bg:#161616;--focus-ring:#EDEDE6;--shadow:none;--ink:#EDEDE6;--ink-inv:#161616;--olive-ui:#C9C08A;--olive-text:#CFC68E;--red-text:#F0A07E;--blue-text:#E2E2DA;--gold-text:#E2C26E;--terra-text:#EE9E79;
+  --svg-fill-light:#26272A;--svg-fill-mid:#34363A;--stamp-ok:#CFC68E;--stamp-ko:#F0A07E}}
+:root[data-theme="dark"]{--bg:#161616;--bg-elevated:#1F2022;--bg-subtle:#2A2B2E;--text:#EDEDE6;--text-muted:#A1A4A7;--border:#34363A;--line:#6E7175;
+  --nav-bg:#161616;--focus-ring:#EDEDE6;--shadow:none;--ink:#EDEDE6;--ink-inv:#161616;--olive-ui:#C9C08A;--olive-text:#CFC68E;--red-text:#F0A07E;--blue-text:#E2E2DA;--gold-text:#E2C26E;--terra-text:#EE9E79;
+  --svg-fill-light:#26272A;--svg-fill-mid:#34363A;--stamp-ok:#CFC68E;--stamp-ko:#F0A07E}
+html{background:var(--bg)}
+h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
+/* En-tête : frise à méandres conservée ; logo = temple de l'icône de l'appli */
+.brand-badge{border-radius:7px;background:var(--terracotta);color:#FDFDF6}
+.brand-badge svg{width:20px;height:20px}
+.brand-btn{letter-spacing:.01em}
+/* Barre du bas : le fond descend jusqu'en bas de l'écran (zone de l'indicateur d'accueil comprise) */
+.nav-bar::after,.session-footer::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:inherit;pointer-events:none}
+@media (min-width:900px){.nav-bar::after{display:none}}
+.nav-btn[aria-current="page"]{background:transparent;box-shadow:inset 0 2px 0 var(--terracotta)}
+@media (min-width:900px){.nav-btn[aria-current="page"]{background:var(--bg-subtle);box-shadow:inset 3px 0 0 var(--terracotta)}}
+/* Cartes = fiches papier */
+.card,.svg-card,.modal-box{border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-accent{border-left:3px solid var(--terracotta)}
+.card-blue,.card-gold{border-left:3px solid var(--ink)}
+/* Boutons : terre cuite = l'action principale ; contour encre = secondaire ; gris = tertiaire */
+.btn{border-radius:6px}
+.btn:hover:not(:disabled){border-color:var(--ink);background:var(--bg-subtle)}
+.btn-blue,.btn-gold{background:transparent;color:var(--text);border:1px solid var(--ink)}
+.btn-gold{border-width:2px}
+.btn-blue:hover:not(:disabled),.btn-gold:hover:not(:disabled){background:var(--bg-subtle);color:var(--text)}
+.pill{border-radius:6px}
+.pill[aria-pressed="true"],.pill.active{background:var(--ink);border-color:var(--ink);color:var(--ink-inv)}
+/* Métadonnées : petites capitales espacées, chiffres tabulaires */
+.badge{background:transparent;border-radius:4px;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.badge-terracotta{border-color:var(--terracotta);color:var(--terra-text);background:transparent}
+.badge-blue,.badge-gold{border-color:var(--border);color:var(--text-muted);background:transparent}
+.badge-green{border-color:var(--olive-ui);color:var(--olive-text);background:transparent}
+.badge-red{border-color:var(--terracotta-dark);color:var(--red-text);background:transparent}
+.session-count,.cal-day,.hud-stat,.ring-sub,.option-key,.meter-label{font-variant-numeric:tabular-nums}
+:root .vocab-chip{background:transparent;color:var(--text) !important;border-bottom:1px dotted var(--terracotta) !important;border-radius:0;padding:0 1px}
+.meter{border-radius:2px;height:6px}
+.meter-fill{background:var(--ink)}
+.meter-fill.olive{background:var(--olive-ui)}
+.meter-fill.gold{background:var(--line)}
+.cal-day.active{background:var(--ink);border-color:var(--ink);color:var(--ink-inv)}
+.svg-pin.active circle,.svg-pin:hover circle,.svg-pin:focus circle{fill:var(--ink)}
+.svg-pin.active text,.svg-pin:hover text,.svg-pin:focus text{fill:var(--ink-inv)}
+.svg-annotation-panel{border-left-color:var(--terracotta);border-radius:4px}
+.svg-stage{border-radius:4px}
+.rm-path.on{stroke:var(--ink)}
+.rm-done .rm-medal{stroke:var(--ink)}.rm-check{fill:var(--ink)}.rm-done{color:var(--text)}
+.rm-current:focus-visible .rm-medal{stroke:var(--ink)}
+.ring-btn{border-radius:6px}.ring-btn:hover{border-color:var(--ink)}.ring-btn:focus-visible{outline-color:var(--focus-ring)}
+/* Fiche d'inventaire (question, flashcard, épreuve) */
+.fiche{position:relative;padding-top:20px}
+.session-bar+.fiche,.session-bar+div>.fiche{margin-top:18px}
+.fiche::before{content:"";position:absolute;top:-1px;left:50%;width:24px;height:12px;margin-left:-12px;border:1px solid var(--border);border-top:0;border-radius:0 0 12px 12px;background:var(--bg)}
+.fiche-head{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.fiche-head>span{white-space:nowrap}
+.fiche-head .fh-inv{color:var(--text)}
+.fiche-head .badge{border:0;padding:0;min-height:0;font-size:inherit;letter-spacing:inherit;color:inherit}
+.fiche-head .badge-terracotta{color:var(--terra-text)}
+.option-btn{border-width:1px;border-radius:6px}
+.option-btn:hover:not(:disabled){border-color:var(--ink)}
+.option-key{border-radius:3px;background:transparent}
+.option-btn.correct{border:2px solid var(--olive-ui);background:color-mix(in srgb,var(--olive-ui) 9%,transparent)}
+.option-btn.wrong{border:2px solid var(--terracotta-dark);background:color-mix(in srgb,var(--terracotta) 9%,transparent)}
+.option-btn.just{animation:none}
+.feedback-box{border-radius:4px;background:transparent}
+.feedback-box.ok{border-left:3px solid var(--olive-ui)}
+.feedback-box.ko{border-left:3px solid var(--terracotta)}
+.flashcard{border:1px dashed var(--border);border-radius:4px;background:transparent}
+/* Tampons d'archiviste */
+.stamp{position:absolute;top:-13px;right:14px;z-index:3;display:inline-block;padding:3px 9px;border:2px solid currentColor;border-radius:3px;background:var(--bg-elevated);
+  font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-4deg);pointer-events:none;font-variant-numeric:tabular-nums}
+.stamp.ok{color:var(--stamp-ok)}.stamp.ko{color:var(--stamp-ko)}.stamp.nul{color:var(--text-muted)}
+.stamp.just{animation:ag-stamp 160ms cubic-bezier(.2,.9,.3,1) both}
+@keyframes ag-stamp{from{opacity:0;transform:scale(1.3) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+.feedback-box.just{animation:ag-why 220ms cubic-bezier(.2,.8,.2,1) 140ms both}
+@keyframes ag-why{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fiche-enter{animation:ag-fiche-in 200ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes ag-fiche-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+/* Fiche à glisser (flashcards) */
+.swipeable{touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.swipe-stamp{opacity:0;top:14px}
+.swipe-stamp[data-dir="r"]{left:14px;right:auto;transform:rotate(-6deg)}.swipe-stamp[data-dir="l"]{transform:rotate(6deg)}
+.swipe-hint{margin:10px 0 0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);text-align:center}
+.fly-clone{position:fixed;z-index:60;margin:0;pointer-events:none}
+/* Tiroir des séances (intercalaires) */
+.drawer-label{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:0 0 8px}
+.seance-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.seance-tab{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:76px;min-height:56px;padding:8px 10px 7px;
+  border:1px solid var(--border);border-top:3px solid var(--line);border-radius:6px 6px 2px 2px;background:var(--bg-elevated);color:var(--text);font:inherit;cursor:pointer;text-align:left}
+.seance-tab:hover{border-color:var(--ink);border-top-color:var(--terracotta)}
+.seance-tab .st-code{font-family:var(--font-serif);font-weight:600;font-size:1rem}
+.seance-tab .st-pct{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
+details>summary{list-style-position:inside}
+@media (prefers-reduced-motion: reduce){.stamp.just,.feedback-box.just,.fiche-enter{animation:none !important}.swipe-stamp{transition:none}}
+</style>
 </head>
 <body>
 <header class="app-header">
   <div class="header-inner">
     <button type="button" class="brand-btn" id="btn-home" aria-label="Retour à l'accueil">
-      <span class="brand-badge" aria-hidden="true">ΑΩ</span>
-      <span>ArchéoGrecque</span>
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9l9-5 9 5M4 9h16M6 11v7M10 11v7M14 11v7M18 11v7M3 20h18"/></svg></span>
+      <span>Agora</span>
     </button>
     <div class="header-actions">
       <span class="badge badge-gold" id="hdr-streak" title="Série de jours consécutifs">🔥 0 j</span>
@@ -2766,8 +2878,10 @@ function runNextStep(step) {
   navigateTo("entrainement");
 }
 /* v3.1 — première ouverture : demander la date d'examen (modale passable) */
-function maybeAskExamDate() {
-  if (appState.examPromptDone || appState.settings.examDate || /[?&]test=1\b/.test(location.search)) return;
+function maybeAskExamDate(force) {
+  if (appState.examPromptDone || appState.settings.examDate || (!force && /[?&]test=1\b/.test(location.search))) return;
+  // Marquée comme posée dès l'affichage : ✕, clic à côté ou Échap ne la font plus revenir
+  appState.examPromptDone = true; saveState();
   openModal("Quand a lieu ton examen ?", `<p style="margin-top:0">Avec la date, l'appli resserre les intervalles de révision et augmente le volume quotidien à l'approche de l'épreuve. Tu pourras la changer dans les Paramètres.</p>
     <label for="first-exam" style="font-weight:700;font-size:.9rem">Date de l'examen</label>
     <input type="date" id="first-exam" style="width:100%;margin:6px 0 14px">
@@ -2780,6 +2894,141 @@ function maybeAskExamDate() {
       done();
     });
   });
+}
+
+
+/* v3.2 — fiches d'inventaire, tampons, ressorts */
+function invNumber(q) { const n = parseInt(String(q.id).replace(/\D/g, ""), 10); return "Inv. " + String(isNaN(n) ? 0 : n).padStart(3, "0"); }
+function seanceCode(sid) { return String(SEANCE_META[sid] || sid).split(" · ")[0]; }
+function ficheHead(q, meta, extra) {
+  return `<div class="q-tags fiche-head"><span class="fh-inv">${escapeHtml(invNumber(q))}</span><span title="${escapeHtml(SEANCE_META[q.seance] || q.seance)}">${escapeHtml(seanceCode(q.seance))}</span><span class="badge badge-terracotta">${escapeHtml(SUJET_LABELS[q.sujet] || q.sujet)}</span><span class="badge badge-blue">Boîte ${meta.boite}</span>${extra || ""}</div>`;
+}
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* Ressort amorti (raideur k, amortissement c, masse 1) échantillonné de 0 à 1 ; v0 en unités/s */
+function springSamples(k, c, v0) {
+  const dt = 1 / 120; let x = 0, v = v0 || 0, t = 0; const out = [0];
+  while (t < 1) { const a = -k * (x - 1) - c * v; v += a * dt; x += v * dt; t += dt; out.push(x); if (Math.abs(x - 1) < 0.005 && Math.abs(v) < 0.2) break; }
+  out[out.length - 1] = 1;
+  return { values: out, duration: Math.max(16, Math.round(t * 1000)) };
+}
+function springAnimate(el, from, to, k, c, v0, frame) {
+  const span = to - from || 1;
+  const { values, duration } = springSamples(k, c, (v0 || 0) / span);
+  const frames = values.filter((_, i) => i % 2 === 0 || i === values.length - 1).map(p => frame(from + (to - from) * p));
+  return el.animate(frames, { duration, easing: "linear", fill: "forwards" });
+}
+/* Fiche qui suit le doigt : → su, ← raté. onDecide(dir) appelé dès que la décision est prise. */
+function attachSwipe(card, onDecide) {
+  if (!card || !card.animate) return;
+  let start = null, dx = 0, dragging = false, samples = [];
+  const W = () => card.getBoundingClientRect().width || 300;
+  const stampR = card.querySelector('.swipe-stamp[data-dir="r"]'), stampL = card.querySelector('.swipe-stamp[data-dir="l"]');
+  const rot = x => reducedMotion() ? 0 : Math.max(-6, Math.min(6, (x / W()) * 10));
+  const paint = x => {
+    card.style.transform = `translateX(${x}px) rotate(${rot(x)}deg)`;
+    const r = Math.min(1, Math.abs(x) / (0.35 * W()));
+    if (stampR) stampR.style.opacity = x > 0 ? r : 0;
+    if (stampL) stampL.style.opacity = x < 0 ? r : 0;
+  };
+  card.addEventListener("pointerdown", e => {
+    if (e.button > 0 || e.target.closest("button, a, textarea, input, select, summary, .svg-stage")) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId }; dx = 0; dragging = false; samples = [{ x: e.clientX, t: e.timeStamp }];
+    card.getAnimations().forEach(a => a.cancel());
+  });
+  card.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    const mx = e.clientX - start.x, my = e.clientY - start.y;
+    if (!dragging) {
+      if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 12) start = null; return; }
+      dragging = true; try { card.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    dx = mx; paint(dx);
+    samples.push({ x: e.clientX, t: e.timeStamp }); if (samples.length > 5) samples.shift();
+  });
+  const end = e => {
+    if (!start || (e && e.pointerId !== start.id)) return;
+    const wasDragging = dragging; start = null; dragging = false;
+    if (!wasDragging) return;
+    const a = samples[0], b = samples[samples.length - 1];
+    const vx = b && a && b.t > a.t ? ((b.x - a.x) / (b.t - a.t)) * 1000 : 0; // px/s
+    const w = W();
+    const dir = (dx > 0.35 * w || (vx > 500 && dx > 24)) ? "r" : (dx < -0.35 * w || (vx < -500 && dx < -24)) ? "l" : null;
+    if (dir) { flyAway(card, dx, rot(dx), dir === "r" ? 1 : -1, vx, true); onDecide(dir); return; }
+    // relâchée trop tôt : retour en place avec un petit rebond
+    const from = dx;
+    springAnimate(card, from, 0, 500, 28, vx, x => ({ transform: `translateX(${x}px) rotate(${rot(x)}deg)` })).onfinish = () => { card.style.transform = ""; card.getAnimations().forEach(an => an.cancel()); };
+    [stampR, stampL].forEach(st => st && st.animate([{ opacity: getComputedStyle(st).opacity }, { opacity: 0 }], { duration: 150, easing: "ease-out", fill: "forwards" }));
+    if (stampR) stampR.style.opacity = 0; if (stampL) stampL.style.opacity = 0;
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+/* Copie de la fiche qui quitte l'écran pendant que la suivante sort du tiroir */
+function flyAway(card, x0, r0, sign, vx, byFinger) {
+  if (!card || !card.animate || reducedMotion()) return;
+  const rect = card.getBoundingClientRect();
+  const clone = card.cloneNode(true);
+  clone.querySelectorAll(".session-footer").forEach(n => n.remove());
+  clone.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+  clone.removeAttribute("id"); clone.classList.add("fly-clone"); clone.classList.remove("fiche-enter");
+  clone.setAttribute("aria-hidden", "true");
+  // position de la fiche sans sa translation courante
+  Object.assign(clone.style, { left: (rect.left - (byFinger ? x0 : 0)) + "px", top: rect.top + "px", width: card.offsetWidth + "px", transform: `translateX(${x0}px) rotate(${r0}deg)` });
+  document.body.appendChild(clone);
+  const to = sign * (window.innerWidth + rect.width);
+  const anim = byFinger
+    ? springAnimate(clone, x0, to, 520, 44, vx, x => ({ transform: `translateX(${x}px) rotate(${r0 + sign * Math.min(8, Math.abs(x - x0) / 60)}deg)` }))
+    : clone.animate([{ transform: `translateX(0) rotate(0deg)`, opacity: 1 }, { transform: `translateX(${sign * rect.width * 0.9}px) rotate(${sign * 6}deg)`, opacity: 0 }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+  const done = () => clone.remove();
+  anim.onfinish = done; setTimeout(done, 700);
+}
+/* Tiroirs : <details> qui s'ouvrent en ressort et se referment plus vite, sans rebond */
+function animateDrawer(d) {
+  const sum = d.querySelector(":scope > summary");
+  if (!sum || !d.animate) { d.open = !d.open; return; }
+  if (d._drawer) { d._drawer.cancel(); d._drawer = null; }
+  const cs = getComputedStyle(d);
+  const closedH = sum.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  const startH = d.offsetHeight;
+  d.style.overflow = "hidden";
+  const clear = () => { d.style.overflow = ""; d.style.height = ""; d._drawer = null; };
+  if (!d.open || d.dataset.closing) {
+    delete d.dataset.closing;
+    d.open = true;
+    const endH = d.scrollHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    const anim = springAnimate(d, startH, endH, 420, 34, 0, h => ({ height: h + "px" }));
+    d._drawer = anim; anim.onfinish = () => { anim.cancel(); clear(); };
+    const kids = Array.from(d.children).filter(c => c !== sum);
+    const items = kids.length === 1 && kids[0].children.length > 1 ? Array.from(kids[0].children) : kids;
+    items.forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 200, delay: Math.min(i, 4) * 20, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+  } else {
+    d.dataset.closing = "1";
+    const anim = springAnimate(d, startH, closedH, 700, 52, 0, h => ({ height: h + "px" }));
+    d._drawer = anim; anim.onfinish = () => { anim.cancel(); delete d.dataset.closing; d.open = false; clear(); };
+  }
+}
+/* La barre d'action fixe ne doit pas rester dans une fiche animée (un transform la ferait bouger avec elle) */
+function hoistFooters(root) { (root || document).querySelectorAll(".fiche .session-footer").forEach(f => { const host = f.closest("#app-main") || document.getElementById("app-main"); if (host) host.appendChild(f); }); }
+function startFooterHoist() {
+  const main = document.getElementById("app-main"); if (!main || !window.MutationObserver) return;
+  new MutationObserver(() => hoistFooters(main)).observe(main, { childList: true, subtree: true });
+}
+function startDrawers() {
+  document.addEventListener("click", e => {
+    const sum = e.target.closest("summary");
+    if (!sum || reducedMotion()) return;
+    const d = sum.parentElement;
+    if (!d || d.tagName !== "DETAILS" || !d.closest("#app-main, #modal-root")) return;
+    e.preventDefault(); animateDrawer(d);
+  });
+}
+/* Option touchée : léger enfoncement en ressort sous le doigt */
+function startPressFeedback() {
+  const down = e => { const b = e.target.closest(".option-btn:not(:disabled)"); if (!b || !b.animate || reducedMotion()) return;
+    b._press && b._press.cancel(); b._press = springAnimate(b, 1, 0.97, 700, 40, 0, v => ({ transform: `scale(${v})` }));
+    const up = () => { b.removeEventListener("pointerup", up); b.removeEventListener("pointerleave", up); if (!b.isConnected) return; b._press && b._press.cancel(); b._press = springAnimate(b, 0.97, 1, 500, 22, 0, v => ({ transform: `scale(${v})` })); };
+    b.addEventListener("pointerup", up); b.addEventListener("pointerleave", up); };
+  document.addEventListener("pointerdown", down);
 }
 
 function renderAccueil(main) {
@@ -2832,6 +3081,13 @@ function renderAccueil(main) {
       </details>
     </div>
 
+    <div class="card" id="home-drawer">
+      <p class="drawer-label">Tiroir des séances · tire une fiche</p>
+      <div class="seance-tabs" role="list">
+        ${Object.keys(SEANCE_META).map(sid => { const m = seanceMastery(sid); return `<button type="button" class="seance-tab" role="listitem" data-home-seance="${sid}" aria-label="${escapeHtml(SEANCE_META[sid])} : ${m.pct} % maîtrisé, réviser cette séance"><span class="st-code">${escapeHtml(seanceCode(sid).replace("TD", "TD "))}</span><span class="st-pct">${m.pct} %</span></button>`; }).join("")}
+      </div>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <h2 style="font-size:1.15rem;">⛏️ Profil de fouilleur</h2>
@@ -2858,6 +3114,11 @@ function renderAccueil(main) {
   `;
 
   document.getElementById("home-next").addEventListener("click", () => runNextStep(step));
+  main.querySelectorAll("[data-home-seance]").forEach(btn => btn.addEventListener("click", () => {
+    const sid = btn.getAttribute("data-home-seance");
+    startTrainingSession({ mode: "custom", label: SEANCE_META[sid], questions: interleaveQuestions(shuffleFY(QUESTION_BANK.filter(q => q.seance === sid))).slice(0, 12) });
+    navigateTo("entrainement");
+  }));
   document.getElementById("home-quick-5min").addEventListener("click", () => {
     startTrainingSession({
       mode: "daily",
@@ -3251,9 +3512,10 @@ function renderEntrainement(main) {
     setSessionMode(true);
     main.innerHTML = `
       ${sessionBarHtml(trainingSession, "tr-quit")}
-      <div class="card">
+      <div class="card fiche${trainingSession.flipped ? " swipeable" : " fiche-enter"}" id="fc-card">
+        ${trainingSession.flipped ? `<span class="stamp ok swipe-stamp" data-dir="r" aria-hidden="true">Su</span><span class="stamp ko swipe-stamp" data-dir="l" aria-hidden="true">Raté</span>` : ""}
+        ${ficheHead(q, meta)}
         <p style="font-size:1.15rem;font-weight:700;margin:0;">${escapeHtml(q.question)}</p>
-        <div class="q-tags"><span class="badge">${escapeHtml(SEANCE_META[q.seance] || q.seance)}</span><span class="badge badge-blue">Boîte ${meta.boite}</span></div>
         <div style="height:10px"></div>
         ${!trainingSession.flipped ? `
           ${questionVisual(q, false)}
@@ -3270,9 +3532,10 @@ function renderEntrainement(main) {
           </div>
           ${questionVisual(q, true)}
           <p style="margin:12px 0 4px;font-size:0.88rem;font-weight:700;">Compare honnêtement ta réponse à celle du cours :</p>
+          <p class="swipe-hint" aria-hidden="true">← Glisse la fiche : raté · su →</p>
           ${sessionFooterHtml(`
-            <button type="button" class="btn" style="border-color:var(--cinnabar);" id="fc-rate-bad">✗ Raté</button>
-            <button type="button" class="btn" style="border-color:var(--gold);" id="fc-rate-hes">≈ Hésité</button>
+            <button type="button" class="btn" id="fc-rate-bad">✗ Raté</button>
+            <button type="button" class="btn" id="fc-rate-hes">≈ Hésité</button>
             <button type="button" class="btn btn-primary" id="fc-rate-ok">✓ Su</button>`)}
         `}
       </div>
@@ -3300,9 +3563,13 @@ function renderEntrainement(main) {
         trainingSession.flipped = false;
         renderEntrainement(main);
       };
-      document.getElementById("fc-rate-bad").addEventListener("click", () => rate("bad"));
+      const fcCard = document.getElementById("fc-card");
+      const byButton = (rating, sign) => { flyAway(fcCard, 0, 0, sign, 0, false); rate(rating); };
+      document.getElementById("fc-rate-bad").addEventListener("click", () => byButton("bad", -1));
       document.getElementById("fc-rate-hes").addEventListener("click", () => rate("hes"));
-      document.getElementById("fc-rate-ok").addEventListener("click", () => rate("ok"));
+      document.getElementById("fc-rate-ok").addEventListener("click", () => byButton("ok", 1));
+      hoistFooters(main);
+      attachSwipe(fcCard, dir => rate(dir === "r" ? "ok" : "bad"));
       document.getElementById("fc-rate-ok").focus();
     }
     return;
@@ -3315,7 +3582,8 @@ function renderEntrainement(main) {
     setSessionMode(true);
     main.innerHTML = `
       ${sessionBarHtml(trainingSession, "ex-quit", `<span class="badge badge-gold" id="ex-timer" role="timer" aria-live="off">⏱️ ${fmt(remain)}</span>`)}
-      <div class="card">
+      <div class="card fiche">
+        <div class="q-tags fiche-head"><span class="fh-inv">Copie · question ${trainingSession.index + 1}</span></div>
         <h2 style="font-size:1.14rem;margin:6px 0 12px;">${escapeHtml(q.question)}</h2>
         <div class="option-list" id="tr-options">
           ${item.displayOptions.map((opt, idx) => `<button type="button" class="option-btn${item.chosenIndex === idx ? " selected" : ""}" data-opt="${idx}" aria-pressed="${item.chosenIndex === idx}">
@@ -3361,16 +3629,13 @@ function renderEntrainement(main) {
   const isOkAnswer = item.answered && item.chosenIndex === item.correctIndex;
   setSessionMode(true);
   const just = item.justAnswered; item.justAnswered = false;
+  const firstShow = !item.shown; item.shown = true;
   main.innerHTML = `
     ${sessionBarHtml(trainingSession, "tr-quit", showTimer ? `<span class="badge badge-gold" id="tr-timer">⏱️ ${trainingSession.timeLeft}s</span>` : "")}
-    <div class="card">
+    <div class="card fiche${!item.answered && firstShow ? " fiche-enter" : ""}">
+      ${item.answered ? `<span class="stamp ${item.dontKnow ? "nul" : isOkAnswer ? "ok" : "ko"}${just ? " just" : ""}" aria-hidden="true">${item.dontKnow ? "Classé sans suite" : isOkAnswer ? "Acquis" : "À revoir"}</span>` : ""}
+      ${ficheHead(q, meta, `<span>Score ${trainingSession.score}</span>`)}
       <h2 style="font-size:1.14rem;margin:0;">${escapeHtml(q.question)}</h2>
-      <div class="q-tags">
-        <span class="badge">${escapeHtml(SEANCE_META[q.seance] || q.seance)}</span>
-        <span class="badge badge-terracotta">${escapeHtml(SUJET_LABELS[q.sujet] || q.sujet)}</span>
-        <span class="badge badge-blue">Boîte ${meta.boite}</span>
-        <span class="badge">Score ${trainingSession.score}</span>
-      </div>
       <div style="height:12px"></div>${questionVisual(q, item.answered)}
 
       ${appState.settings.confidenceMode && !item.answered ? `
@@ -3404,7 +3669,7 @@ function renderEntrainement(main) {
 
       <div aria-live="polite" role="status">
       ${item.answered ? `
-        <div class="feedback-box ${isOkAnswer ? "ok" : "ko"}">
+        <div class="feedback-box ${isOkAnswer ? "ok" : "ko"}${just ? " just" : ""}">
           <p style="margin:0 0 6px;font-weight:700;">
             ${item.dontKnow ? "📘 Réponse révélée (carte placée en boîte 1)" : isOkAnswer ? "✓ Bonne réponse !" : "✗ Réponse incorrecte"}
           </p>
@@ -6204,6 +6469,91 @@ function runSelfTests() {
       const btnOk = !btn || getComputedStyle(btn).whiteSpace === "nowrap";
       return (navOk && figOk && btnOk) || ("nav " + !!navOk + " frise " + !!figOk + " réviser " + btnOk);
     });
+    t("P7.1 Date d'examen : fermer la fenêtre par ✕ compte comme répondu (plus de rappel à chaque lancement)", () => {
+      const keep = { d: appState.examPromptDone, e: appState.settings.examDate };
+      appState.examPromptDone = false; appState.settings.examDate = null;
+      maybeAskExamDate(true); const shown = !!document.getElementById("first-exam");
+      document.getElementById("modal-close-btn").click();
+      const done = appState.examPromptDone === true;
+      maybeAskExamDate(true); const again = !!document.getElementById("first-exam"); closeModal();
+      appState.examPromptDone = keep.d; appState.settings.examDate = keep.e;
+      return (shown && done && !again) || ("affichée " + shown + ", mémorisée " + done + ", réaffichée " + again);
+    });
+    const cssText = () => Array.from(document.styleSheets).flatMap(x => { try { return Array.from(x.cssRules).map(r => r.cssText); } catch (e) { return []; } }).join("\n");
+    t("P7.2 Barre du bas : fond prolongé sous le bord de l'écran (::after) + marge de l'indicateur d'accueil", () => {
+      const css = cssText();
+      const ext = /\.nav-bar::after[^{]*\{[^}]*top: 100%[^}]*\}/.test(css) && /\.session-footer::after/.test(css);
+      const safe = /padding-bottom: env\(safe-area-inset-bottom\)/.test(css) && document.querySelector('meta[name="viewport"]').content.includes("viewport-fit=cover");
+      return (ext && safe) || ("prolongement " + ext + ", safe-area " + safe);
+    });
+    t("P7.10 En-tête : frise à méandres visible, logo = temple de l'icône (plus de lettre dans un rond)", () => {
+      const m = document.querySelector(".meander-bar"); const b = document.querySelector(".brand-badge");
+      const ok = m && getComputedStyle(m).display !== "none" && m.getBoundingClientRect().height > 0 && b && b.querySelector("svg path") && !b.textContent.trim() && getComputedStyle(b).borderRadius !== "50%";
+      return !!ok || "frise " + (m && getComputedStyle(m).display) + ", logo « " + (b && b.textContent.trim()) + " »";
+    });
+    t("P7.3 Nom « Agora » (titre, en-tête, écran d'accueil iOS) ; clé de sauvegarde inchangée", () => {
+      const ok = document.title.startsWith("Agora") && document.querySelector("#btn-home").textContent.includes("Agora") && document.querySelector('meta[name="apple-mobile-web-app-title"]').content === "Agora" && STORAGE_KEY === "archeo_grecque_v2_state";
+      return ok || document.title;
+    });
+    t("P7.4 Palette « archives » : crème #FDFDF6 / noir #161616, un seul accent (boutons bleu/or devenus contours)", () => {
+      const root = document.documentElement; const prev = root.getAttribute("data-theme"); const out = {};
+      for (const th of ["light", "dark"]) { root.setAttribute("data-theme", th); out[th] = getComputedStyle(root).getPropertyValue("--bg").trim().toUpperCase(); }
+      if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev);
+      const b = document.createElement("button"); b.className = "btn btn-blue"; document.body.appendChild(b);
+      const g = document.createElement("button"); g.className = "btn btn-gold"; document.body.appendChild(g);
+      const clear = [b, g].every(x => /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(x).backgroundColor)); b.remove(); g.remove();
+      return (out.light === "#FDFDF6" && out.dark === "#161616" && clear) || JSON.stringify(out) + " contours " + clear;
+    });
+    t("P7.5 Fiche d'inventaire + tampon « À revoir » puis explication décalée (tout ≤ 400 ms)", () => {
+      navigateTo("entrainement");
+      startTrainingSession({ mode: "daily", label: "test", questions: QUESTION_BANK.slice(0, 2) });
+      renderEntrainement(document.getElementById("app-main"));
+      const head = document.querySelector(".fiche .fiche-head .fh-inv");
+      const inv = head && /^Inv\. \d{3}$/.test(head.textContent.trim());
+      const enter = !!document.querySelector(".fiche.fiche-enter");
+      Array.from(document.querySelectorAll("[data-opt]")).find(b => +b.dataset.opt !== trainingSession.items[0].correctIndex).click();
+      const st = document.querySelector(".stamp.ko.just"); const fb = document.querySelector(".feedback-box.just");
+      const timing = st && fb ? (parseFloat(getComputedStyle(st).animationDuration) * 1000 <= 400) && ((parseFloat(getComputedStyle(fb).animationDelay) + parseFloat(getComputedStyle(fb).animationDuration)) * 1000 <= 400) : false;
+      const label = st && st.textContent.trim() === "À revoir";
+      trainingSession = null;
+      return (inv && enter && label && timing) || [inv, enter, label, timing].map(String).join("/");
+    });
+    t("P7.6 Ressorts : retour avec rebond, fermeture sans rebond, tous sous 400 ms", () => {
+      const peak = r => Math.max(...r.values);
+      const back = springSamples(500, 28), fly = springSamples(520, 44), open = springSamples(420, 34), close = springSamples(700, 52), press = springSamples(700, 40);
+      const fast = [back, fly, open, close, press].every(r => r.duration <= 400);
+      return (fast && peak(back) > 1.02 && peak(close) <= 1.001) || [back, fly, open, close, press].map(r => r.duration + "ms/" + peak(r).toFixed(3)).join(" ");
+    });
+    t("P7.7 Flashcard : glisser la fiche à droite = « Su » (la carte monte de boîte) ; barre d'action hors de la fiche", () => {
+      navigateTo("entrainement");
+      const q = QUESTION_BANK[5]; delete appState.leitner[q.id];
+      startTrainingSession({ mode: "flash", label: "test", questions: [q, QUESTION_BANK[6]] });
+      trainingSession.isFlashcard = true; trainingSession.flipped = true;
+      renderEntrainement(document.getElementById("app-main"));
+      const card = document.getElementById("fc-card"); const w = card.getBoundingClientRect().width; const r = card.getBoundingClientRect();
+      const footerOut = !card.querySelector(".session-footer") && !!document.querySelector("#app-main > .session-footer");
+      const ev = (type, x) => card.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: r.top + 40, button: 0 }));
+      ev("pointerdown", r.left + 20); for (let i = 1; i <= 6; i++) ev("pointermove", r.left + 20 + w * 0.1 * i); ev("pointerup", r.left + 20 + w * 0.6);
+      const ok = footerOut && trainingSession && trainingSession.index === 1 && (appState.leitner[q.id] || {}).boite >= 1 && trainingSession.items[0].rating === "ok";
+      document.querySelectorAll(".fly-clone").forEach(n => n.remove()); trainingSession = null;
+      return ok || "index " + (trainingSession && trainingSession.index);
+    });
+    t("P7.8 Tiroirs : « Autres modes » s'ouvre au toucher (animation ressort, contenu accessible)", () => {
+      trainingSession = null; navigateTo("accueil");
+      const d = document.querySelector("details.other-modes"); d.open = false;
+      d.querySelector("summary").click();
+      const ok = d.open === true && !!d.querySelector("#home-daily");
+      return ok || "ouvert " + d.open;
+    });
+    t("P7.9 Tiroir des séances sur l'Accueil : un intercalaire par séance, qui lance la révision de la séance", () => {
+      trainingSession = null; navigateTo("accueil");
+      const tabs = document.querySelectorAll("[data-home-seance]");
+      const n = tabs.length === Object.keys(SEANCE_META).length;
+      tabs[0].click();
+      const ok = n && trainingSession && trainingSession.items.every(it => it.q.seance === tabs[0].getAttribute("data-home-seance"));
+      trainingSession = null; navigateTo("accueil");
+      return ok || tabs.length + " intercalaires";
+    });
     t("P2.21/23 SVG : tholos d'Épidaure = 26 colonnes extérieures, Érechthéion = 6 cariatides", () => {
       const th = SVG_DIAGRAMS.find(d => d.id === "svg_plan_tholos").render();
       const ext = (th.match(/r="5" fill="var\(--terracotta\)"/g) || []).length;
@@ -6292,7 +6642,7 @@ function runSelfTests() {
     navigateTo("accueil");
   }
   const failed = results.filter(r => !r.ok);
-  console.log(`%cAuto-tests ArchéoGrecque : ${results.length - failed.length}/${results.length} réussis`, `font-weight:bold;color:${failed.length ? "#b5523b" : "#5a7a2e"}`);
+  console.log(`%cAuto-tests Agora : ${results.length - failed.length}/${results.length} réussis`, `font-weight:bold;color:${failed.length ? "#b5523b" : "#5a7a2e"}`);
   console.table(results);
   window.__selfTestResults = results;
   return results;
@@ -6637,6 +6987,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   navigateTo("accueil");
   startIconObserver();
+  startDrawers();
+  startPressFeedback();
+  startFooterHoist();
   maybeAskExamDate();
   if (/[?&]test=1\b/.test(location.search)) setTimeout(runSelfTests, 50);
   // Hors ligne : service worker facultatif (fichier sw.js à côté de index.html, site en https)

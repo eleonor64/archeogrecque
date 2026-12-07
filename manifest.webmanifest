@@ -1,11 +1,11 @@
 {
-  "name": "ArchéoGrecque — Révision Grèce antique",
-  "short_name": "ArchéoGrecque",
+  "name": "Agora — Révision Grèce antique",
+  "short_name": "Agora",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1c1a18",
-  "theme_color": "#b5523b",
+  "background_color": "#161616",
+  "theme_color": "#161616",
   "lang": "fr",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
