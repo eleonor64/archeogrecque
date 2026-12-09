@@ -1,6 +1,6 @@
 /* Service worker Agora : met l'application en cache pour l'usage hors ligne.
    Changer CACHE à chaque mise à jour de index.html pour forcer le rafraîchissement. */
-const CACHE = "agora-v4.8";
+const CACHE = "agora-v4.9";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
