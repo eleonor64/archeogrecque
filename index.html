@@ -133,7 +133,14 @@ v4.4 (P13) — étape 5, le Run en papier découpé. Six cartes illustrées (Cam
     bouton papier dans l'en-tête des Stats et en bas de l'Accueil ; barre d'état de la couleur du fond (#EAE7E2 / #251211).
     Relecture face aux maquettes : intercalaires du classeur chacun de sa couleur, sommaire de lecture en étiquettes
     courtes, billet du jour daté, « Tout voir » des succès en petit bouton papier dans l'en-tête.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (127 tests).
+v4.5 (P13) — gamefeel du combat du Run. Bonne réponse : la réponse passe en vert avec un tampon « TOUCHÉ ! »,
+    éclair blanc sur la scène, le gardien encaisse (recul + clignote), ton personnage saute, éclats de
+    papier depuis la réponse et le gardien, « −1 » sur sa jauge. Mauvaise réponse : réponse en rouge avec « RATÉ »,
+    le gardien charge, ton personnage est bousculé, la scène et la fiche tremblent, « −N PV ».
+    La page ne saute plus vers « Suivant » : on voit l'effet ; « Suivant » remonte à la scène. Tout ≤ 400 ms, rien si
+    mouvement réduit (les couleurs et tampons restent). Grand tampon bref au centre de l'écran (+ savoir ou −PV),
+    visible même quand la scène est hors champ.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (128 tests).
 -->
 <html lang="fr">
 <head>
@@ -1700,6 +1707,55 @@ body[data-view="cours"].reading .app-header{position:static}
 .rs-note{margin:10px 24px 0;font-family:var(--hand);font-size:1.12rem;font-weight:700;color:var(--note);transform:rotate(-2deg)}
 .run-rest-pose{display:block;width:120px;margin:0 auto 6px;filter:drop-shadow(4px 4px 0 var(--cast))}
 .run-end-pose{float:right;width:96px;margin:-6px -4px 0 8px;filter:drop-shadow(4px 4px 0 var(--cast))}
+/* v4.5 — gamefeel du combat : bonne / mauvaise réponse bien visibles (≤ 400 ms, rien si mouvement réduit) */
+.run-q .option-btn.correct{border-color:#2F6A3D;background:#E5F0E3;color:#1F3D26}
+.run-q .option-btn.wrong{border-color:#A32E26;background:#F6E1DE;color:#5A1712}
+.run-q .option-btn.correct .option-key{background:#2F6A3D;color:#FFFFFF}.run-q .option-btn.wrong .option-key{background:#A32E26;color:#FFFFFF}
+.run-q .option-btn.eliminated{opacity:.4}
+:root[data-theme="dark"] .run-q .option-btn.correct{border-color:#7CC48C;background:#2E3B2C;color:#E5F0E3}
+:root[data-theme="dark"] .run-q .option-btn.wrong{border-color:#F08A80;background:#47292A;color:#F6E1DE}
+.run-q .option-btn{position:relative;overflow:visible}
+.opt-stamp{position:absolute;right:10px;top:-12px;transform-origin:100% 50%;padding:3px 8px;font-size:.75rem;font-weight:900;letter-spacing:.06em;border:2.5px solid currentColor;background:#FBF8F2;transform:rotate(-8deg);box-shadow:2px 2px 0 rgba(37,18,17,.3);pointer-events:none}
+.opt-stamp.ok{color:#2F6A3D}.opt-stamp.ko{color:#A32E26}
+.rs-verdict{position:absolute;z-index:3;left:50%;top:22px;padding:6px 14px;font-size:1.6rem;font-weight:900;letter-spacing:.02em;border:3px solid #FFFFFF;box-shadow:4px 4px 0 rgba(37,18,17,.35);transform:translateX(-50%) rotate(-6deg);white-space:nowrap}
+.rs-verdict.ok{background:#2F6A3D;color:#FFFFFF}.rs-verdict.ko{background:#A32E26;color:#FFFFFF}
+.rs-herow{position:absolute;left:-6px;bottom:-10px;width:140px}.rs-herow .rs-hero{position:static;display:block;width:100%}
+.rs-ouch{z-index:3;top:auto;bottom:170px;left:92px;background:#A32E26;color:#FFFFFF}
+.run-scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+@keyframes fx-stamp{0%{transform:scale(1.7) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes fx-verdict{0%{transform:translateX(-50%) scale(2.6) rotate(-18deg);opacity:0}55%{transform:translateX(-50%) scale(.9) rotate(-4deg);opacity:1}100%{transform:translateX(-50%) scale(1) rotate(-6deg);opacity:1}}
+@keyframes fx-flash-ok{0%{opacity:.75;background:#FFFFFF}100%{opacity:0;background:#FFFFFF}}
+@keyframes fx-flash-ko{0%{opacity:.55;background:#A32E26}100%{opacity:0;background:#A32E26}}
+@keyframes fx-foe-hit{0%{transform:none}25%{transform:translateX(16px) rotate(7deg);filter:brightness(2.2)}60%{transform:translateX(-4px) rotate(-2deg)}100%{transform:none}}
+@keyframes fx-hero-jump{0%{transform:none}40%{transform:translateY(-26px) scale(1.04)}75%{transform:translateY(3px) scaleY(.96)}100%{transform:none}}
+@keyframes fx-foe-lunge{0%{transform:none}40%{transform:translateX(-90px) rotate(-8deg)}100%{transform:none}}
+@keyframes fx-hero-knock{0%{transform:none}40%{transform:translateX(-14px) rotate(-9deg)}70%{transform:translateX(4px) rotate(3deg)}100%{transform:none}}
+@keyframes fx-shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes fx-pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes fx-paper{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media (prefers-reduced-motion: no-preference){
+.run-scene.fx-hit::after{animation:fx-flash-ok 260ms ease-out}
+.run-scene.fx-miss::after{animation:fx-flash-ko 320ms ease-out}
+.run-scene.fx-hit .rs-foe{animation:fx-foe-hit 340ms cubic-bezier(.3,.7,.4,1) 60ms}
+.run-scene.fx-hit .rs-herow{animation:fx-hero-jump 380ms cubic-bezier(.3,1.5,.5,1)}
+.run-scene.fx-miss .rs-foe{animation:fx-foe-lunge 360ms cubic-bezier(.5,0,.3,1)}
+.run-scene.fx-miss .rs-herow{animation:fx-hero-knock 340ms cubic-bezier(.3,.7,.4,1) 120ms}
+.run-scene.fx-miss{animation:fx-shake 300ms ease-out 120ms}
+.run-scene.fx-hit .rs-verdict,.run-scene.fx-miss .rs-verdict{animation:fx-verdict 300ms cubic-bezier(.3,1.5,.5,1) 80ms both}
+.run-scene.fx-hit .rs-hit,.run-scene.fx-miss .rs-hit{animation:rs-hit 320ms cubic-bezier(.3,1.6,.5,1) 160ms both}
+.opt-stamp.fx{animation:fx-stamp 280ms cubic-bezier(.3,1.5,.5,1) both}
+.run-q .option-btn.correct.just{animation:fx-pop 300ms cubic-bezier(.3,1.5,.5,1) !important}
+.run-q.fx-shake{animation:fx-shake 300ms ease-out}
+.rj-burst.fx-paper i{border-radius:1px;box-shadow:1px 1px 0 rgba(37,18,17,.3);animation:fx-paper 380ms cubic-bezier(.2,.8,.3,1) both}
+}
+.fx-banner{position:fixed;z-index:96;left:0;right:0;top:38%;display:flex;justify-content:center;pointer-events:none}
+.fx-banner>span{display:flex;flex-direction:column;align-items:center;padding:10px 26px 8px;border:4px solid #FFFFFF;box-shadow:6px 6px 0 rgba(37,18,17,.35);transform:rotate(-6deg);animation:fx-banner-in 300ms cubic-bezier(.3,1.5,.5,1) both}
+.fx-banner b{font-size:2.6rem;font-weight:900;letter-spacing:.02em;line-height:1}.fx-banner small{font-size:.94rem;font-weight:800;margin-top:4px;opacity:.9}
+.fx-banner.ok>span{background:#2F6A3D;color:#FFFFFF}.fx-banner.ko>span{background:#A32E26;color:#FFFFFF}
+.fx-banner.out>span{animation:fx-banner-out 240ms ease-in both}
+@keyframes fx-banner-in{0%{transform:scale(2.6) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes fx-banner-out{0%{transform:scale(1) rotate(-6deg);opacity:1}100%{transform:scale(.7) translateY(-30px) rotate(-10deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.fx-banner{display:none}}
 </style>
 </head>
 <body>
@@ -4432,7 +4488,7 @@ const TONE_CTA_INK = "rgba(58,20,6,.34)"; // encre sombre sur le bouton terre cu
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "4.4", APP_CACHE = "agora-v4.7";
+const APP_VERSION = "4.5", APP_CACHE = "agora-v4.8";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -7633,6 +7689,32 @@ function runPixelBurstNow(anchor) {
   document.body.appendChild(box);
   setTimeout(() => box.remove(), 460);
 }
+/* grand tampon au centre de l'écran, visible même si la scène est hors champ : entre en 300 ms, repart en 240 ms */
+function runBanner(txt, kind, sub) {
+  if (runReduced()) return;
+  document.querySelectorAll(".fx-banner").forEach(x => x.remove());
+  const b = document.createElement("div"); b.className = "fx-banner " + kind; b.setAttribute("aria-hidden", "true");
+  b.innerHTML = `<span><b>${escapeHtml(txt)}</b>${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</span>`;
+  document.body.appendChild(b);
+  setTimeout(() => b.classList.add("out"), 760);
+  setTimeout(() => b.remove(), 1040);
+}
+function runPaperBurst(anchor, cols) {
+  if (!anchor || runReduced()) return;
+  requestAnimationFrame(() => {
+    if (!anchor.isConnected) return;
+    const r = anchor.getBoundingClientRect(), cx = r.left + window.scrollX + r.width / 2, cy = r.top + window.scrollY + r.height / 2;
+    const box = document.createElement("div"); box.className = "rj-burst fx-paper"; box.setAttribute("aria-hidden", "true"); box.style.height = document.documentElement.scrollHeight + "px";
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2 + Math.random() * 0.5, d = 50 + Math.random() * 80, w = 6 + Math.round(Math.random() * 7), h = 4 + Math.round(Math.random() * 6);
+      const pc = document.createElement("i");
+      pc.style.cssText = `left:${cx}px;top:${cy}px;width:${w}px;height:${h}px;background:${cols[i % cols.length]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 30}px;--rot:${Math.round(Math.random() * 540 - 270)}deg`;
+      box.appendChild(pc);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 460);
+  });
+}
 function runJuice(main, run) {
   const now = { hp: run.hp, maxHp: run.maxHp, drachmes: run.drachmes, fragments: run.fragments, savoir: run.savoir, acte: run.acte, etape: run.etape, finished: !!run.finished, room: !!run.currentRoom };
   const prev = runJuicePrev; runJuicePrev = now;
@@ -7846,11 +7928,14 @@ function renderRunRoom(main, run, hudHtml) {
     const right = item.answered && item.chosenIndex === item.correctIndex, wrong = item.answered && !right;
     const pose = right ? ["victoire", "Ton personnage fait le V de la victoire"] : wrong ? ["boude", "Ton personnage boude"] : ["attend", "Ton personnage attend, bras croisés"];
     const cleanMsg = (item.msg || "").replace(/\p{Extended_Pictographic}️?\s*/gu, "");
+    const fx = item._fx; item._fx = null; // "hit" / "miss" : seulement au rendu qui suit la réponse
+    const sceneCls = item.answered ? (right ? " is-hit" : " is-miss") + (fx && !runReduced() ? " fx-" + fx : "") : "";
     main.innerHTML = `
       ${hudHtml}
-      <section class="run-scene" aria-label="Scène du combat">
+      <section class="run-scene${sceneCls}" aria-label="Scène du combat">
         <img class="rs-bg" src="${runArtSrc("scene", RUN_ART.scene)}" alt="" draggable="false">
-        ${runPoseImg(pose[0], "rs-hero sway", pose[1])}
+        <span class="rs-herow">${runPoseImg(pose[0], "rs-hero sway", pose[1])}</span>
+        ${wrong && item.dmg ? `<span class="rs-hit rs-ouch" aria-hidden="true">−${item.dmg} PV</span>` : ""}
         <div class="rs-foe">
           <div class="rs-tag"><b>${isElite ? "Gardien d'élite" : "Gardien de pierre"}</b><span class="rs-hp" role="img" aria-label="${isElite ? "Gardien d'élite" : "Gardien de pierre"} : ${foeHp} % de vie"><i style="width:${foeHp}%"></i></span></div>
           <img src="${runArtSrc("gardien", RUN_ART.gardien)}" alt="" draggable="false">
@@ -7912,6 +7997,7 @@ function renderRunRoom(main, run, hudHtml) {
         if (!run.learnedQids.includes(q.id)) run.learnedQids.push(q.id);
         answerQuestion("run", q, true);
         item.msg = `✓ Bonne réponse ! +${g.drachmes} Drachmes · +${g.savoir} Savoir${healNote}`;
+        item._fx = "hit"; item.gain = g.savoir;
         playTone("ok");
         triggerHaptic(35);
       } else {
@@ -7922,7 +8008,9 @@ function renderRunRoom(main, run, hudHtml) {
         if (!run.missedQids.includes(q.id)) run.missedQids.push(q.id);
         runRequeue(run, q.id);
         answerQuestion("run", q, false);
+        const hpBefore = run.hp;
         item.msg = "✗ " + applyRunDamage(run, false);
+        item.dmg = hpBefore - run.hp; item._fx = "miss";
         playTone("ko");
         triggerHaptic([45, 45, 45]);
       }
@@ -7930,6 +8018,16 @@ function renderRunRoom(main, run, hudHtml) {
       renderRun(main);
     }));
 
+    if (item.answered) {
+      const chosenBtn = main.querySelector(`[data-ropt="${item.chosenIndex}"]`);
+      if (chosenBtn) chosenBtn.insertAdjacentHTML("beforeend", `<span class="opt-stamp ${right ? "ok" : "ko"}${fx && !runReduced() ? " fx" : ""}" aria-hidden="true">${right ? "TOUCHÉ !" : "RATÉ"}</span>`);
+      if (fx && !runReduced()) {
+        if (right && chosenBtn) runPaperBurst(chosenBtn, ["#2F6A3D", "#FBB45E", "#C0623A", "#FBF8F2"]);
+        if (right) runPaperBurst(main.querySelector(".rs-foe > img"), ["#FBB45E", "#C0623A", "#FBF8F2", "#E2DAD0"]);
+        if (!right) { const qc = main.querySelector(".run-q"); if (qc) qc.classList.add("fx-shake"); }
+        runBanner(right ? "TOUCHÉ !" : "RATÉ…", right ? "ok" : "ko", right ? `+${item.gain || 0} savoir` : (item.dmg ? `−${item.dmg} PV` : "paré !"));
+      }
+    }
     const nBtn = document.getElementById("run-next-q");
     if (nBtn) {
       nBtn.addEventListener("click", () => {
@@ -7937,8 +8035,9 @@ function renderRunRoom(main, run, hudHtml) {
         room.qIndex += 1;
         room.lampText = null;
         renderRun(main);
+        const sc = main.querySelector(".run-scene"); if (sc && sc.getBoundingClientRect().top < 0) sc.scrollIntoView({ block: "start", behavior: runReduced() ? "auto" : "smooth" });
       });
-      nBtn.focus();
+      nBtn.focus({ preventScroll: true });
     }
     return;
   }
@@ -9592,6 +9691,26 @@ function runSelfTests() {
         }
         return (art && cartesOk && !!map && !!hero && places && sway && pose) || [art, cartesOk, !!map, !!hero, places, sway, pose].map(String).join("/");
       } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P13.6 Gamefeel du combat : bonne réponse = verte + tampon TOUCHÉ + éclats ; mauvaise = rouge + RATÉ + secousse ; effets ≤ 400 ms", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        const nd = r.map[0].nodes.find(n => n.type === "epreuve"); if (!nd) return true;
+        enterRunNode(nd); navigateTo("run");
+        const it = r.currentRoom.items[0];
+        m.querySelector(`[data-ropt="${it.correctIndex}"]`).click();
+        const okBtn = m.querySelector(`[data-ropt="${it.correctIndex}"]`);
+        const hit = !!m.querySelector(".run-scene.is-hit") && (runReduced() || /TOUCHÉ/.test(document.querySelector(".fx-banner.ok")?.textContent || "")) && /TOUCHÉ/.test(okBtn.querySelector(".opt-stamp.ok")?.textContent || "") && getComputedStyle(okBtn).backgroundColor !== getComputedStyle(m.querySelector(".run-q")).backgroundColor && (runReduced() || (!!m.querySelector(".run-scene.fx-hit") && !!document.querySelector(".rj-burst.fx-paper, .run-q")));
+        m.querySelector("#run-next-q").click();
+        const it2 = r.currentRoom.items[1], bad = it2.displayOptions.findIndex((_, i) => i !== it2.correctIndex && !(it2.eliminated && it2.eliminated.has && it2.eliminated.has(i)));
+        m.querySelector(`[data-ropt="${bad}"]`).click();
+        const miss = !!m.querySelector(".run-scene.is-miss") && (runReduced() || /RATÉ/.test(document.querySelector(".fx-banner.ko")?.textContent || "")) && !!m.querySelector(`[data-ropt="${bad}"] .opt-stamp.ko`) && (runReduced() || (!!m.querySelector(".run-scene.fx-miss") && !!m.querySelector(".run-q.fx-shake")));
+        const css = Array.from(document.querySelectorAll("style")).map(x => x.textContent).join("");
+        const durs = (css.match(/fx-[a-z-]+ (\d+)ms/g) || []).map(x => +x.match(/(\d+)ms/)[1]);
+        const okDur = durs.length >= 10 && durs.every(x => x <= 400);
+        return (hit && miss && okDur) || [hit, miss, okDur].map(String).join("/");
+      } finally { document.querySelectorAll(".rj-burst, .run-vignette, .fx-banner").forEach(x => x.remove()); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
     });
     t("P12.8 Accueil mobile : les nombres à deux chiffres des pastilles (série, cartes, jours avant l'examen) restent sur une ligne", () => {
       const m = document.getElementById("app-main"), prev = appState.settings.examDate;
