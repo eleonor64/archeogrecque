@@ -182,6 +182,9 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.95 — correctif classeur : l'intercalaire choisi ne gonfle plus vers la gauche ni par-dessus la feuille (retrait du
+    glissement et du z-index de la v0.4.94) ; la page qui tourne vit dans un calque rogné au bord de la feuille, effacé si
+    on touche un autre intercalaire pendant le mouvement.
 v0.4.94 — correctif classeur : les intercalaires restent devant la page qui tourne (la perspective la faisait déborder
     dessus) ; plus de cadre de focus sur l'intercalaire touché au doigt ou à la souris (gardé au clavier).
 v0.4.93 — écran de lancement « Allumage » : le cœur de l'icône s'allume facette par facette sur fond noir, puis
@@ -1969,17 +1972,15 @@ body[data-view="cours"].reading .app-header{position:static}
 .act-bars>span{transform-origin:50% 100%;animation:mv-grow 300ms cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 15ms + 160ms)}
 .mode-grid>*,.mg-list>*,.succ-grid>*,[data-start-run]{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 180ms)}
 .tiles>.tile{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 100ms)}
-.binder{perspective:1400px}
-.binder-tabs{position:relative;z-index:5} /* les intercalaires restent devant la page qui tourne (la perspective l'agrandit) */
-.page-ghost{position:absolute;margin:0;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden;z-index:3}
+/* v0.4.95 : la page qui tourne vit dans un calque à part, rogné au bord droit de la feuille : elle ne déborde jamais
+   sur les intercalaires, qui ne bougent pas (pas de z-index ni d'animation sur eux). */
+.page-flip{position:absolute;overflow:hidden;pointer-events:none;perspective:1400px;z-index:3}
+.page-flip .page-ghost{position:absolute;margin:0;transform-origin:0 50%;backface-visibility:hidden}
 .page-ghost .rings{display:none}
 .page-ghost.flip-away{animation:mv-flip-away 360ms cubic-bezier(.45,.05,.55,.95) forwards}
-.binder-sheet.turn-prev{z-index:4;transform-origin:0 50%;animation:mv-flip-back 360ms cubic-bezier(.45,.05,.55,.95) backwards}
-.binder-sheet.turn-prev .rings{visibility:hidden}
-.turn-next~.binder-tabs [aria-selected="true"],.turn-prev~.binder-tabs [aria-selected="true"]{animation:mv-tab-in 200ms cubic-bezier(.3,1.5,.5,1)}
+.page-ghost.flip-in{animation:mv-flip-back 360ms cubic-bezier(.45,.05,.55,.95) backwards}
 @keyframes mv-flip-away{to{transform:rotateY(-100deg);filter:brightness(.7)}}
 @keyframes mv-flip-back{from{transform:rotateY(-100deg);filter:brightness(.7)}}
-@keyframes mv-tab-in{from{transform:translateX(-6px)}}
 .bs-prog .bar i,.badge-card .bar i,.meter-fill{animation:mv-bar 400ms cubic-bezier(.2,.8,.2,1) 160ms backwards}
 .badge-card{transform-origin:50% 0;animation:mv-swing 400ms cubic-bezier(.3,1.7,.45,1) 60ms backwards}
 @keyframes mv-swing{from{transform:rotate(-4deg)}} /* pivot en haut du badge : il se balance sans sortir des marges */
@@ -5308,7 +5309,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.94", APP_CACHE = "agora-v4.17";
+const APP_VERSION = "0.4.95", APP_CACHE = "agora-v4.18";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5707,12 +5708,18 @@ function renderCours(main) {
         sh.classList.add(to > from ? "turn-next" : "turn-prev");
         // v0.4.93 : vraie page qui tourne autour des anneaux. Suivante : l'ancienne feuille se soulève et part vers la gauche ;
         // précédente : la feuille d'avant revient de la gauche et se rabat sur l'ancienne.
+        // v0.4.95 : tout se joue dans un calque .page-flip rogné au bord droit de la feuille (rien ne passe sur les intercalaires) ;
+        // la vraie nouvelle feuille est dessous, déjà en place. Un nouveau toucher re-rend le cours et efface le calque.
         if (old && box && binder && motionOK()) {
-          old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); old.removeAttribute("role"); old.setAttribute("aria-hidden", "true"); old.inert = true;
-          old.classList.add("page-ghost"); if (to < from) old.style.zIndex = "1";
-          Object.assign(old.style, { left: box.l + "px", top: box.t + "px", width: box.w + "px", height: box.h + "px" });
-          binder.appendChild(old); if (to > from) old.classList.add("flip-away");
-          setTimeout(() => old.remove(), 380);
+          const pad = 40, h = Math.max(box.h, sh.offsetHeight);
+          const ghost = (el, hh) => { el.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); el.removeAttribute("role"); el.removeAttribute("style"); el.inert = true; el.classList.remove("turn-next", "turn-prev"); el.classList.add("page-ghost"); Object.assign(el.style, { left: box.w + "px", top: pad + "px", width: box.w + "px", height: hh + "px" }); return el; };
+          const wrap = document.createElement("div"); wrap.className = "page-flip"; wrap.setAttribute("aria-hidden", "true");
+          Object.assign(wrap.style, { left: (box.l - box.w) + "px", top: (box.t - pad) + "px", width: (2 * box.w) + "px", height: (h + 2 * pad) + "px" });
+          const spine = sh.style.getPropertyValue("--spine"), tone = sh.style.getPropertyValue("--tone-d");
+          if (to > from) { const os = old.style.getPropertyValue("--spine"), ot = old.style.getPropertyValue("--tone-d"); wrap.appendChild(ghost(old, box.h)); old.style.setProperty("--spine", os); old.style.setProperty("--tone-d", ot); old.classList.add("flip-away"); }
+          else { const os = old.style.getPropertyValue("--spine"), ot = old.style.getPropertyValue("--tone-d"); wrap.appendChild(ghost(old, box.h)); old.style.setProperty("--spine", os); old.style.setProperty("--tone-d", ot); // l'ancienne feuille reste à plat dessous, la précédente se rabat dessus
+            const nw = ghost(sh.cloneNode(true), sh.offsetHeight); nw.style.setProperty("--spine", spine); nw.style.setProperty("--tone-d", tone); nw.classList.add("flip-in"); wrap.appendChild(nw); }
+          binder.appendChild(wrap); setTimeout(() => wrap.remove(), 380);
         }
       }
       // focus rendu seulement au clavier (flèches, Entrée) : au doigt ou à la souris, pas de cadre de focus sur l'intercalaire
@@ -11230,15 +11237,17 @@ function runSelfTests() {
       navigateTo("accueil");
       return (a1 === "mv-ticket" && a2 === "mv-ticket" && turn && still) || [a1, a2, turn, still].join(" / ");
     });
-    t("P18.9 Classeur : les intercalaires passent devant la page qui tourne ; pas de cadre de focus après un toucher", () => {
+    t("P18.9 Classeur : la page qui tourne est rognée au bord de la feuille (intercalaires intacts, sans animation) ; pas de cadre de focus après un toucher", () => {
       selectedSeanceId = COURS[0].id; navigateTo("cours");
-      const z = +getComputedStyle(document.querySelector(".binder-tabs")).zIndex;
       const tabs = document.querySelectorAll(".binder-tab"); if (tabs[1]) tabs[1].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
       const noFocus = !document.activeElement || !document.activeElement.classList.contains("binder-tab");
+      const wrap = document.querySelector(".page-flip"), sheet = document.querySelector(".binder > .binder-sheet"), sel = document.querySelector('.binder-tab[aria-selected="true"]');
+      const clipped = !motionOK() || (wrap && getComputedStyle(wrap).overflow === "hidden" && wrap.getBoundingClientRect().right <= sheet.getBoundingClientRect().right + 1);
+      const still = getComputedStyle(sel).animationName === "none" && getComputedStyle(document.querySelector(".binder-tabs")).zIndex === "auto";
       const tabs2 = document.querySelectorAll(".binder-tab"); if (tabs2[2]) tabs2[2].click();
       const kbFocus = !COURS[2] || (document.activeElement && document.activeElement.getAttribute("data-seance") === COURS[2].id);
       navigateTo("accueil");
-      return (z >= 5 && noFocus && kbFocus) || [z, noFocus, kbFocus].join(" / ");
+      return (clipped && still && noFocus && kbFocus) || [clipped, still, noFocus, kbFocus].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
