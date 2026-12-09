@@ -182,6 +182,8 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.96 — réglages redessinés : sections (apparence, examen, révision, sons, Run, sauvegarde), interrupteurs carrés
+    Aqua, thème et ascension en choix segmentés, textes raccourcis, plus d'emoji ni de « Marbre & Terre cuite ».
 v0.4.95 — correctif classeur : l'intercalaire choisi ne gonfle plus vers la gauche ni par-dessus la feuille (retrait du
     glissement et du z-index de la v0.4.94) ; la page qui tourne vit dans un calque rogné au bord de la feuille, effacé si
     on touche un autre intercalaire pendant le mouvement.
@@ -204,7 +206,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (165 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (166 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1986,6 +1988,36 @@ body[data-view="cours"].reading .app-header{position:static}
 @keyframes mv-swing{from{transform:rotate(-4deg)}} /* pivot en haut du badge : il se balance sans sortir des marges */
 #app-main .page>.ticket.next-step{animation:mv-ticket 280ms cubic-bezier(.3,1.4,.5,1) 200ms backwards} /* même spécificité que la cascade, placée après : une seule animation, pas de reprise quand mv-in s'en va */
 }
+/* v0.4.96 — réglages : sections étiquetées, rangées de 54 px, interrupteurs carrés (Aqua quand actif), choix segmentés */
+.st-sec{margin:20px 0 8px;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--text-muted)}
+.st>.st-sec:first-child{margin-top:2px}
+.st-note{margin:6px 2px 0;font-size:.78rem;color:var(--text-muted);line-height:1.35}
+.st-group{border:1.5px solid var(--border);border-radius:2px}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:10px 14px;cursor:pointer}
+.st-row+.st-row{border-top:1px solid var(--border)}
+.st-row>span{min-width:0}
+.st-row b{display:block;font-size:.95rem;font-weight:700;color:var(--text)}
+.st-row small{display:block;margin-top:2px;font-size:.78rem;font-weight:500;color:var(--text-muted);line-height:1.3}
+.st-sw{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:50px;height:30px;margin:0;border-radius:3px;background:var(--border);cursor:pointer;transition:background-color 160ms ease-out}
+.st-sw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:2px;background:var(--text-muted);transition:transform 220ms cubic-bezier(.3,1.4,.5,1)}
+.st-sw:checked{background:#85CED1}
+.st-sw:checked::after{transform:translateX(20px);background:#14262A}
+.st-row-date{flex-wrap:wrap}.st-row-date .st-date{max-width:none}
+.st-sw:focus-visible,.st-date:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.st-date{flex:none;font:inherit;font-size:.85rem;font-weight:700;padding:8px 8px;border:1.5px solid var(--border);border-radius:2px;background:var(--bg);color:var(--text);color-scheme:light dark;max-width:150px}
+.st-seg{display:flex;gap:4px;padding:4px;background:var(--bg-subtle);border-radius:3px}
+.st-seg label{flex:1;position:relative;display:flex}
+.st-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.st-seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:2px;font-size:.88rem;font-weight:800;color:var(--text-muted);transition:background-color 160ms ease-out,color 160ms ease-out}
+.st-seg span .ico{width:16px;height:16px}
+.st-seg input:checked+span{background:#85CED1;color:#14262A}
+.st-seg input:disabled{cursor:not-allowed}.st-seg input:disabled+span{opacity:.45}
+.st-seg input:focus-visible+span{outline:3px solid var(--focus-ring);outline-offset:1px}
+.st-save{padding:12px}
+.st-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.st-btns .btn{justify-content:center;gap:6px;min-height:44px}
+.st-save textarea{width:100%;box-sizing:border-box;font-size:.82rem;resize:vertical}
+.st-danger{display:block;width:100%;margin:22px 0 4px;min-height:46px;background:none;border:1.5px solid var(--border);border-radius:2px;color:var(--red-text,#BB2649);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
 .bs-stamp span{white-space:nowrap;letter-spacing:-.03em} /* v0.4.91 : « TD04 » ne se coupe plus */
 /* v0.4.91 — classeur : marge de la couleur de l'intercalaire ; anneaux en métal qui passent dans des trous perforés */
 .binder-sheet.per-card{border-left:4px solid var(--spine,var(--per))}
@@ -5309,7 +5341,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.95", APP_CACHE = "agora-v4.18";
+const APP_VERSION = "0.4.96", APP_CACHE = "agora-v4.19";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -10228,66 +10260,54 @@ function renderProgres(main) {
 function openSettingsModal() {
   const maxAsc = appState.xp >= 3200 ? 5 : appState.xp >= 2000 ? 3 : appState.xp >= 1200 ? 2 : appState.xp >= 650 ? 1 : 0;
 
-  openModal("⚙️ Paramètres & Sauvegarde", `
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <label>
-        <strong>Thème visuel :</strong>
-        <select id="set-theme">
-          <option value="auto" ${appState.settings.theme === "auto" ? "selected" : ""}>Automatique (système)</option>
-          <option value="light" ${appState.settings.theme === "light" ? "selected" : ""}>Clair (Marbre & Terre cuite)</option>
-          <option value="dark" ${appState.settings.theme === "dark" ? "selected" : ""}>Sombre (Noir de vase)</option>
-        </select>
-      </label>
-
-      <label style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
-        <span><strong>Sons WebAudio synthétisés</strong> (désactivés par défaut)</span>
-        <input type="checkbox" id="set-sound" style="width:22px;height:22px;" ${appState.settings.sound ? "checked" : ""}>
-      </label>
-
-      <label style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
-        <span><strong>Vibrations haptiques</strong> (mobile)</span>
-        <input type="checkbox" id="set-vibrate" style="width:22px;height:22px;" ${appState.settings.vibrate ? "checked" : ""}>
-      </label>
-
-      <label style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
-        <span><strong>Mesure de confiance</strong> (« Sûr / Pas sûr »)</span>
-        <input type="checkbox" id="set-conf" style="width:22px;height:22px;" ${appState.settings.confidenceMode ? "checked" : ""}>
-      </label>
-
-      <label style="display:flex;align-items:center;justify-content:space-between;min-height:48px;">
-        <span><strong>Chrono optionnel 25 s</strong> (bonus de points uniquement)</span>
-        <input type="checkbox" id="set-timer" style="width:22px;height:22px;" ${appState.settings.timerMode ? "checked" : ""}>
-      </label>
-
-      <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;">
-        <span><strong>Date de l'examen</strong> (plafonne les intervalles Leitner, augmente la session du jour)</span>
-        <input type="date" id="set-exam" value="${appState.settings.examDate || ""}">
-      </label>
-
-      <label>
-        <strong>Difficulté Run (Ascension débloquée jusqu'à ${maxAsc}) :</strong>
-        <select id="set-asc">
-          ${[0, 1, 2, 3, 4, 5].map(a => `<option value="${a}" ${appState.settings.ascension === a ? "selected" : ""} ${a > maxAsc ? "disabled" : ""}>Ascension ${a} ${a > maxAsc ? "(verrouillée)" : ""}</option>`).join("")}
-        </select>
-        <small id="set-asc-desc" style="display:block;color:var(--text-muted);">${escapeHtml(ASCENSION_DESC[appState.settings.ascension || 0])}</small>
-      </label>
-
-      <hr style="border:0;border-top:1px solid var(--border);width:100%;">
-      <strong>💾 Transfert de progression (JSON hors ligne)</strong>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-blue" id="set-export-json">⬇️ Exporter JSON</button>
-        <button type="button" class="btn" id="set-import-json">⬆️ Importer JSON</button>
+  // v0.4.96 : réglages rangés par sections, interrupteurs et choix segmentés (plus de cases et de listes déroulantes)
+  const th = appState.settings.theme || "auto", asc = appState.settings.ascension || 0;
+  const sw = (id, on, title, sub) => `<label class="st-row"><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span><input type="checkbox" role="switch" class="st-sw" id="${id}" ${on ? "checked" : ""}></label>`;
+  openModal("RÉGLAGES", `
+    <div class="st">
+      <p class="st-sec">APPARENCE</p>
+      <div class="st-seg" role="radiogroup" aria-label="Thème">
+        ${[["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]].map(([v, l]) => `<label><input type="radio" name="set-theme" value="${v}" ${th === v ? "checked" : ""}><span>${l}</span></label>`).join("")}
       </div>
-      <textarea id="set-json-area" rows="3" placeholder="Colle ici le contenu JSON exporté depuis un autre appareil pour restaurer ta progression..."></textarea>
+      <p class="st-note">Auto suit le réglage du téléphone.</p>
 
-      <button type="button" class="btn" id="set-reset-all" style="color:var(--red-text);margin-top:6px;">🗑️ Réinitialiser toute la progression</button>
+      <p class="st-sec">EXAMEN</p>
+      <div class="st-group">
+        <label class="st-row st-row-date"><span><b>Date de l'examen</b><small>Les révisions se resserrent à l'approche.</small></span><input type="date" class="st-date" id="set-exam" value="${appState.settings.examDate || ""}"></label>
+      </div>
+
+      <p class="st-sec">RÉVISION</p>
+      <div class="st-group">
+        ${sw("set-conf", appState.settings.confidenceMode, "Mesure de confiance", "Demande « Sûr » ou « Pas sûr » après chaque réponse.")}
+        ${sw("set-timer", appState.settings.timerMode, "Chrono de 25 s", "Seulement pour des points bonus, jamais pénalisant.")}
+      </div>
+
+      <p class="st-sec">SONS ET VIBRATIONS</p>
+      <div class="st-group">
+        ${sw("set-sound", appState.settings.sound, "Sons", "")}
+        ${sw("set-vibrate", appState.settings.vibrate, "Vibrations", "Sur téléphone uniquement.")}
+      </div>
+
+      <p class="st-sec">RUN · ASCENSION</p>
+      <div class="st-seg st-seg-asc" role="radiogroup" aria-label="Ascension du Run">
+        ${[0, 1, 2, 3, 4, 5].map(a => `<label><input type="radio" name="set-asc" value="${a}" ${asc === a ? "checked" : ""} ${a > maxAsc ? "disabled" : ""} aria-label="Ascension ${a}${a > maxAsc ? ", verrouillée" : ""}"><span>${a > maxAsc ? svgIcon("lock") : a}</span></label>`).join("")}
+      </div>
+      <p class="st-note" id="set-asc-desc">${escapeHtml(ASCENSION_DESC[asc])}</p>
+
+      <p class="st-sec">SAUVEGARDE</p>
+      <div class="st-group st-save">
+        <div class="st-btns"><button type="button" class="btn" id="set-export-json">${svgIcon("download")}Exporter</button><button type="button" class="btn" id="set-import-json">${svgIcon("upload")}Importer</button></div>
+        <textarea id="set-json-area" rows="3" placeholder="Pour importer, colle ici le contenu d'une sauvegarde exportée depuis un autre appareil."></textarea>
+      </div>
+
+      <button type="button" class="st-danger" id="set-reset-all">Réinitialiser toute la progression</button>
     </div>
   `, close => {
-    document.getElementById("set-theme").addEventListener("change", e => {
+    document.querySelectorAll('[name="set-theme"]').forEach(r => r.addEventListener("change", e => {
       appState.settings.theme = e.target.value;
       applyTheme();
       saveState();
-    });
+    }));
     document.getElementById("set-sound").addEventListener("change", e => {
       appState.settings.sound = e.target.checked;
       saveState();
@@ -10305,11 +10325,11 @@ function openSettingsModal() {
       appState.settings.timerMode = e.target.checked;
       saveState();
     });
-    document.getElementById("set-asc").addEventListener("change", e => {
+    document.querySelectorAll('[name="set-asc"]').forEach(r => r.addEventListener("change", e => {
       appState.settings.ascension = parseInt(e.target.value, 10);
       document.getElementById("set-asc-desc").textContent = ASCENSION_DESC[appState.settings.ascension] || "";
       saveState();
-    });
+    }));
     document.getElementById("set-exam").addEventListener("change", e => {
       appState.settings.examDate = /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : null;
       saveState();
@@ -10351,7 +10371,7 @@ function openSettingsModal() {
     });
 
     document.getElementById("set-reset-all").addEventListener("click", () => {
-      openModal("⚠️ Confirmer la réinitialisation", `
+      openModal("TOUT EFFACER ?", `
         <p>Veux-tu vraiment effacer toutes tes boîtes Leitner, ton XP et tes runs ?</p>
         <div style="display:flex;gap:8px;margin-top:12px;">
           <button type="button" class="btn btn-primary" id="confirm-wipe">Oui, tout effacer</button>
@@ -11248,6 +11268,17 @@ function runSelfTests() {
       const kbFocus = !COURS[2] || (document.activeElement && document.activeElement.getAttribute("data-seance") === COURS[2].id);
       navigateTo("accueil");
       return (clipped && still && noFocus && kbFocus) || [clipped, still, noFocus, kbFocus].join(" / ");
+    });
+    t("P18.10 Réglages : sections, interrupteurs (role=switch), thème et ascension en choix segmentés, plus d'emoji ni de « terre cuite »", () => {
+      openSettingsModal(); const m = document.querySelector(".modal-backdrop:last-of-type") || document.body;
+      const secs = document.querySelectorAll(".st-sec").length, sws = document.querySelectorAll(".st-sw[role='switch']").length;
+      const theme = document.querySelectorAll('[name="set-theme"]').length === 3, ascN = document.querySelectorAll('[name="set-asc"]').length === 6;
+      const txt = document.querySelector(".st").closest("[role='dialog'], .modal, .modal-box") ? document.querySelector(".st").closest("[role='dialog'], .modal, .modal-box").textContent : document.querySelector(".st").textContent;
+      const clean = !/⚙|💾|🗑|Terre cuite|Marbre/.test(txt);
+      const prev = appState.settings.theme; const r = document.querySelector('[name="set-theme"][value="dark"]'); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+      const applied = appState.settings.theme === "dark"; appState.settings.theme = prev; applyTheme(); saveState();
+      closeModal();
+      return (secs >= 6 && sws === 4 && theme && ascN && clean && applied) || [secs, sws, theme, ascN, clean, applied].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
