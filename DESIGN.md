@@ -1,0 +1,135 @@
+# Guide design d'Agora
+
+Notes tirées des articles que tu m'as envoyés (déc. 2026), triées pour Agora : une appli **pour toi et 1 ou 2 personnes**, pas un produit à vendre. Ce qui sert au marketing, au SEO, aux abonnements ou à « faire payer » est écarté (liste en bas).
+
+---
+
+## 1. Partir d'une idée, pas d'un adjectif
+
+Ne jamais demander « propre », « minimal », « premium ». Partir d'un **objet ou d'un monde** qui colle à l'appli, et en tirer la typo, la mise en page, les couleurs, les dessins et les mouvements.
+
+**La phrase d'Agora** (à relire avant chaque écran) :
+
+> *Une liseuse de disquettes en plexi, alimentée par une gemme, qui range tes cours comme des fiches d'archive : on insère un semestre, on lit, on se teste, on part en expédition.*
+
+Tout ce qui ne sert pas cette phrase est suspect. Exemple de test : « est-ce qu'on pourrait trouver ce composant tel quel dans une appli de banque ? » Si oui, il lui manque un morceau du monde d'Agora (un tampon, un intercalaire, une ombre papier, un ticket…).
+
+**Un symbole doit vouloir dire une chose qu'on peut dire à voix haute.** La gemme = « l'énergie du semestre ». La disquette = « un cours ». Le tampon = « c'est corrigé ». Si l'explication devient « ça représente la connaissance et la croissance », on revient à la phrase.
+
+**Viser le précis, pas le bizarre.** « Rends-le unique » donne de l'étrange pour l'étrange. Un détail vrai (le n° d'inventaire d'une œuvre, la date du CM, la cote d'une fiche) vaut mieux qu'un effet.
+
+## 2. Méthode de travail (toi + moi)
+
+1. **Concept** : la phrase ci-dessus, ou une sous-phrase pour la nouvelle fonction.
+2. **Trois directions** avant d'en choisir une. Je ne dois pas construire tout de suite sur la première idée : je montre 3 pistes vraiment différentes, je recommande une, tu choisis.
+3. **Dessin / code**.
+4. **Rendu réel** : capture à 390 px (iPhone) et 1280 px, clair et sombre. Jamais juger depuis le code.
+5. **Critique** : le test à l'aveugle (§6) + la liste des tics (§3).
+6. **Affiner**. Si c'est trop générique, on refait un passage.
+
+## 3. Les tics « appli générée » à éviter
+
+- Les mêmes cartes arrondies répétées partout, en grille.
+- Les dégradés doux partout (fond, boutons, bannières).
+- La mise en page « tableau de bord » : 3 chiffres en tuiles + une liste.
+- Une hiérarchie faible : tout à la même taille, la même graisse.
+- Des espacements irréguliers.
+- Le logo « goutte abstraite », le nom en minuscules arrondies.
+- Une couleur vive par élément.
+
+Agora a déjà ses antidotes, à garder : coins de 2 px, ombres nettes décalées, intercalaires, tickets, gros chiffres façon affiche suisse, dessins faits main.
+
+## 4. Couleur
+
+### Règles retenues
+
+| Règle | Dans Agora |
+|---|---|
+| **Une couleur de marque, beaucoup de neutres** | Aqua Splash (Pantone 2027) est LA couleur. Le reste : Cloud Dancer (Pantone 2026), papier, encre teintée d'aqua. |
+| **60 / 30 / 10** | 60 % fond (Cloud Dancer ; noir complet en sombre), 30 % encre et surfaces (#14262A), 10 % accent (Aqua Splash). L'accent marche parce qu'il est rare. |
+| **Une échelle au lieu d'inventer des teintes** | Chaque couleur a ses marches 50 → 900. Pour un survol ou un fond clair, on prend une marche, on n'invente pas un nouveau code hex. |
+| **Nommer par rôle** | `--accent`, `--text-2`, `--danger`, pas `--orange` ou `--gris-500`. Le mode sombre et les changements deviennent faciles. |
+| **Une seule couleur pour ce qui se touche** | Aqua Splash = ce qui se touche (bouton principal, progression). Ne pas la mettre sur un titre décoratif ou une icône au hasard. |
+| **Rouge = erreur, vert = réussite, rien d'autre** | Ne pas les réutiliser pour décorer une disquette. |
+| **Contraste ≥ 4,5:1 pour le texte** | Surtout les petits textes gris sur Cloud Dancer. L'aqua est clair : texte foncé dessus, et un aqua foncé (#1F6F75) quand il sert de texte. |
+| **Jamais la couleur seule** | Bonne/mauvaise réponse = couleur + ✓/✗ + mot. Déjà en place, à garder pour tout nouvel écran (Run, gemme, stats). |
+| **Juger en place, pas en nuancier** | Une couleur se choisit sur la vraie capture, à côté de ses voisines. |
+| **Atténuer presque tout, un seul moment vif** | Par écran, une seule chose a le droit d'être saturée. Avec la gemme, c'est elle. |
+
+### Petits détails qui comptent
+
+- **Jaune et bleu à même « luminosité » ne se voient pas pareil.** Le jaune terre paraît plus clair qu'il ne l'est, le bleu de Delft plus foncé. Régler à l'œil.
+- **Teinter les gris.** Nos neutres tirent légèrement vers l'aqua (encre #14262A) : pas de gris pur #808080.
+- **Teinter les ombres.** Nos ombres papier restent nettes et décalées (3 px 3 px 0), mais dans l'encre teintée #14262A plutôt qu'en noir pur ; sur un fond coloré, l'ombre prend la teinte du fond.
+- **Le test en noir et blanc.** Passer l'écran en gris : si on ne voit plus ce qui est important, on compte trop sur la couleur.
+
+### Mode sombre
+
+**Fond noir complet #000000**, comme Twitter/X, TikTok, YouTube et Livres d'Apple que tu utilises tous les jours (choix du 2026-12-09, contre le conseil « pas de noir pur » des articles). La profondeur vient des surfaces gris Apple (#1C1C1E, #2C2C2E), le texte est #F5F5F7 et le secondaire #98989F. Les ombres papier décalées deviennent gris foncé #3A3A3C, sinon elles disparaissent sur le noir. L'aqua reste pleine sur le noir, avec du texte noir posé dessus.
+
+### Chaque état se dessine
+
+Bouton et champ : normal, survol, appuyé (enfoncé de 2 px), focus (contour visible au clavier), désactivé. En général, c'est la même couleur une marche plus claire ou plus foncée.
+
+### Palette (Pantone de l'année, 2027 en tête)
+
+| Rôle | Couleur | Pantone |
+|---|---|---|
+| Fond | Cloud Dancer #F0EEE9 | 2026 |
+| Encre | #14262A (teintée d'aqua) | — |
+| Ce qui se touche | Aqua Splash #85CED1 (texte : #1F6F75) | 2027 |
+| Révision | Very Peri #6667AB | 2022 |
+| Stabilo | Illuminating #F5DF4D | 2021 |
+| Tickets, autocollants | Peach Fuzz #FFBE98 | 2024 |
+| Étiquettes papier | Mocha Mousse #A47864 | 2025 |
+| Erreur (réservée, toujours avec ✗) | Viva Magenta #BB2649 | 2023 |
+
+Gemmes des semestres, chacune avec sa taille (toujours anguleuse) : S1 Mocha Mousse en taille émeraude, S2 Peach Fuzz en poire, **S3 Aqua Splash en brillant (semestre en cours, celui des disquettes 01 à 03)**, S4 Cloud Dancer en prisme de quartz (février 2027), S5 Very Peri en marquise, S6 Illuminating en trillion.
+
+Le lecteur doit ressembler à un vrai lecteur : fente en haut d'où dépasse la disquette, mécanique visible à travers le plexi (moteur, rails, tête), voyant « LECTURE », bouton d'éjection. La pierre est sertie à droite dans un chaton octogonal à quatre griffes.
+
+**Lumière de la gemme** (le côté magique) :
+- un halo de la teinte de la pierre, qui respire lentement (3,4 s) ;
+- un reflet blanc qui traverse les facettes ;
+- deux éclats en étoile à 4 branches qui scintillent en décalé.
+
+Seule la pierre choisie a le halo et le reflet ; les semestres à venir sont pâles et sans lumière. Tout s'arrête si l'iPhone demande de réduire les animations. Ces boucles d'ambiance ne sont pas concernées par la règle des 400 ms, qui vaut pour les réponses aux gestes.
+
+## 5. Le monde d'Agora (ce qui doit revenir partout)
+
+Comme une marque qui répète un seul « mouvement de couleur » sur tous ses supports, Agora répète :
+
+- **L'objet** : la liseuse en plexi transparent et ses disquettes.
+- **Le papier** : fiches, intercalaires, tickets, tampons, autocollants, découpes anguleuses à ombre nette.
+- **Aqua Splash** comme seul accent (plus de terre cuite depuis le 2026-12-09).
+- **Les dessins de l'utilisateur** (traits simples) plutôt que des illustrations génériques.
+- **Nouveau, à valider : la gemme** (voir §7), seul endroit où les reflets irisés sont permis.
+
+## 6. Vérifier son travail
+
+- **Rendu à la vraie taille** : 390 px et 1280 px, clair et sombre, polices système d'Apple.
+- **Test à l'aveugle** : donner une capture à un agent neuf qui ne connaît rien d'Agora et demander « c'est quoi ? pour qui ? qu'est-ce que tu retiens ? qu'est-ce qui fait générique ? ». Si la réponse ne ressemble pas à la phrase du §1, le monde n'est pas encore à l'écran.
+- **L'icône à 16 px** : la gemme et la disquette doivent rester lisibles en tout petit (favicon, icône d'appli).
+- **Les choses ennuyeuses** : contraste, débordements à 390 px, textes coupés, cibles tactiles ≥ 44 px.
+
+## 7. Piste : la gemme (« gempunk »)
+
+**Idée** : une gemme taillée, posée dans la liseuse, fournit l'énergie qui fait tourner les disquettes. Changer de gemme = changer de semestre. Esprit solarpunk (technologie douce, artisanale, lumineuse), mais l'énergie vient de pierres taillées au lieu du soleil.
+
+**Ce qu'on garde des planches « exante »** : des solides à facettes (low-poly) aux reflets irisés, chaque pierre avec son dégradé propre (cuivre, lilas, bleu-rose…), et des motifs de fines lignes concentriques.
+
+**Comment l'intégrer sans tomber dans les tics du §3** :
+- La gemme est le **seul** élément irisé de l'appli : le reste reste papier, plexi et aqua.
+- Facettes dessinées en SVG (vrais polygones, arêtes nettes), pas un flou dégradé.
+- Une teinte de gemme par semestre ; la couleur d'accent de l'interface reste Aqua Splash.
+- Un grain léger sur les dégradés pour éviter le rendu « plastique ».
+
+Piste retenue (2026-12-09) : **cœur de la liseuse**. Gemme dans une fenêtre ronde du flanc ; la toucher ouvre l'« écrin des semestres » (S1 à S6, une pierre par couleur Pantone). Maquette : https://claude.ai/artifact/XSmgdyKLvz9JHrbmmn4yUa
+
+## 8. Écarté (pas pour Agora)
+
+- SEO, page d'accueil marketing, partage social.
+- Psychologie du prix, abonnements, « faire riche pour vendre ».
+- Analyse des couleurs des concurrents (« prendre la couleur que personne n'a ») : pas de concurrents ici, la palette vient des couleurs Pantone de l'année.
+- Charte de marque complète, fichiers de logo pour imprimeur.
+- Accessibilité à grande échelle au-delà des bases du §4 et §6 (on garde contraste, couleur jamais seule, focus clavier).
