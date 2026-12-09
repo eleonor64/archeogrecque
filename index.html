@@ -182,6 +182,8 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.92 — nouvelle icône : un cœur taillé en Aqua Splash, en contre-jour (bords clairs, cœur profond, halo)
+    sur fond noir, pour l'écran d'accueil (512, 192, 180) et l'onglet du navigateur.
 v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent en cascade à chaque onglet (220 ms),
     gros chiffres qui comptent (380 ms), barre de maîtrise qui se remplit, voyant qui clignote et pierre qui s'allume à
     l'insertion, fenêtres qui montent (ressort 260 ms) et repartent plus vite (150 ms), pierres de l'écrin qui éclosent
@@ -190,7 +192,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (160 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (161 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -205,7 +207,7 @@ Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (160 tests, 
 <meta name="apple-mobile-web-app-title" content="Agora">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b5523b'/%3E%3Cpath d='M12 22h40L32 10zM14 24h36v4H14zM17 30h5v20h-5zM29.5 30h5v20h-5zM42 30h5v20h-5zM12 52h40v4H12z' fill='%23f4ead5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%' cy='50%' r='48%'%3E%3Cstop offset='.25' stop-color='%2385CED1' stop-opacity='.38'/%3E%3Cstop offset='.6' stop-color='%2385CED1' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%2385CED1' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='150' height='150' rx='30' fill='%23000'/%3E%3Crect width='150' height='150' rx='30' fill='url(%23g)'/%3E%3Cpolygon points='30.0,52.0 44.0,36.0 60.1,53.7 53.4,61.4' fill='%239BD8DA'/%3E%3Cpolygon points='44.0,36.0 62.0,36.0 68.8,53.7 60.1,53.7' fill='%2387C9CE'/%3E%3Cpolygon points='62.0,36.0 75.0,48.0 75.0,59.4 68.8,53.7' fill='%2375BBC2'/%3E%3Cpolygon points='75.0,48.0 88.0,36.0 81.2,53.7 75.0,59.4' fill='%235FA9B4'/%3E%3Cpolygon points='88.0,36.0 106.0,36.0 89.9,53.7 81.2,53.7' fill='%237EC2C8'/%3E%3Cpolygon points='106.0,36.0 120.0,52.0 96.6,61.4 89.9,53.7' fill='%238FD1D4'/%3E%3Cpolygon points='120.0,52.0 116.0,74.0 94.7,71.9 96.6,61.4' fill='%23AFE1E2'/%3E%3Cpolygon points='116.0,74.0 75.0,122.0 75.0,95.0 94.7,71.9' fill='%238BCDD1'/%3E%3Cpolygon points='75.0,122.0 34.0,74.0 55.3,71.9 75.0,95.0' fill='%236CB4BD'/%3E%3Cpolygon points='34.0,74.0 30.0,52.0 53.4,61.4 55.3,71.9' fill='%23A5DCDE'/%3E%3Cpolygon points='75.0,70.0 53.4,61.4 60.1,53.7' fill='%2322575F'/%3E%3Cpolygon points='75.0,70.0 60.1,53.7 68.8,53.7' fill='%23275D65'/%3E%3Cpolygon points='75.0,70.0 68.8,53.7 75.0,59.4' fill='%232B636B'/%3E%3Cpolygon points='75.0,70.0 75.0,59.4 81.2,53.7' fill='%23316B73'/%3E%3Cpolygon points='75.0,70.0 81.2,53.7 89.9,53.7' fill='%232A6169'/%3E%3Cpolygon points='75.0,70.0 89.9,53.7 96.6,61.4' fill='%23235961'/%3E%3Cpolygon points='75.0,70.0 96.6,61.4 94.7,71.9' fill='%231F545C'/%3E%3Cpolygon points='75.0,70.0 94.7,71.9 75.0,95.0' fill='%231D525A'/%3E%3Cpolygon points='75.0,70.0 75.0,95.0 55.3,71.9' fill='%23285F67'/%3E%3Cpolygon points='75.0,70.0 55.3,71.9 53.4,61.4' fill='%2320565E'/%3E%3C/svg%3E">
 <title>Agora — Révision & Roguelite · Grèce antique</title>
 <style>
 :root {
@@ -5244,7 +5246,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.91", APP_CACHE = "agora-v4.14";
+const APP_VERSION = "0.4.92", APP_CACHE = "agora-v4.15";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -11114,6 +11116,10 @@ function runSelfTests() {
       const differ = COURS.length < 2 || seanceTone(COURS[0].id) !== seanceTone(COURS[1].id);
       navigateTo("accueil");
       return (low.length === 0 && noTerra && /data:image\/png/.test(t1 || "") && differ) || ["contraste faible " + low.join(","), noTerra, !!t1, differ].join("/");
+    });
+    t("P18.5 Icône : cœur Aqua Splash en contre-jour dans l'onglet (plus de terre cuite), version 0.4.92 en phase avec le cache", () => {
+      const ic = document.querySelector('link[rel="icon"]').getAttribute("href");
+      return (/85CED1/i.test(ic) && /22575F/i.test(ic) && !/b5523b/i.test(ic) && APP_VERSION === "0.4.92" && APP_CACHE === "agora-v4.15") || [ic.slice(0, 60), APP_VERSION, APP_CACHE].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
