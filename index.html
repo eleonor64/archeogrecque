@@ -182,6 +182,8 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.94 — correctif classeur : les intercalaires restent devant la page qui tourne (la perspective la faisait déborder
+    dessus) ; plus de cadre de focus sur l'intercalaire touché au doigt ou à la souris (gardé au clavier).
 v0.4.93 — écran de lancement « Allumage » : le cœur de l'icône s'allume facette par facette sur fond noir, puis
     l'appli apparaît en fondu (≈ 0,8 s ; rien ne l'attend, un toucher le passe, simple fondu si « réduire les animations »).
     L'écran de lancement suit le thème (fond Cloud Dancer en clair, noir en sombre). Mouvement sur Cours, Entraîner, Run
@@ -199,7 +201,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (164 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (165 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1968,6 +1970,7 @@ body[data-view="cours"].reading .app-header{position:static}
 .mode-grid>*,.mg-list>*,.succ-grid>*,[data-start-run]{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 180ms)}
 .tiles>.tile{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 100ms)}
 .binder{perspective:1400px}
+.binder-tabs{position:relative;z-index:5} /* les intercalaires restent devant la page qui tourne (la perspective l'agrandit) */
 .page-ghost{position:absolute;margin:0;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden;z-index:3}
 .page-ghost .rings{display:none}
 .page-ghost.flip-away{animation:mv-flip-away 360ms cubic-bezier(.45,.05,.55,.95) forwards}
@@ -5305,7 +5308,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.93", APP_CACHE = "agora-v4.16";
+const APP_VERSION = "0.4.94", APP_CACHE = "agora-v4.17";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5695,7 +5698,7 @@ function renderCours(main) {
   `;
   const tabs = [...main.querySelectorAll("[data-seance]")];
   tabs.forEach((btn, i) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", e => {
       const from = COURS.findIndex(c => c.id === selectedSeanceId), old = main.querySelector(".binder-sheet");
       const box = old && { l: old.offsetLeft, t: old.offsetTop, w: old.offsetWidth, h: old.offsetHeight };
       selectedSeanceId = btn.getAttribute("data-seance"); renderCours(main); iconize(main); motionStagger(main);
@@ -5712,7 +5715,8 @@ function renderCours(main) {
           setTimeout(() => old.remove(), 380);
         }
       }
-      const t = main.querySelector(`[data-seance="${selectedSeanceId}"]`); if (t) t.focus();
+      // focus rendu seulement au clavier (flèches, Entrée) : au doigt ou à la souris, pas de cadre de focus sur l'intercalaire
+      const t = main.querySelector(`[data-seance="${selectedSeanceId}"]`); if (t && e.detail === 0) t.focus();
     });
     btn.addEventListener("keydown", e => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); tabs[(i + k + tabs.length) % tabs.length].click(); });
   });
@@ -11225,6 +11229,16 @@ function runSelfTests() {
       const still = [...document.querySelectorAll(".binder-tab:not([aria-selected='true'])")].every(b => getComputedStyle(b).animationName === "none");
       navigateTo("accueil");
       return (a1 === "mv-ticket" && a2 === "mv-ticket" && turn && still) || [a1, a2, turn, still].join(" / ");
+    });
+    t("P18.9 Classeur : les intercalaires passent devant la page qui tourne ; pas de cadre de focus après un toucher", () => {
+      selectedSeanceId = COURS[0].id; navigateTo("cours");
+      const z = +getComputedStyle(document.querySelector(".binder-tabs")).zIndex;
+      const tabs = document.querySelectorAll(".binder-tab"); if (tabs[1]) tabs[1].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+      const noFocus = !document.activeElement || !document.activeElement.classList.contains("binder-tab");
+      const tabs2 = document.querySelectorAll(".binder-tab"); if (tabs2[2]) tabs2[2].click();
+      const kbFocus = !COURS[2] || (document.activeElement && document.activeElement.getAttribute("data-seance") === COURS[2].id);
+      navigateTo("accueil");
+      return (z >= 5 && noFocus && kbFocus) || [z, noFocus, kbFocus].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
