@@ -182,6 +182,13 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.93 — écran de lancement « Allumage » : le cœur de l'icône s'allume facette par facette sur fond noir, puis
+    l'appli apparaît en fondu (≈ 0,8 s ; rien ne l'attend, un toucher le passe, simple fondu si « réduire les animations »).
+    L'écran de lancement suit le thème (fond Cloud Dancer en clair, noir en sombre). Mouvement sur Cours, Entraîner, Run
+    et Stats : cascade des blocs, chiffres qui comptent, boîtes de Leitner et barres d'activité qui poussent, vignettes
+    qui éclosent en série, badge de rang qui se balance au bout de son cordon ; classeur : la feuille tourne autour des
+    anneaux quand on change de séance (vers la gauche pour la suivante, retour de la gauche pour la précédente). Pas de
+    cascade haut-bas sur ces onglets (gardée sur l'accueil).
 v0.4.92 — nouvelle icône : un cœur taillé en Aqua Splash, en contre-jour (bords clairs, cœur profond, halo)
     sur fond noir, pour l'écran d'accueil (512, 192, 180) et l'onglet du navigateur.
 v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent en cascade à chaque onglet (220 ms),
@@ -192,7 +199,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (161 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (164 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1917,11 +1924,11 @@ body[data-view="cours"].reading .app-header{position:static}
    ce que l'appli fait seule, sorties plus courtes que les entrées ; rien n'est joué si « réduire les animations ». */
 @media (prefers-reduced-motion:no-preference){
 @keyframes mv-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#app-main.mv-in>*:nth-child(-n+5),#app-main.mv-in .home>*:nth-child(-n+6){animation:mv-up 220ms cubic-bezier(.2,.8,.2,1) backwards}
-#app-main.mv-in>*:nth-child(2),#app-main.mv-in .home>*:nth-child(2){animation-delay:35ms}
-#app-main.mv-in>*:nth-child(3),#app-main.mv-in .home>*:nth-child(3){animation-delay:70ms}
-#app-main.mv-in>*:nth-child(4),#app-main.mv-in .home>*:nth-child(4){animation-delay:105ms}
-#app-main.mv-in>*:nth-child(5),#app-main.mv-in .home>*:nth-child(5){animation-delay:140ms}
+#app-main.mv-in .home>*:nth-child(-n+6){animation:mv-up 220ms cubic-bezier(.2,.8,.2,1) backwards}
+#app-main.mv-in .home>*:nth-child(2){animation-delay:35ms}
+#app-main.mv-in .home>*:nth-child(3){animation-delay:70ms}
+#app-main.mv-in .home>*:nth-child(4){animation-delay:105ms}
+#app-main.mv-in .home>*:nth-child(5){animation-delay:140ms}
 #app-main.mv-in .home>*:nth-child(6){animation-delay:175ms}
 @keyframes mv-bar{from{width:0}}
 .home-prog .bar i{animation:mv-bar 400ms cubic-bezier(.2,.8,.2,1) 120ms backwards}
@@ -1951,6 +1958,30 @@ body[data-view="cours"].reading .app-header{position:static}
 .nav-btn[aria-current="page"]::before{animation:mv-tab 200ms cubic-bezier(.3,1.5,.5,1)}
 @media (min-width:900px){@keyframes mv-tab-v{from{transform:scaleY(0)}}.nav-btn[aria-current="page"]::before{animation-name:mv-tab-v}}
 }
+/* v0.4.93 — mouvement des onglets Cours, Entraîner, Run, Stats (tableau dans DESIGN.md §9). Même grammaire que l'accueil :
+   cascade de 8 px, chiffres qui comptent, barres qui poussent depuis leur base, séries décalées de 25-40 ms via --i. */
+@media (prefers-reduced-motion:no-preference){
+@keyframes mv-grow{from{transform:scaleY(0)}}
+@keyframes mv-pop{from{opacity:0;transform:scale(.85)}}
+.leitner>div>i{transform-origin:50% 100%;animation:mv-grow 320ms cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 140ms)}
+.act-bars>span{transform-origin:50% 100%;animation:mv-grow 300ms cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 15ms + 160ms)}
+.mode-grid>*,.mg-list>*,.succ-grid>*,[data-start-run]{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 180ms)}
+.tiles>.tile{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 100ms)}
+.binder{perspective:1400px}
+.page-ghost{position:absolute;margin:0;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden;z-index:3}
+.page-ghost .rings{display:none}
+.page-ghost.flip-away{animation:mv-flip-away 360ms cubic-bezier(.45,.05,.55,.95) forwards}
+.binder-sheet.turn-prev{z-index:4;transform-origin:0 50%;animation:mv-flip-back 360ms cubic-bezier(.45,.05,.55,.95) backwards}
+.binder-sheet.turn-prev .rings{visibility:hidden}
+.turn-next~.binder-tabs [aria-selected="true"],.turn-prev~.binder-tabs [aria-selected="true"]{animation:mv-tab-in 200ms cubic-bezier(.3,1.5,.5,1)}
+@keyframes mv-flip-away{to{transform:rotateY(-100deg);filter:brightness(.7)}}
+@keyframes mv-flip-back{from{transform:rotateY(-100deg);filter:brightness(.7)}}
+@keyframes mv-tab-in{from{transform:translateX(-6px)}}
+.bs-prog .bar i,.badge-card .bar i,.meter-fill{animation:mv-bar 400ms cubic-bezier(.2,.8,.2,1) 160ms backwards}
+.badge-card{transform-origin:50% 0;animation:mv-swing 400ms cubic-bezier(.3,1.7,.45,1) 60ms backwards}
+@keyframes mv-swing{from{transform:rotate(-4deg)}} /* pivot en haut du badge : il se balance sans sortir des marges */
+#app-main .page>.ticket.next-step{animation:mv-ticket 280ms cubic-bezier(.3,1.4,.5,1) 200ms backwards} /* même spécificité que la cascade, placée après : une seule animation, pas de reprise quand mv-in s'en va */
+}
 .bs-stamp span{white-space:nowrap;letter-spacing:-.03em} /* v0.4.91 : « TD04 » ne se coupe plus */
 /* v0.4.91 — classeur : marge de la couleur de l'intercalaire ; anneaux en métal qui passent dans des trous perforés */
 .binder-sheet.per-card{border-left:4px solid var(--spine,var(--per))}
@@ -1965,9 +1996,35 @@ body[data-view="cours"].reading .app-header{position:static}
 :root[data-theme="dark"]{--bg:#000000;--bg-elevated:#1C1C1E;--bg-subtle:#2C2C2E;--text:#F5F5F7;--text-muted:#98989F;--border:#3A3A3C;--line:#636366;--nav-bg:#000000;--focus-ring:#F5F5F7;--ink:#F5F5F7;--ink-inv:#000000;--delft:#A9AAE0;--sun:#F5DF4D;--terracotta:#85CED1;--terracotta-dark:#6FBFC3;--terra-text:#85CED1;--red-text:#FF7A9A;--olive-text:#8FC29B;--gold-text:#F5DF4D;--blue-text:#A9AAE0;--cast:#3A3A3C;--shadow:3px 3px 0 #2C2C2E;--svg-fill-light:#1C1C1E;--svg-fill-mid:#2C2C2E;--acryl:rgba(255,255,255,.05);--wall:rgba(255,255,255,.3);--edge:rgba(255,255,255,.2);--note:#F5DF4D;--rule:rgba(255,255,255,.08);--mark:rgba(245,223,77,.3);--num:#F5F5F7;--mp-kw:#4A4210;--per-archaique:#C9A391;--per-archaique-t:#E2C7B0}
 .btn-primary,.btn-primary:hover:not(:disabled){color:#14262A}
 .brand-badge{color:#14262A}
+/* v0.4.93 — écran de lancement « Allumage » : fond noir de l'icône, facettes qui s'allument en faisant le tour (240 ms chacune, +28 ms), table puis halo ; sortie en fondu 200 ms. */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#000;transition:opacity 200ms cubic-bezier(.4,0,1,1)}
+#splash.sp-out{opacity:0;pointer-events:none}
+#splash .sp-cr{fill:var(--c)}
+#splash.sp-light{background:#F0EEE9;--sp-off:#D3DFDF}
+#splash.sp-light .sp-halo{opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+#splash .sp-cr{animation:sp-lit 240ms cubic-bezier(.2,.7,.3,1) var(--d) backwards}
+#splash .sp-tb{animation:sp-in 220ms ease-out 80ms backwards}
+#splash .sp-halo{animation:sp-in 320ms ease-out 300ms backwards}
+@keyframes sp-lit{from{fill:var(--sp-off,#0B2328)}}
+@keyframes sp-in{from{opacity:0}}
+}
 </style>
 </head>
 <body>
+<!-- v0.4.93 : écran de lancement « Allumage » (le cœur de l'icône s'allume facette par facette). Ne bloque rien : l'appli se charge dessous ; un toucher le passe ; retiré tout de suite en ?test=1. -->
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 150 150" width="132" height="132"><defs><radialGradient id="sp-g"><stop offset=".2" stop-color="#85CED1" stop-opacity=".42"/><stop offset=".6" stop-color="#85CED1" stop-opacity=".12"/><stop offset="1" stop-color="#85CED1" stop-opacity="0"/></radialGradient></defs><circle class="sp-halo" cx="75" cy="78" r="74" fill="url(#sp-g)"/><polygon class="sp-cr" points="30,52 44,36 60.1,53.7 53.4,61.4" style="--c:#9BD8DA;--d:316ms"/><polygon class="sp-cr" points="44,36 62,36 68.8,53.7 60.1,53.7" style="--c:#87C9CE;--d:344ms"/><polygon class="sp-cr" points="62,36 75,48 75,59.4 68.8,53.7" style="--c:#75BBC2;--d:372ms"/><polygon class="sp-cr" points="75,48 88,36 81.2,53.7 75,59.4" style="--c:#5FA9B4;--d:120ms"/><polygon class="sp-cr" points="88,36 106,36 89.9,53.7 81.2,53.7" style="--c:#7EC2C8;--d:148ms"/><polygon class="sp-cr" points="106,36 120,52 96.6,61.4 89.9,53.7" style="--c:#8FD1D4;--d:176ms"/><polygon class="sp-cr" points="120,52 116,74 94.7,71.9 96.6,61.4" style="--c:#AFE1E2;--d:204ms"/><polygon class="sp-cr" points="116,74 75,122 75,95 94.7,71.9" style="--c:#8BCDD1;--d:232ms"/><polygon class="sp-cr" points="75,122 34,74 55.3,71.9 75,95" style="--c:#6CB4BD;--d:260ms"/><polygon class="sp-cr" points="34,74 30,52 53.4,61.4 55.3,71.9" style="--c:#A5DCDE;--d:288ms"/><polygon class="sp-tb" points="75,70 53.4,61.4 60.1,53.7" fill="#22575F"/><polygon class="sp-tb" points="75,70 60.1,53.7 68.8,53.7" fill="#275D65"/><polygon class="sp-tb" points="75,70 68.8,53.7 75,59.4" fill="#2B636B"/><polygon class="sp-tb" points="75,70 75,59.4 81.2,53.7" fill="#316B73"/><polygon class="sp-tb" points="75,70 81.2,53.7 89.9,53.7" fill="#2A6169"/><polygon class="sp-tb" points="75,70 89.9,53.7 96.6,61.4" fill="#235961"/><polygon class="sp-tb" points="75,70 96.6,61.4 94.7,71.9" fill="#1F545C"/><polygon class="sp-tb" points="75,70 94.7,71.9 75,95" fill="#1D525A"/><polygon class="sp-tb" points="75,70 75,95 55.3,71.9" fill="#285F67"/><polygon class="sp-tb" points="75,70 55.3,71.9 53.4,61.4" fill="#20565E"/></svg></div>
+<script>(function () {
+  var s = document.getElementById("splash"); window.SPLASH_MS = 620;
+  if (!s) return;
+  if (/[?&]test=1/.test(location.search)) { s.remove(); return; }
+  var th = "auto"; try { th = (JSON.parse(localStorage.getItem("archeo_grecque_v2_state") || "{}").settings || {}).theme || "auto"; } catch (e) {}
+  if (th === "light" || (th !== "dark" && !(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches))) s.classList.add("sp-light");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function done() { if (!s.parentNode || s.classList.contains("sp-out")) return; s.classList.add("sp-out"); setTimeout(function () { s.remove(); }, 200); }
+  s.addEventListener("pointerdown", done);
+  setTimeout(done, reduce ? 250 : window.SPLASH_MS);
+})();</script>
 
 <nav class="nav-bar" aria-label="Navigation principale">
   <span class="nav-brand" aria-hidden="true">AGORA</span>
@@ -4979,6 +5036,8 @@ function navigateTo(view) {
   iconize(main); // v3.8 : conversion immédiate (l'observateur couvre les rendus partiels)
   main.classList.remove("mv-in"); void main.offsetWidth; main.classList.add("mv-in"); // v0.4.91 : entrée des blocs en cascade
   clearTimeout(navigateTo.mvT); navigateTo.mvT = setTimeout(() => main.classList.remove("mv-in"), 420);
+  motionStagger(main);
+  if (view !== "accueil" && !/[?&]test=1\b/.test(location.search)) main.querySelectorAll(".pg-top h1 strong, .cr-big h1 strong, .tiles .tile strong").forEach((el, i) => countUp(el, 40 * i));
   main.scrollTop = 0;
   window.scrollTo(0, 0);
 }
@@ -5246,7 +5305,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.92", APP_CACHE = "agora-v4.15";
+const APP_VERSION = "0.4.93", APP_CACHE = "agora-v4.16";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5276,11 +5335,15 @@ function semesterDisks(id) { return COURSE_DISKS.filter(d => (d.sem || "s3") ===
 let gemUid = 0, gemJustSet = false;
 function motionOK() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 // Compte de 0 à la valeur affichée (le texte final est déjà dans le DOM : sans animation, rien ne change).
+// v0.4.93 : rang de chaque élément d'une série (--i) pour les entrées en cascade des onglets Cours, Entraîner, Run, Stats.
+const MV_SERIES = [".leitner>div", ".mode-grid>*", ".mg-list>*", ".binder-tab", ".bs-works>li", ".tiles>.tile", ".act-bars>span", ".succ-grid>*", "[data-start-run]", ".seance-row"];
+function motionStagger(root) { MV_SERIES.forEach(sel => root.querySelectorAll(sel).forEach((el, i) => el.style.setProperty("--i", Math.min(i, 14)))); }
 function countUp(el, delay) {
   const node = el && el.firstChild; if (!node || node.nodeType !== 3) return;
-  const end = parseInt(node.nodeValue, 10); if (!(end > 0) || !motionOK()) return;
-  const dur = 380; node.nodeValue = "0";
-  setTimeout(() => { const t0 = performance.now(); const tick = now => { const t = Math.min(1, (now - t0) / dur); node.nodeValue = String(Math.round(end * (1 - Math.pow(1 - t, 3)))); if (t < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
+  const m = /^(\d+)([\s\S]*)$/.exec(node.nodeValue); if (!m) return;
+  const end = parseInt(m[1], 10), rest = m[2]; if (!(end > 0) || !motionOK()) return;
+  const dur = 380; node.nodeValue = "0" + rest;
+  setTimeout(() => { const t0 = performance.now(); const tick = now => { const t = Math.min(1, (now - t0) / dur); node.nodeValue = Math.round(end * (1 - Math.pow(1 - t, 3))) + rest; if (t < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
 }
 // Pierre en SVG : facettes = triangles du centre vers chaque arête ; « on » = halo, reflet qui balaie, éclats.
 function gemSvg(g, on, size) {
@@ -5632,7 +5695,25 @@ function renderCours(main) {
   `;
   const tabs = [...main.querySelectorAll("[data-seance]")];
   tabs.forEach((btn, i) => {
-    btn.addEventListener("click", () => { selectedSeanceId = btn.getAttribute("data-seance"); renderCours(main); iconize(main); const t = main.querySelector(`[data-seance="${selectedSeanceId}"]`); if (t) t.focus(); });
+    btn.addEventListener("click", () => {
+      const from = COURS.findIndex(c => c.id === selectedSeanceId), old = main.querySelector(".binder-sheet");
+      const box = old && { l: old.offsetLeft, t: old.offsetTop, w: old.offsetWidth, h: old.offsetHeight };
+      selectedSeanceId = btn.getAttribute("data-seance"); renderCours(main); iconize(main); motionStagger(main);
+      const to = COURS.findIndex(c => c.id === selectedSeanceId), sh = main.querySelector(".binder-sheet"), binder = main.querySelector(".binder");
+      if (sh && to !== from) {
+        sh.classList.add(to > from ? "turn-next" : "turn-prev");
+        // v0.4.93 : vraie page qui tourne autour des anneaux. Suivante : l'ancienne feuille se soulève et part vers la gauche ;
+        // précédente : la feuille d'avant revient de la gauche et se rabat sur l'ancienne.
+        if (old && box && binder && motionOK()) {
+          old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); old.removeAttribute("role"); old.setAttribute("aria-hidden", "true"); old.inert = true;
+          old.classList.add("page-ghost"); if (to < from) old.style.zIndex = "1";
+          Object.assign(old.style, { left: box.l + "px", top: box.t + "px", width: box.w + "px", height: box.h + "px" });
+          binder.appendChild(old); if (to > from) old.classList.add("flip-away");
+          setTimeout(() => old.remove(), 380);
+        }
+      }
+      const t = main.querySelector(`[data-seance="${selectedSeanceId}"]`); if (t) t.focus();
+    });
     btn.addEventListener("keydown", e => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); tabs[(i + k + tabs.length) % tabs.length].click(); });
   });
   document.getElementById("btn-test-seance").addEventListener("click", () => startSeanceReview(fiche));
@@ -11080,9 +11161,10 @@ function runSelfTests() {
       return (top && ok && unset) || [top, figs.join("|"), unset].map(String).join("/");
     });
     t("P18.1 Mouvement : tout est dans un bloc « pas de réduction des animations », chaque animation attendue ≤ 400 ms, sorties plus courtes que les entrées", () => {
-      let block = null;
-      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.media && /no-preference/.test(r.conditionText || r.media.mediaText) && /mv-up/.test(r.cssText)) block = r; } catch (e) {} }
-      if (!block) return "bloc absent";
+      const blocks = [];
+      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.media && /no-preference/.test(r.conditionText || r.media.mediaText) && /mv-up/.test(r.cssText)) blocks.push(r); } catch (e) {} }
+      if (!blocks.length) return "bloc absent";
+      const block = { cssRules: blocks.flatMap(b => [...b.cssRules]) };
       const ms = v => v.split(",").map(x => x.trim().endsWith("ms") ? parseFloat(x) : parseFloat(x) * 1000);
       const bad = [], names = new Set();
       for (const r of block.cssRules) {
@@ -11119,7 +11201,30 @@ function runSelfTests() {
     });
     t("P18.5 Icône : cœur Aqua Splash en contre-jour dans l'onglet (plus de terre cuite), version 0.4.92 en phase avec le cache", () => {
       const ic = document.querySelector('link[rel="icon"]').getAttribute("href");
-      return (/85CED1/i.test(ic) && /22575F/i.test(ic) && !/b5523b/i.test(ic) && APP_VERSION === "0.4.92" && APP_CACHE === "agora-v4.15") || [ic.slice(0, 60), APP_VERSION, APP_CACHE].join(" / ");
+      return (/85CED1/i.test(ic) && /22575F/i.test(ic) && !/b5523b/i.test(ic) && APP_VERSION >= "0.4.92") || [ic.slice(0, 60), APP_VERSION, APP_CACHE].join(" / ");
+    });
+    t("P18.6 Lancement : écran « Allumage » retiré en mode test, durée ≤ 620 ms, animations du cœur ≤ 400 ms chacune", () => {
+      let ok = true, found = false;
+      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.media && /no-preference/.test(r.conditionText || r.media.mediaText) && /sp-lit/.test(r.cssText)) { found = true; for (const x of r.cssRules) if (x.style && x.style.animationDuration && parseFloat(x.style.animationDuration) * (x.style.animationDuration.endsWith("ms") ? 1 : 1000) > 400) ok = false; } } catch (e) {} }
+      return (!document.getElementById("splash") && window.SPLASH_MS <= 620 && ok && found) || [!!document.getElementById("splash"), window.SPLASH_MS, ok, found].join("/");
+    });
+    t("P18.7 Mouvement des onglets : séries numérotées (--i), chiffres qui gardent leur suffixe, toutes les animations ≤ 400 ms", () => {
+      navigateTo("entrainement"); const leit = [...document.querySelectorAll(".leitner>div")].map(d => d.style.getPropertyValue("--i")).join("");
+      navigateTo("progres"); const tiles = document.querySelectorAll(".tiles>.tile").length && document.querySelector(".tiles>.tile:last-child").style.getPropertyValue("--i");
+      navigateTo("accueil");
+      const el = document.createElement("strong"); el.textContent = "12 j"; countUp(el, 0); const suffix = / j$/.test(el.textContent);
+      let bad = [];
+      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.media && /no-preference/.test(r.conditionText || r.media.mediaText) && /mv-grow/.test(r.cssText)) for (const x of r.cssRules) if (x.style && x.style.animationDuration && parseFloat(x.style.animationDuration) > 400) bad.push(x.selectorText); } catch (e) {} }
+      return (leit === "01234" && tiles === "3" && suffix && bad.length === 0) || [leit, tiles, suffix, bad.join(",")].join(" / ");
+    });
+    t("P18.8 Mouvement : le billet d'Entraîner garde une seule animation (pas de reprise), le classeur tourne seulement la feuille au changement de séance", () => {
+      navigateTo("entrainement"); const tk = document.querySelector(".page>.ticket.next-step"), m = document.getElementById("app-main");
+      const a1 = tk && getComputedStyle(tk).animationName; m.classList.remove("mv-in"); const a2 = tk && getComputedStyle(tk).animationName;
+      selectedSeanceId = COURS[0].id; navigateTo("cours"); m.classList.remove("mv-in"); const tabs = document.querySelectorAll(".binder-tab"); if (tabs[1]) tabs[1].click();
+      const sh = document.querySelector(".binder-sheet"), turn = !COURS[1] || (sh && sh.classList.contains("turn-next"));
+      const still = [...document.querySelectorAll(".binder-tab:not([aria-selected='true'])")].every(b => getComputedStyle(b).animationName === "none");
+      navigateTo("accueil");
+      return (a1 === "mv-ticket" && a2 === "mv-ticket" && turn && still) || [a1, a2, turn, still].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");

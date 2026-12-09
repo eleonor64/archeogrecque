@@ -151,3 +151,13 @@ Règles : rien qu'on attend ne dure plus de 400 ms ; **ressorts** pour ce que le
 | Pierre sertie (après choix) | « clac » dans le chaton | la pierre tombe de 14 px, dépasse un peu (1,12) et se pose, le halo flashe | 320 ms · ressort | changement instantané |
 | Billet « Prochaine étape » | inviter au tap | le billet glisse de 10 px et se penche à sa place, après les chiffres | 280 ms · ressort, +160 ms | billet statique |
 | Onglet actif (barre du bas) | suivre le doigt | le trait au-dessus de l'onglet s'étire depuis le centre | 200 ms · ressort | trait qui apparaît |
+| Lancement de l'appli (v0.4.93, « Allumage ») | prolonger l'icône qu'on vient de toucher | fond noir, les 10 facettes du bord du cœur s'allument en faisant le tour (+28 ms), la table puis le halo, puis fondu vers l'appli | 240 ms par facette, ≈ 620 ms puis fondu 200 ms · décélération | écran blanc ou logo figé |
+| Onglets Cours, Entraîner, Run, Stats (v0.4.93) | aucun : pas de cascade haut-bas, seuls certains objets bougent | — | — | (décidé à l'usage : la cascade reste propre à l'accueil) |
+| Gros chiffres (cartes à revoir, séances, % maîtrisé, 4 tuiles des Stats) | donner envie | comptent de 0 à leur valeur en gardant l'unité (« 12 j »), +40 ms entre tuiles | 380 ms · décélération | chiffre fixe |
+| Boîtes de Leitner, barres d'activité | lire une quantité | chaque barre pousse depuis sa base, de gauche à droite (+40 ms ; +15 ms pour les jours) | 320 ms · ressort / 300 ms · décélération | barres déjà hautes |
+| Vignettes de modes, succès, reliques, tuiles | montrer qu'il y a des objets à prendre | éclosion 0,85 → 1 en série (+30 ms) | 240 ms · ressort | grille posée |
+| Classeur : changer de séance | feuilleter un vrai classeur | la page tourne autour des anneaux : séance suivante, l'ancienne feuille se soulève et part vers la gauche (0 → −100°, elle s'assombrit) ; séance précédente, la feuille revient de la gauche et se rabat ; l'intercalaire choisi avance d'un cran | 360 ms · courbe en S · intercalaire 200 ms · ressort | feuille remplacée d'un coup |
+| Stats : badge de rang | objet suspendu à un cordon | le badge se balance depuis le haut (−4° → −1°, sans sortir des marges) et se stabilise | 400 ms · ressort | badge posé |
+| Barres de progression (séance, XP du rang) | relier le % à la barre | remplissage depuis 0 | 400 ms · décélération, +160 ms | barre déjà pleine |
+
+Le lancement est la seule séquence au-delà de 400 ms : rien ne l'attend (l'appli se charge dessous) et un toucher la passe.
