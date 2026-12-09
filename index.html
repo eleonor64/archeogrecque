@@ -160,7 +160,18 @@ v4.7 (P15) — disquette 03 « Égypte ancienne » (cours d'Arts et civilisation
     pyramides, complexe pyramidal, coupe de Khéops, canopes, momification, temple solaire) et 8 pour Nantes (frise,
     enceinte du Bas-Empire, opus mixtum, ville bipolaire, trois enceintes, Pirmil, artillerie, Grégoire le Grand),
     affichés dans les fiches et sous les questions après réponse ; règles d'association propres à chaque disquette.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (145 tests).
+v4.8 (P16) — ajouter ses propres cours. Tiroir des disquettes « + Ajouter un cours » et classeur « + Ajouter une séance »
+    ouvrent un écran en 3 étapes : préparer (modèle Excel téléchargeable, prompt à copier pour une IA), choisir la
+    disquette (existante ou nouvelle matière : nom, couleur, icône), importer (.xlsx, CSV/TSV ou tableau collé depuis
+    Excel, Numbers ou la réponse Markdown d'une IA). Un seul tableau de 8 colonnes, une ligne par élément : MATIERE,
+    SEANCE, ESSENTIEL, PARTIE, POINT, QUESTION (bonne réponse + 2 ou 3 mauvaises + explication), VOCAB, COMPARAISON,
+    PIEGE ; mots importants entre *étoiles* (ou en gras dans Excel). Vérification avant ajout (remarques numérotées par
+    ligne, alerte si la bonne réponse est trop souvent la plus longue). Les séances deviennent fiches, notions,
+    vocabulaire cliquable et questions Leitner ; une matière ajoutée devient la disquette 04, 05… avec un Run « Grand
+    oral » (actes = tiers du semestre, reliques de la disquette 01) dès 30 questions. Suppression en deux temps depuis
+    « Mes ajouts » (progression effacée, disquette vide retirée). Sauvegarde : champs userCourses / userSeances, même
+    clé. 50/50 et indices compatibles avec 3 réponses ; blocs vides de la lecture masqués.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (153 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1069,9 +1080,9 @@ h1,h2,h3,.serif{font-weight:600;letter-spacing:-.005em}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--per-archaique:#D98A5F;--per-classique:#5FA3C7;--per-hellenistique:#C8A24A;--per-archaique-t:#EE9E79;--per-classique-t:#86C3E2;--per-hellenistique-t:#E2C26E}}
 :root[data-theme="dark"]{--per-archaique:#D98A5F;--per-classique:#5FA3C7;--per-hellenistique:#C8A24A;--per-archaique-t:#EE9E79;--per-classique-t:#86C3E2;--per-hellenistique-t:#E2C26E}
 .per{--per:var(--line);--per-t:var(--text)}
-.per-archaique,.per-antique,.per-origines{--per:var(--per-archaique);--per-t:var(--per-archaique-t)}
-.per-classique,.per-medieval,.per-ancien{--per:var(--per-classique);--per-t:var(--per-classique-t)}
-.per-hellenistique,.per-moderne,.per-embaumement{--per:var(--per-hellenistique);--per-t:var(--per-hellenistique-t)}
+.per-archaique,.per-antique,.per-origines,.per-p1{--per:var(--per-archaique);--per-t:var(--per-archaique-t)}
+.per-classique,.per-medieval,.per-ancien,.per-p2{--per:var(--per-classique);--per-t:var(--per-classique-t)}
+.per-hellenistique,.per-moderne,.per-embaumement,.per-p3{--per:var(--per-hellenistique);--per-t:var(--per-hellenistique-t)}
 .per-card{border-left:4px solid var(--per)}
 /* v4.6 — disquette sans corpus d'œuvres (Nantes, Égypte) : on masque les modes « commentaire d'œuvre » */
 body[data-course]:not([data-course="grece"]) :is(#tr-inconnu,#mg-plan,#mg-fiche,#mg-comp,#mg-err,#mg-reco,#mg-fill,#home-sc-inconnu,#home-atelier,#home-inconnu,#home-sujet-type,#home-go-minigames,.atelier-card){display:none!important}
@@ -1198,7 +1209,7 @@ body[data-course]:not([data-course="grece"]) :is(#tr-inconnu,#mg-plan,#mg-fiche,
 .content-stats strong{font-family:var(--font-serif);font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.1}
 .content-stats span{font-size:.78rem;color:var(--text-muted)}
 .hero-title{margin:10px 0 14px;font-size:1.8rem;line-height:1.08;letter-spacing:-.01em}.hero-title .ht-sub{display:block;margin-top:5px;font-size:1.02rem;font-weight:500;font-style:italic;line-height:1.3;letter-spacing:0;color:var(--text-muted)}.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.hero-stat{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-elevated)}.hero-stat .ico{flex:0 0 auto;width:18px;height:18px;color:var(--terra-text);stroke-width:1.6}.hero-stat:last-child:nth-child(odd){grid-column:1/-1}.hero-stat strong{flex:none;white-space:nowrap;font-family:var(--font-serif);font-size:1.4rem;line-height:1;font-variant-numeric:tabular-nums}.hero-stat span{font-size:.8rem;line-height:1.2;color:var(--text-muted)}.om-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 2px;font-weight:700;font-size:.95rem;border-top:1px solid var(--border)}.om-sum::-webkit-details-marker{display:none}.om-chev{width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.3,1.4,.5,1)}details[open]>.om-sum .om-chev{transform:translateY(2px) rotate(-135deg)}@media (prefers-reduced-motion: reduce){.om-chev{transition:none}}.tone-d{position:relative;isolation:isolate;overflow:clip;--tone-d:var(--tone-hero)}.tone-d>.badge-terracotta,.tone-d>.badge:not([class*="badge-"]){background:var(--bg-elevated)}.tone-d::before{content:"";position:absolute;top:0;right:0;width:240px;height:170px;max-width:70%;background:var(--tone-d) no-repeat top right/240px 170px;pointer-events:none;z-index:-1;border-top-right-radius:inherit}
-.tone-d.per-archaique,.tone-d.per-antique,.tone-d.per-origines{--tone-d:var(--tone-d-arch,var(--tone-hero))}.tone-d.per-classique,.tone-d.per-medieval,.tone-d.per-ancien{--tone-d:var(--tone-d-clas,none)}.tone-d.per-hellenistique,.tone-d.per-moderne,.tone-d.per-embaumement,.tone-d.card-gold{--tone-d:var(--tone-d-hell,none)}
+.tone-d.per-archaique,.tone-d.per-antique,.tone-d.per-origines,.tone-d.per-p1{--tone-d:var(--tone-d-arch,var(--tone-hero))}.tone-d.per-classique,.tone-d.per-medieval,.tone-d.per-ancien,.tone-d.per-p2{--tone-d:var(--tone-d-clas,none)}.tone-d.per-hellenistique,.tone-d.per-moderne,.tone-d.per-embaumement,.tone-d.per-p3,.tone-d.card-gold{--tone-d:var(--tone-d-hell,none)}
 .next-step,.tone-ht{position:relative;isolation:isolate;overflow:hidden}.next-step::after,.tone-ht::after{content:"";position:absolute;inset:0;background:var(--tone-cta) no-repeat right center/220px 96px;pointer-events:none;z-index:-1}
 .stamp:not(.swipe-stamp){-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.1%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.6%200%200%200%202.15%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-size:120px 120px;mask-size:120px 120px}
 .in-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1438,7 +1449,7 @@ details>summary{list-style-position:inside}
 .bs-stamp{flex:none;width:52px;height:58px;padding:5px;transform:rotate(-3deg);background:radial-gradient(circle at 4px 4px,transparent 3px,var(--bg-elevated) 3.4px) -4px -4px/8px 8px}
 .bs-stamp span{width:100%;height:100%;background:var(--tab,var(--per,#353B56));color:var(--tab-fg,#FBF8F2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;font-size:.94rem}
 .bs-stamp small{font-size:.44rem;letter-spacing:.1em;margin-top:3px}
-.per-archaique,.per-antique,.per-origines{--per:#B5673E}.per-classique,.per-medieval,.per-ancien{--per:#353B56}.per-hellenistique,.per-moderne,.per-embaumement{--per:#9C7A2B}
+.per-archaique,.per-antique,.per-origines,.per-p1{--per:#B5673E}.per-classique,.per-medieval,.per-ancien,.per-p2{--per:#353B56}.per-hellenistique,.per-moderne,.per-embaumement,.per-p3{--per:#9C7A2B}
 .bs-top h2{margin:0;font-family:var(--font-sans);font-size:1.12rem;font-weight:900;letter-spacing:-.02em;line-height:1.12}
 .bs-prog{display:flex;align-items:center;gap:10px}.bs-prog .bar{flex:1;height:6px;background:var(--border)}.bs-prog .bar i{display:block;height:100%;background:var(--ink)}
 .bs-prog strong{font-size:1.12rem;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
@@ -1780,6 +1791,49 @@ body[data-view="cours"].reading .app-header{position:static}
 @keyframes fx-banner-in{0%{transform:scale(2.6) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:scale(1) rotate(-6deg);opacity:1}}
 @keyframes fx-banner-out{0%{transform:scale(1) rotate(-6deg);opacity:1}100%{transform:scale(.7) translateY(-30px) rotate(-10deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.fx-banner{display:none}}
+/* v4.8 — écran « Ajouter un cours » (même langage papier découpé : coins à 2 px, ombres nettes) */
+.uc{display:flex;flex-direction:column;gap:14px;max-width:720px;margin:0 auto}
+.uc-h{font-size:1.9rem;line-height:1.05;margin:4px 0 0;letter-spacing:-.01em}
+.uc-lead{margin:0;color:var(--text-muted);font-size:.95rem}
+.uc-step{padding:16px;margin:0}
+.uc-step h2{font-size:1.08rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.uc-step p{margin:0 0 4px;font-size:.92rem}
+.uc-num{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;background:var(--text);color:var(--bg);font-size:.85rem;border-radius:2px}
+.uc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.uc-row .btn{flex:1 1 160px;justify-content:center;gap:8px}
+.uc-note{font-size:.85rem;color:var(--text-muted);margin:8px 0 0;min-height:1em}
+.uc-help{margin-top:10px;font-size:.88rem}.uc-help summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;list-style:none}.uc-help summary::-webkit-details-marker{display:none}.uc-help summary::after{content:"+";margin-left:auto;font-size:1.1rem}.uc-help[open] summary::after{content:"–"}
+#uc-preview .btn-block{justify-content:center}
+.uc-help dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.uc-help dt{font-weight:800;font-size:.78rem;letter-spacing:.04em}.uc-help dd{margin:0}
+.uc-help code{background:var(--bg-subtle);padding:0 4px;border-radius:2px}
+.uc-pre{white-space:pre-wrap;font-size:.78rem;line-height:1.45;background:var(--bg-subtle);border:1px solid var(--border);border-radius:2px;padding:10px;max-height:320px;overflow:auto;margin:6px 0 0}
+.uc-dest{display:grid;gap:6px;margin-top:8px}
+.uc-dest label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:2px;cursor:pointer;min-height:44px;font-size:.92rem;background:var(--bg)}
+.uc-dest label:has(input:checked){border-color:var(--text);box-shadow:3px 3px 0 var(--text)}
+.uc-dest input{accent-color:var(--terracotta);width:18px;height:18px;margin:0}
+.uc-dest i,.uc-mine h3 i{width:16px;height:16px;border-radius:2px;flex:none;display:inline-block}
+.uc-dest .uc-plus{display:grid;place-items:center;font-style:normal;font-weight:800;border:1.5px dashed var(--text);font-size:.8rem;line-height:1}
+.uc-new{display:grid;gap:10px;margin-top:12px}.uc-new[hidden]{display:none}
+.uc-new label{display:grid;gap:4px;font-size:.85rem;font-weight:700}
+.uc-new input[type=text],#uc-paste{font:inherit;font-weight:400;font-size:.95rem;padding:10px;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--text);width:100%;box-sizing:border-box}
+.uc-new input[aria-invalid=true]{border-color:var(--terracotta)}
+.uc-lab{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px}
+.uc-sw,.uc-ic{display:flex;flex-wrap:wrap;gap:8px}
+.uc-sw button{width:36px;height:36px;border-radius:2px;border:0;cursor:pointer}
+.uc-ic button{width:40px;height:40px;border-radius:2px;border:1px solid var(--border);background:var(--bg);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.uc-sw button[aria-checked=true],.uc-ic button[aria-checked=true]{outline:2px solid var(--text);outline-offset:2px}
+.uc-file{position:relative;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin-top:4px}.uc-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.uc-file:focus-within{outline:2px solid var(--focus-ring,var(--text));outline-offset:2px}
+#uc-paste{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;min-height:110px;resize:vertical}
+#uc-preview{margin-top:10px;display:grid;gap:10px}
+.uc-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.uc-sum strong{font-size:1.2rem}.uc-sum span{color:var(--text-muted);font-size:.9rem}
+.uc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}.uc-list li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;padding:6px 0;border-top:1px dashed var(--border)}.uc-list small{color:var(--text-muted);white-space:nowrap}
+.uc-warn{font-size:.85rem;border-left:3px solid var(--terracotta);padding:4px 10px;background:var(--bg-subtle)}.uc-warn summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px;min-height:36px}.uc-warn ul{margin:4px 0 6px;padding-left:18px}
+.uc-mine h3{font-size:.9rem;margin:12px 0 4px;display:flex;align-items:center;gap:8px}
+.uc-mine ul{list-style:none;margin:0;padding:0}.uc-mine li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:.9rem}
+.uc-mine li small{display:block;color:var(--text-muted);font-size:.78rem}
+.uc-del.uc-armed{background:var(--terracotta);color:#FBF8F2;border-color:var(--terracotta)}
+.cr-add-row{display:flex;justify-content:center;margin-top:10px}
+.disk-add:not(:disabled){cursor:pointer}
 </style>
 </head>
 <body>
@@ -4139,6 +4193,8 @@ function defaultState() {
     unlockedAchievements: [],
     activeRun: null,
     course: "grece", // v4.6 : disquette insérée
+    userCourses: [], // v4.8 : matières ajoutées (disquettes 04 et suivantes)
+    userSeances: [], // v4.8 : séances importées, rattachées à n'importe quelle disquette
     settings: {
       theme: "auto", // auto | light | dark
       sound: false,  // désactivé par défaut
@@ -4203,7 +4259,10 @@ function migrateState(parsed) {
   if (!isPlainObject(merged.inconnu.drafts)) merged.inconnu.drafts = {};
   if (!Array.isArray(merged.inconnu.history)) merged.inconnu.history = [];
   // v4.6 : disquette insérée (cours courant)
-  if (!["grece", "nantes", "egypte"].includes(merged.course)) merged.course = "grece";
+  if (!Array.isArray(merged.userCourses)) merged.userCourses = [];
+  if (!Array.isArray(merged.userSeances)) merged.userSeances = [];
+  merged.userSeances = merged.userSeances.filter(x => x && x.id && x.course && Array.isArray(x.questions) && Array.isArray(x.notions));
+  if (!["grece", "nantes", "egypte"].includes(merged.course) && !merged.userCourses.some(c => c && c.id === merged.course)) merged.course = "grece";
   // v3.1 : champ ajouté sans changer la clé ni la version de sauvegarde
   if (typeof merged.examPromptDone !== "boolean" || (merged.settings && merged.settings.examDate)) merged.examPromptDone = !!(merged.examPromptDone === true || (merged.settings && merged.settings.examDate));
   merged.version = STATE_VERSION;
@@ -4776,6 +4835,7 @@ function navigateTo(view) {
   else if (view === "entrainement") renderEntrainement(main);
   else if (view === "run") renderRun(main);
   else if (view === "progres") renderProgres(main);
+  else if (view === "ajout") renderAjout(main);
   iconize(main); // v3.8 : conversion immédiate (l'observateur couvre les rendus partiels)
   main.scrollTop = 0;
   window.scrollTo(0, 0);
@@ -4833,12 +4893,13 @@ function maybeAskExamDate(force) {
 /* v3.3 — couleur d'époque (archaïque / classique / hellénistique), déduite des questions de chaque séance */
 const PERIODE_INFO = { archaique: { nom: "Archaïque", dates: "v. 700 – 480" }, classique: { nom: "Classique", dates: "480 – 323" }, hellenistique: { nom: "Hellénistique", dates: "323 – 31" },
   antique: { nom: "Antiquité & haut Moyen Âge", dates: "Ier s. av. – XIe s." }, medieval: { nom: "Moyen Âge ducal", dates: "XIIe – XVe s." }, moderne: { nom: "Époque moderne", dates: "1477 – XVIIIe s." },
-  origines: { nom: "Prédynastique", dates: "v. 5000 – 3150" }, ancien: { nom: "Ancien Empire", dates: "v. 2750 – 2250" }, embaumement: { nom: "Momification", dates: "toutes époques" } };
+  origines: { nom: "Prédynastique", dates: "v. 5000 – 3150" }, ancien: { nom: "Ancien Empire", dates: "v. 2750 – 2250" }, embaumement: { nom: "Momification", dates: "toutes époques" },
+  p1: { nom: "Début du semestre", dates: "premières séances" }, p2: { nom: "Milieu du semestre", dates: "séances du milieu" }, p3: { nom: "Fin du semestre", dates: "dernières séances" } };
 function seancePeriode(sid) {
   const n = {}; QUESTION_BANK.forEach(q => { if (q.seance === sid && PERIODE_INFO[q.periode]) n[q.periode] = (n[q.periode] || 0) + 1; });
   return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || "classique";
 }
-function invNumber(q) { const n = parseInt(String(q.id).replace(/\D/g, ""), 10); return "Inv. " + String(isNaN(n) ? 0 : n).padStart(3, "0"); }
+function invNumber(q) { const m = String(q.id).match(/q(\d+)$/), n = parseInt(m ? m[1] : String(q.id).replace(/\D/g, ""), 10); return "Inv. " + String(isNaN(n) ? 0 : n).padStart(3, "0"); }
 function seanceCode(sid) { return String(SEANCE_META[sid] || sid).split(" · ")[0]; }
 function ficheHead(q, meta, extra, blind) {
   if (blind) return `<div class="q-tags fiche-head"><span class="fh-inv">${escapeHtml(invNumber(q))}</span><span>TD ?</span><span class="badge badge-terracotta">À l'aveugle</span><span class="badge badge-blue">Boîte ${meta.boite}</span>${extra || ""}</div>`;
@@ -5043,7 +5104,7 @@ const TONE_CTA_INK = "rgba(58,20,6,.34)"; // encre sombre sur le bouton terre cu
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "4.7", APP_CACHE = "agora-v4.10";
+const APP_VERSION = "4.8", APP_CACHE = "agora-v4.11";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5066,8 +5127,9 @@ function openDiskDrawer(eject) {
   const show = () => {
     const cur = currentDisk();
     openModal(`DISQUETTES · ${String(COURSE_DISKS.length).padStart(2, "0")}`, `<div class="disk-grid">${COURSE_DISKS.map(k => `<button type="button" class="disk-pick" data-disk="${k.id}" aria-current="${k.id === cur.id}" aria-label="${escapeHtml(k.name)}${k.id === cur.id ? ", en lecture" : ""}"><span class="mini" style="--dk:${k.color}"><b>${k.code}</b></span><span class="nm">${escapeHtml(k.short)}</span><span class="st">${k.id === cur.id ? "en lecture" : withCourse(k.id, courseMasteryPct) + " %"}</span></button>`).join("")}</div>
-      <button type="button" class="disk-add" disabled>+ Ajouter un cours (bientôt)</button>`, close => {
+      <button type="button" class="disk-add" id="disk-add">+ Ajouter un cours</button>`, close => {
       document.getElementById("active-modal-backdrop").classList.add("disk-sheet");
+      document.getElementById("disk-add").addEventListener("click", () => { close(); ucTarget = "new"; navigateTo("ajout"); });
       document.querySelectorAll("[data-disk]").forEach(b => b.addEventListener("click", () => {
         close();
         if (switchCourse(b.getAttribute("data-disk"))) { homeDiskInserted = false; navigateTo("accueil"); return; }
@@ -5324,7 +5386,7 @@ function renderCours(main) {
       </div>
       <div class="cr-big">
         <h1><strong>${String(COURS.length).padStart(2, "0")}</strong><span>séances <br>au classeur</span></h1>
-        <p>${OEUVRES_COMMENTAIRE.length ? OEUVRES_COMMENTAIRE.length + " œuvres" : Object.keys(VOCAB_DICT).length + " termes"}<small>${coursePct} % maîtrisé</small></p>
+        <p>${OEUVRES_COMMENTAIRE.length ? OEUVRES_COMMENTAIRE.length + " œuvres" : Object.keys(VOCAB_DICT).length + " " + plural(Object.keys(VOCAB_DICT).length, "terme", "termes")}<small>${coursePct} % maîtrisé</small></p>
       </div>
       <span class="cr-bar" aria-hidden="true"></span>
       <label class="cr-search">${svgIcon("search")}<span class="sr-only">Chercher dans le cours</span><input type="search" id="cr-q" placeholder="${OEUVRES_COMMENTAIRE.length ? "Chercher une œuvre, un mot…" : "Chercher un lieu, un mot…"}" value="${escapeHtml(coursQuery)}" autocomplete="off"></label>
@@ -5341,7 +5403,7 @@ function renderCours(main) {
           <p class="hand-note">${escapeHtml(seanceNote(fiche.id))}</p>
           <ul class="bs-works">
             ${works.length ? "" : fiche.sujets.filter(sj => SUJET_LABELS[sj]).map(sj => `<li class="bs-notion">${escapeHtml(SUJET_LABELS[sj])}</li>`).join("")}
-            ${works.map((o, i) => { const ph = photosForWork(o.id)[0]; const st = workStatus(o); return `<li class="bs-work"><span class="polaroid" style="transform:rotate(${i % 2 ? 3 : -3}deg)">${ph ? `<img src="${ph.src}" alt="" loading="lazy">` : "<span></span>"}</span><span class="w-t">${escapeHtml(o.titre.replace(/\s*\(.*\)$/, ""))}<small>${escapeHtml(workDate(o))}</small><span class="w-stamp ${st.cls}">${st.txt}</span></span></li>`; }).join("") || `<li class="bs-work"><span class="w-t"><small>Aucune œuvre de commentaire pour cette séance.</small></span></li>`}
+            ${works.map((o, i) => { const ph = photosForWork(o.id)[0]; const st = workStatus(o); return `<li class="bs-work"><span class="polaroid" style="transform:rotate(${i % 2 ? 3 : -3}deg)">${ph ? `<img src="${ph.src}" alt="" loading="lazy">` : "<span></span>"}</span><span class="w-t">${escapeHtml(o.titre.replace(/\s*\(.*\)$/, ""))}<small>${escapeHtml(workDate(o))}</small><span class="w-stamp ${st.cls}">${st.txt}</span></span></li>`; }).join("") || (OEUVRES_COMMENTAIRE.length ? `<li class="bs-work"><span class="w-t"><small>Aucune œuvre de commentaire pour cette séance.</small></span></li>` : "")}
           </ul>
         </div>
         <div class="binder-tabs" role="tablist" aria-label="Séances" aria-orientation="vertical">
@@ -5353,6 +5415,7 @@ function renderCours(main) {
         <button type="button" class="btn btn-read" id="btn-read"><b>${svgIcon("book")}Lire le cours</b><small>${fiche.sections.length} parties · ~${Math.max(1, Math.round(words / 200))} min</small></button>
         <button type="button" class="btn btn-ink" id="btn-test-seance"><span style="display:flex;align-items:center"><span class="dot" aria-hidden="true"></span>Réviser cette séance</span>${svgIcon("arrow")}</button>
       </div>
+      <div class="cr-add-row"><button type="button" class="paper-btn" id="cr-add"><span>+ Ajouter une séance</span></button></div>
     </div>
 
     <div class="cr-more">
@@ -5370,6 +5433,7 @@ function renderCours(main) {
   document.getElementById("btn-test-seance").addEventListener("click", () => startSeanceReview(fiche));
   document.getElementById("btn-read").addEventListener("click", () => { coursMode = "lecture"; renderCours(main); iconize(main); window.scrollTo(0, 0); });
   document.getElementById("cr-swap").addEventListener("click", () => openDiskDrawer(false));
+  document.getElementById("cr-add").addEventListener("click", () => { ucTarget = activeCourse; navigateTo("ajout"); });
   const q = document.getElementById("cr-q"), out = document.getElementById("cr-results");
   const search = () => {
     coursQuery = q.value; const k = q.value.trim().toLowerCase();
@@ -5406,20 +5470,20 @@ function renderLecture(main, fiche) {
         <p>${escapeHtml(fiche.periode)}</p>
         <span class="cr-bar" style="margin:6px 0 0" aria-hidden="true"></span>
       </header>
-      <section class="postit" aria-label="L'essentiel"><b>L'ESSENTIEL</b>${renderCourseMarkdown(fiche.essentiel)}</section>
+      ${fiche.essentiel ? `<section class="postit" aria-label="L'essentiel"><b>L'ESSENTIEL</b>${renderCourseMarkdown(fiche.essentiel)}</section>` : ""}
       <nav class="rd-toc" aria-label="Sommaire">${fiche.sections.map((x, i) => `<button type="button" data-toc="${i}" aria-current="${i === 0}" aria-label="Partie ${i + 1} : ${escapeHtml(short(x.titre))}">${i + 1} · ${escapeHtml(tocChip(x.titre))}</button>`).join("")}</nav>
       <article class="rd-sections">
         ${fiche.sections.map((x, i) => { const w = works[i]; const ph = w && photosForWork(w.id)[0];
           return `<section class="rd" id="rd-s${i}"><div class="rd-h"><span aria-hidden="true">${i + 1}</span><h2>${escapeHtml(x.titre.replace(/^\d+\.\s*/, ""))}</h2></div>${ph ? `<figure class="rd-fig"><span class="polaroid"><img src="${ph.src}" alt="${escapeHtml(w.titre)}" loading="lazy"></span><figcaption class="hand-note">${escapeHtml(w.titre.replace(/\s*\(.*\)$/, ""))}</figcaption></figure>` : ""}${renderCourseMarkdown(x.contenu)}</section>`; }).join("")}
-        <section class="rd-vocab" aria-label="Vocabulaire clé">
+        ${fiche.vocabulaire.length ? `<section class="rd-vocab" aria-label="Vocabulaire clé">
           <h2 class="sec-title" style="margin-bottom:4px">Vocabulaire clé · ${fiche.vocabulaire.length}</h2>
           <p>Touche un terme pour lire sa définition.</p>
           <div class="vocab-index">${fiche.vocabulaire.map(v => { const t = VOCAB_DICT[v]?.terme || v; const mm = t.match(/^(.*?)\s*\((.+)\)$/); return `<button type="button" class="vocab-term" data-vocab="${escapeHtml(v)}"><span class="vt-main">${escapeHtml(mm ? mm[1] : t)}</span>${mm ? `<span class="vt-gloss">${escapeHtml(mm[2])}</span>` : ""}</button>`; }).join("")}</div>
-        </section>
-        <section class="rd-ticket" aria-label="Comparaisons et pièges d'examen">
-          <div><b>COMPARAISONS</b>${renderCourseMarkdown(fiche.comparaisons)}</div>
-          <div class="trap"><span class="trap-stamp" aria-hidden="true">PIÈGE</span><b>PIÈGE D'EXAMEN</b>${renderCourseMarkdown(fiche.pieges)}</div>
-        </section>
+        </section>` : ""}
+        ${fiche.comparaisons || fiche.pieges ? `<section class="rd-ticket" aria-label="Comparaisons et pièges d'examen">
+          ${fiche.comparaisons ? `<div><b>COMPARAISONS</b>${renderCourseMarkdown(fiche.comparaisons)}</div>` : ""}
+          ${fiche.pieges ? `<div class="trap"><span class="trap-stamp" aria-hidden="true">PIÈGE</span><b>PIÈGE D'EXAMEN</b>${renderCourseMarkdown(fiche.pieges)}</div>` : ""}
+        </section>` : ""}
         <div class="rd-end">
           <button type="button" class="btn btn-ink" id="btn-test-seance"><span style="display:flex;align-items:center"><span class="dot" aria-hidden="true"></span>Réviser cette séance</span>${svgIcon("arrow")}</button>
           ${next ? `<button type="button" class="btn" id="rd-next">Séance suivante · ${escapeHtml(seanceCode(next.id).replace(/-.*/, ""))} →</button>` : ""}
@@ -5929,9 +5993,8 @@ function renderEntrainement(main) {
   if (hintBtn) {
     hintBtn.addEventListener("click", () => {
       item.usedHint = true;
-      const wrongs = shuffleFY([0, 1, 2, 3].filter(i => i !== item.correctIndex));
-      item.eliminated.add(wrongs[0]);
-      item.eliminated.add(wrongs[1]);
+      const wrongs = shuffleFY(item.displayOptions.map((_, i) => i).filter(i => i !== item.correctIndex));
+      wrongs.slice(0, Math.min(2, wrongs.length - 1)).forEach(w => item.eliminated.add(w)); // v4.8 : 3 réponses → une seule éliminée
       playTone("click");
       renderEntrainement(main);
     });
@@ -7750,7 +7813,7 @@ function switchCourse(id) {
   return true;
 }
 const runCourseOf = run => (run && run.course) || "grece";
-const runItemPool = run => ITEMS_DATA.filter(i => (i.course || "grece") === runCourseOf(run));
+const runItemPool = run => { const own = ITEMS_DATA.filter(i => (i.course || "grece") === runCourseOf(run)); return own.length ? own : ITEMS_DATA.filter(i => (i.course || "grece") === "grece"); }; // v4.8 : une matière ajoutée joue avec les reliques de la disquette 01
 /* Une relique de Nantes ou d'Égypte reprend la mécanique d'une relique grecque (même registre d'effets) */
 const RELIC_TWIN = { it_lampe_pausanias: "it_chronique_nantes", it_canon_polyclete: "it_plan_cacault", it_fouilles_martin: "it_vue_1661", it_colonne_dorique: "it_rempart_bas_empire", it_casque_corinthien: "it_hourds", it_egide_athena: "it_bastion_mercoeur", it_tablette_comptes: "it_echiquete_dreux", it_cratere_exekias: "it_tour_fer_cheval", it_strigile_lysippe: "it_lampe_saint_martin", it_stylet_phidias: "it_lettre_serenus", it_himation_orateur: "it_ballots_laine", it_chouette_athena: "it_peage_pirmil", it_couronne_olympie: "it_hermine_ducale" };
 const RELIC_TWIN_EG = { it_lampe_pausanias: "it_etiquettes_abydos", it_canon_polyclete: "it_palette_narmer", it_fouilles_martin: "it_cachette_embaumement", it_colonne_dorique: "it_parement_tourah", it_casque_corinthien: "it_herse_granit", it_egide_athena: "it_chambres_decharge", it_couronne_olympie: "it_pschent", it_tablette_comptes: "it_heqa_nekhekh", it_cratere_exekias: "it_khephren_faucon", it_strigile_lysippe: "it_scarabee_coeur", it_stylet_phidias: "it_couteau_minesout", it_himation_orateur: "it_vases_canopes", it_chouette_athena: "it_bracelets_argent" };
@@ -7780,6 +7843,459 @@ const COURSE_RUN = {
       { id: "it_couteau_minesout", nom: "Couteau de Minesout", unlockXp: 2000, desc: "1 indice 50/50 gratuit par salle." }] }
 };
 const courseRun = id => COURSE_RUN[id || activeCourse] || COURSE_RUN.nantes;
+/* ==========================================================================
+   v4.8 — COURS AJOUTÉS PAR L'UTILISATEUR : matières (nouvelles disquettes) et séances
+   Un seul tableau : une ligne = un élément (SEANCE, PARTIE, POINT, QUESTION, VOCAB…), mots importants entre *étoiles*.
+   Sources acceptées : fichier Excel/Numbers (.xlsx), CSV ou TSV, tableau collé (Excel, Numbers, réponse Markdown d'une IA).
+   Stockage : appState.userCourses (matières) et appState.userSeances (séances, rattachées à n'importe quelle disquette).
+   ========================================================================== */
+const UC_COLS = ["TYPE", "NOTION", "TITRE / QUESTION / TERME", "TEXTE / BONNE RÉPONSE / DÉFINITION", "MAUVAISE RÉPONSE 1", "MAUVAISE RÉPONSE 2", "MAUVAISE RÉPONSE 3", "EXPLICATION"];
+const UC_TYPES = { matiere: "MATIERE", seance: "SEANCE", essentiel: "ESSENTIEL", resume: "ESSENTIEL", partie: "PARTIE", section: "PARTIE", point: "POINT", puce: "POINT", "-": "POINT", question: "QUESTION", q: "QUESTION", qcm: "QUESTION", vocab: "VOCAB", vocabulaire: "VOCAB", terme: "VOCAB", definition: "VOCAB", comparaison: "COMPARAISON", piege: "PIEGE" };
+const UC_TYPE_HELP = [
+  ["MATIERE", "Facultatif, une seule fois en haut : crée une nouvelle matière (disquette).", "nom de la matière", "sous-titre court"],
+  ["SEANCE", "Ouvre une séance : toutes les lignes suivantes lui appartiennent.", "« CM3 · titre » (le code est facultatif)", "repère : dates, période (facultatif)"],
+  ["ESSENTIEL", "Le résumé à retenir, affiché en post-it en tête de fiche.", "", "2 à 4 phrases"],
+  ["PARTIE", "Une partie du cours. NOTION = nom court de la notion (2 à 4 mots).", "« 1. Titre de la partie »", "phrase d'introduction (facultatif)"],
+  ["POINT", "Une puce de la partie en cours (une ligne par idée).", "", "une phrase courte"],
+  ["QUESTION", "QCM : la bonne réponse + 2 ou 3 mauvaises, et une explication.", "la question", "la bonne réponse"],
+  ["VOCAB", "Un terme du vocabulaire, cliquable dans la fiche.", "le terme", "sa définition"],
+  ["COMPARAISON", "Encadré « Comparaisons » en fin de fiche.", "", "ex. A contre B"],
+  ["PIEGE", "Encadré « Piège d'examen » en fin de fiche.", "", "la confusion à éviter"]
+];
+const UC_COLORS = ["#3E6B48", "#2F6F8F", "#7D7585", "#C99379", "#353B56", "#C0623A", "#D9A520", "#B5673E"];
+const UC_ICONS = ["book", "scroll", "cap", "compass", "laurel", "image", "star", "castle", "temple", "pyramid", "lamp", "mosaic"];
+const ucNorm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+const ucClean = s => String(s == null ? "" : s).replace(/\r/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/[ \t]+/g, " ").trim();
+const ucBold = s => ucClean(s).replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, "$1**$2**"); // *mot* → **mot** (gras de l'appli)
+const ucPlain = s => ucClean(s).replace(/\*+([^*]+)\*+/g, "$1");
+const ucShortName = name => { const t = ucPlain(name).replace(/^(histoire|arts?|civilisations?|introduction)\s+(?:(?:de la|de l'|des|du|de|d'|à la|à l'|aux|au)\s*)/i, ""); return ucShort(t.charAt(0).toUpperCase() + t.slice(1), 16); };
+const ucShort = (s, n = 38) => { s = ucPlain(s); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+
+/* --- 1. Texte → lignes : tableau Markdown, TSV (copier depuis Excel) ou CSV (; ou ,) --- */
+function ucParseDelimited(txt, d) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && cell === "") q = true;
+    else if (c === d) { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function ucParseText(txt) {
+  txt = String(txt || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const lines = txt.split("\n"), md = lines.filter(l => /^\s*\|/.test(l));
+  if (md.length >= 2 && md.length >= lines.filter(l => l.trim() && !/^\s*```/.test(l)).length * 0.6) {
+    return md.filter(l => !/^[\s|:\-]+$/.test(l)).map(l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim()));
+  }
+  const body = lines.filter(l => !/^\s*```/.test(l)).join("\n");
+  if (body.includes("\t")) return ucParseDelimited(body, "\t");
+  const first = lines.find(l => l.trim()) || "";
+  return ucParseDelimited(body, (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ";" : ",");
+}
+
+/* --- 2. Lignes → séances (avec avertissements numérotés par ligne) --- */
+function ucBuild(rows) {
+  const out = { matiere: null, seances: [], warnings: [] };
+  let cur = null, part = null, notion = "";
+  const open = (titre, repere) => { cur = { titre, repere, essentiel: [], sections: [], comparaisons: [], pieges: [], questions: [], vocab: [] }; out.seances.push(cur); part = null; };
+  const need = () => { if (!cur) open("Séance importée", ""); };
+  rows.forEach((r, i) => {
+    const line = i + 1, c = Array.from({ length: 8 }, (_, k) => ucClean(r[k]));
+    if (!c.some(Boolean)) return;
+    const t0 = ucNorm(c[0]);
+    if (t0 === "type" || t0.startsWith("#") || t0.startsWith("//")) return;
+    const type = UC_TYPES[t0] || UC_TYPES[t0.replace(/s$/, "")] || (/^(cm|td|tp)\s*\d*$/.test(t0) ? "SEANCE" : "");
+    const [, no, a, b, w1, w2, w3, ex] = c;
+    if (!type) { out.warnings.push(`Ligne ${line} : type « ${c[0]} » inconnu, ligne ignorée.`); return; }
+    if (type === "MATIERE") { out.matiere = { name: ucPlain(a || b), sub: a ? ucPlain(b) : "" }; return; }
+    if (type === "SEANCE") { open(ucPlain(a || b) || "Séance " + (out.seances.length + 1), a ? ucPlain(b) : ""); notion = ucPlain(no); return; }
+    need();
+    if (type === "ESSENTIEL") { if (b || a) cur.essentiel.push(ucBold(b || a)); return; }
+    if (type === "COMPARAISON") { if (b || a) cur.comparaisons.push(ucBold(b || a)); return; }
+    if (type === "PIEGE") { if (b || a) cur.pieges.push(ucBold(b || a)); return; }
+    if (type === "PARTIE") {
+      part = { titre: ucPlain(a || no) || "Partie " + (cur.sections.length + 1), lines: b ? [ucBold(b)] : [] }; cur.sections.push(part);
+      notion = ucPlain(no) || ucShort(part.titre.replace(/^\d+[.)]\s*/, ""), 40); return;
+    }
+    if (type === "POINT") {
+      const txt = ucBold(b || a).replace(/^[-•–]\s*/, ""); if (!txt) return;
+      if (!part) { part = { titre: "L'essentiel du cours", lines: [] }; cur.sections.push(part); }
+      part.lines.push("- " + txt); return;
+    }
+    const nt = ucPlain(no) || notion || ucShort(cur.titre, 40);
+    if (type === "VOCAB") {
+      if (!a || !b) { out.warnings.push(`Ligne ${line} : un terme de vocabulaire a besoin du terme (colonne C) et de sa définition (colonne D).`); return; }
+      cur.vocab.push({ t: ucPlain(a), d: ucPlain(b), notion: nt }); return;
+    }
+    // QUESTION
+    const wrong = [w1, w2, w3].map(ucPlain).filter(Boolean);
+    if (!a || !b) { out.warnings.push(`Ligne ${line} : question incomplète (il faut la question en C et la bonne réponse en D), ignorée.`); return; }
+    if (wrong.length < 2) { out.warnings.push(`Ligne ${line} : « ${ucShort(a, 40)} » n'a que ${wrong.length} mauvaise réponse ; il en faut au moins 2. Ignorée.`); return; }
+    const good = ucPlain(b);
+    if (wrong.some(w => ucNorm(w) === ucNorm(good))) { out.warnings.push(`Ligne ${line} : une mauvaise réponse est identique à la bonne, question ignorée.`); return; }
+    cur.questions.push({ q: ucPlain(a), o: [good].concat(wrong), e: ucBold(ex), notion: nt });
+  });
+  out.seances = out.seances.filter((s, i) => {
+    if (s.questions.length || s.sections.length || s.essentiel.length) return true;
+    out.warnings.push(`Séance « ${s.titre} » vide (ni partie, ni question) : ignorée.`); return false;
+  });
+  const qs = out.seances.flatMap(s => s.questions);
+  const longest = qs.filter(q => q.o[0].length > Math.max(...q.o.slice(1).map(x => x.length))).length;
+  if (qs.length >= 8 && longest / qs.length > 0.5) out.warnings.push(`La bonne réponse est la plus longue dans ${Math.round(longest / qs.length * 100)} % des questions : on la devinera sans réfléchir. Équilibre les longueurs si tu peux.`);
+  return out;
+}
+
+/* --- 3. Excel (.xlsx) : lecture (dézippage natif DecompressionStream) et écriture du modèle (zip sans compression) --- */
+async function ucUnzip(buf) {
+  const u8 = new Uint8Array(buf), v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), files = {}, dec = new TextDecoder();
+  let e = u8.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("ce fichier n'est pas un classeur Excel (.xlsx)");
+  let p = v.getUint32(e + 16, true);
+  for (let i = 0, n = v.getUint16(e + 10, true); i < n; i++) {
+    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)), start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+    files[name] = { method, data: u8.subarray(start, start + size) };
+    p += 46 + nl + xl + cl;
+  }
+  const read = async name => {
+    const f = files[name]; if (!f) return null;
+    if (f.method === 0) return dec.decode(f.data);
+    if (typeof DecompressionStream === "undefined") throw new Error("ton navigateur ne sait pas ouvrir les .xlsx : exporte en CSV ou colle le tableau");
+    return new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  };
+  return { names: Object.keys(files), read };
+}
+async function ucReadXlsx(buf) {
+  const z = await ucUnzip(buf), xml = s => new DOMParser().parseFromString(s, "application/xml"), kids = (n, tag) => [...n.getElementsByTagNameNS("*", tag)];
+  const txt = n => kids(n, "t").map(t => t.textContent).join("");
+  const rich = n => { // les mots mis en gras dans Excel deviennent des mots importants
+    const runs = [...n.children].filter(k => k.localName === "r");
+    if (!runs.length) return txt(n);
+    return runs.map(r => { const t = txt(r), b = kids(r, "b").some(x => !/^(0|false)$/.test(x.getAttribute("val") || "")); return b && t.trim() ? t.replace(/^(\s*)([\s\S]*?)(\s*)$/, "$1*$2*$3") : t; }).join("");
+  };
+  const ss = await z.read("xl/sharedStrings.xml"), shared = ss ? kids(xml(ss), "si").map(rich) : [];
+  let path = z.names.filter(n => /^xl\/worksheets\/sheet\d*\.xml$/.test(n)).sort()[0];
+  const wb = await z.read("xl/workbook.xml"), rels = await z.read("xl/_rels/workbook.xml.rels");
+  if (wb && rels) {
+    const sh = kids(xml(wb), "sheet")[0], rid = sh && [...sh.attributes].find(a => a.localName === "id" && a.prefix);
+    const rel = rid && kids(xml(rels), "Relationship").find(r => r.getAttribute("Id") === rid.value);
+    if (rel) { const t = rel.getAttribute("Target").replace(/^\//, ""); path = t.startsWith("xl/") ? t : "xl/" + t; }
+  }
+  const sx = path && await z.read(path);
+  if (!sx) throw new Error("aucune feuille trouvée dans ce classeur");
+  const rows = [];
+  kids(xml(sx), "row").forEach(r => {
+    const row = [], ri = (+r.getAttribute("r") || rows.length + 1) - 1;
+    kids(r, "c").forEach(c => {
+      const ref = (c.getAttribute("r") || "").replace(/\d+/g, ""), col = ref ? [...ref].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1 : row.length;
+      const t = c.getAttribute("t"), vv = kids(c, "v")[0], is = kids(c, "is")[0];
+      row[col] = t === "s" ? shared[+(vv && vv.textContent)] || "" : t === "inlineStr" && is ? rich(is) : vv ? vv.textContent : "";
+    });
+    rows[ri] = Array.from(row, x => x || "");
+  });
+  return Array.from(rows, r => r || []);
+}
+const UC_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function ucCrc(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = UC_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function ucZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = ucCrc(data);
+    const h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [12, 0x21, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, name.length, 2]].forEach(([o, x, s]) => s === 4 ? h.setUint32(o, x, true) : h.setUint16(o, x, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [14, 0x21, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, name.length, 2], [42, off, 4]].forEach(([o, x, s]) => s === 4 ? c.setUint32(o, x, true) : c.setUint16(o, x, true));
+    parts.push(h.buffer, name, data); central.push(c.buffer, name);
+    off += 30 + name.length + data.length;
+  });
+  const size = central.reduce((n, b) => n + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(central, [e.buffer]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+const UC_EXAMPLE = [
+  ["MATIERE", "", "Histoire de l'art médiéval", "de Charlemagne aux cathédrales", "", "", "", ""],
+  ["SEANCE", "", "CM1 · L'art roman", "XIe – XIIe s.", "", "", "", ""],
+  ["ESSENTIEL", "", "", "L'art *roman* naît vers *l'an mil* avec la reprise des grands chantiers d'églises. Il se reconnaît à la *voûte en berceau*, aux murs épais et au décor sculpté des *chapiteaux* et des *tympans*.", "", "", "", ""],
+  ["PARTIE", "Architecture romane", "1. Bâtir en pierre", "Après l'an mil, les églises charpentées sont reconstruites et voûtées.", "", "", "", ""],
+  ["POINT", "", "", "La *voûte en berceau* pousse sur les murs : ils sont épais et percés de petites fenêtres.", "", "", "", ""],
+  ["POINT", "", "", "Le plan de *pèlerinage* ajoute un *déambulatoire* et des chapelles rayonnantes.", "", "", "", ""],
+  ["PARTIE", "Sculpture romane", "2. Le décor sculpté", "", "", "", "", ""],
+  ["POINT", "", "", "Le *tympan* du portail montre souvent le *Jugement dernier* (Conques, Autun).", "", "", "", ""],
+  ["QUESTION", "Architecture romane", "Pourquoi les murs des églises romanes sont-ils épais ?", "Pour contenir la poussée de la voûte", "Pour isoler du froid en hiver", "Pour porter les vitraux colorés", "Pour accueillir des fresques", "La voûte en berceau pousse latéralement : le mur épais la contrebute."],
+  ["QUESTION", "Sculpture romane", "Quel thème orne souvent le tympan roman ?", "Le Jugement dernier", "La vie de Charlemagne", "Les travaux des mois", "La création d'Adam", "Ex. Conques ou Autun : le Christ juge au centre du tympan."],
+  ["VOCAB", "Architecture romane", "Déambulatoire", "Couloir qui tourne autour du chœur et dessert les chapelles.", "", "", "", ""],
+  ["COMPARAISON", "", "", "*Roman* : voûte en berceau, murs épais, peu de lumière. *Gothique* : croisée d'ogives, murs ajourés, vitraux.", "", "", "", ""],
+  ["PIEGE", "", "", "Ne pas confondre le *tympan* (la surface sculptée) et le *trumeau* (le pilier qui le soutient).", "", "", "", ""]
+];
+function ucTemplateBlob() {
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const colL = i => String.fromCharCode(65 + i);
+  const sheet = (rows, widths, header) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">${header ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : ""}</sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${colL(k)}${i + 1}" t="inlineStr" s="${header && i === 0 ? 1 : 2}"><is><t xml:space="preserve">${esc(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData>${header ? `<dataValidations count="1"><dataValidation type="list" allowBlank="1" sqref="A2:A2000"><formula1>"${Object.values(UC_TYPES).filter((x, i, a) => a.indexOf(x) === i).join(",")}"</formula1></dataValidation></dataValidations>` : ""}</worksheet>`;
+  const help = [["MODE D'EMPLOI"], [""], ["Une ligne = un élément du cours. La colonne A (TYPE) dit ce que contient la ligne ; une liste déroulante propose les types."], ["Mots importants : entoure-les d'étoiles, *comme ceci*, ou mets-les en gras dans Excel."], ["Supprime les lignes d'exemple (et la ligne MATIERE si tu ajoutes une séance à une matière existante), puis importe le fichier dans Agora : Cours > Ajouter une séance."], [""], ["TYPE", "À quoi ça sert", "Colonne C", "Colonne D"]].concat(UC_TYPE_HELP).concat([[""], ["QUESTION : mets 2 ou 3 mauvaises réponses en E, F, G et une explication en H. La bonne réponse est mélangée automatiquement."], ["NOTION (colonne B) : regroupe questions et vocabulaire par notion. Vide = la notion de la PARTIE au-dessus."]]);
+  const files = [
+    { name: "[Content_Types].xml", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+    { name: "_rels/.rels", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: "xl/workbook.xml", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Cours" sheetId="1" r:id="rId1"/><sheet name="Mode d'emploi" sheetId="2" r:id="rId2"/></sheets></workbook>` },
+    { name: "xl/_rels/workbook.xml.rels", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: "xl/styles.xml", text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFBF8F2"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF251211"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` },
+    { name: "xl/worksheets/sheet1.xml", text: sheet([UC_COLS].concat(UC_EXAMPLE), [14, 22, 42, 60, 30, 30, 30, 50], true) },
+    { name: "xl/worksheets/sheet2.xml", text: sheet(help, [16, 60, 34, 34], false) }
+  ];
+  return ucZip(files);
+}
+const UC_PROMPT = `Tu vas transformer mon cours (en pièce jointe) en un tableau que j'importerai dans mon appli de révision.
+
+FORMAT DE SORTIE
+Réponds uniquement par un tableau Markdown de 8 colonnes, dans un bloc de code, avec exactement cette ligne d'en-tête :
+| ${UC_COLS.join(" | ")} |
+Jamais de caractère | ni de retour à la ligne à l'intérieur d'une case. Laisse une case vide quand elle ne sert pas.
+(Si tu sais créer des fichiers, tu peux aussi me donner un fichier Excel .xlsx avec ces 8 colonnes, dans cet ordre.)
+
+TYPES DE LIGNES (colonne TYPE), dans l'ordre du cours :
+- MATIERE : une seule ligne, tout en haut, seulement si je te dis que c'est une nouvelle matière. TITRE = nom de la matière ; TEXTE = sous-titre court.
+- SEANCE : une ligne par séance (CM ou TD) du document. TITRE = « CM3 · titre court de la séance » ; TEXTE = repère chronologique (dates, période), facultatif. Toutes les lignes qui suivent appartiennent à cette séance.
+- ESSENTIEL : TEXTE = ce qu'il faut absolument retenir, en 2 à 4 phrases.
+- PARTIE : une ligne par grande partie du cours. NOTION = nom court de la notion (2 à 4 mots) ; TITRE = « 1. Titre de la partie » ; TEXTE = une phrase d'introduction (facultatif).
+- POINT : une ligne par idée de la partie au-dessus (ce sera une puce). TEXTE = une phrase courte et complète. 3 à 8 points par partie.
+- QUESTION : TITRE = la question ; TEXTE = la bonne réponse ; MAUVAISE RÉPONSE 1, 2, 3 = trois réponses fausses mais plausibles ; EXPLICATION = pourquoi c'est la bonne réponse (une phrase) ; NOTION = la notion de la partie concernée.
+- VOCAB : TITRE = le terme ; TEXTE = sa définition en une phrase ; NOTION = la notion concernée.
+- COMPARAISON : TEXTE = une comparaison utile pour l'examen (A contre B).
+- PIEGE : TEXTE = une confusion fréquente à éviter à l'examen.
+
+RÈGLES
+- Entoure les mots importants d'une étoile, *comme ceci* : noms propres, dates, notions clés (2 à 4 par ligne au plus). Pas d'étoiles dans les réponses des questions.
+- Reste fidèle au cours : n'invente aucun fait, aucune date, aucun nom.
+- Environ 20 à 30 questions par séance, qui couvrent toutes les parties : dates, définitions, causes, comparaisons, analyse d'œuvres ou de documents.
+- Les 4 réponses d'une question ont à peu près la même longueur et la même forme : la bonne ne doit pas être la plus longue ni la plus précise. Jamais « toutes ces réponses » ni « aucune ».
+- 8 à 15 termes de vocabulaire par séance.
+- Si le tableau est trop long pour une seule réponse, arrête-toi à la fin d'une séance et écris « (suite) » : je te dirai « continue » et tu reprendras avec la ligne SEANCE suivante, sans répéter l'en-tête.`;
+
+/* --- 4. Séance analysée → séance enregistrée (format compact dans appState.userSeances) --- */
+function ucStoreSeance(s, course) {
+  const sid = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const m = s.titre.match(/^\s*((?:CM|TD|TP)\s*\d+|S(?:éance|eance)?\s*\d+)\s*[·:.\-–—]\s*(.+)$/i);
+  const code = m ? m[1].replace(/\s+/g, "").replace(/^s(?:éance|eance)?/i, "S").toUpperCase() : "";
+  const notions = [];
+  const ni = n => { const k = notions.indexOf(n); return k >= 0 ? k : notions.push(n) - 1; };
+  const questions = s.questions.map((q, i) => ({ id: sid + "q" + String(i + 1).padStart(3, "0"), n: ni(q.notion), q: q.q, o: q.o, e: q.e }));
+  const vocab = s.vocab.map(v => ({ t: v.t, d: v.d, n: ni(v.notion) }));
+  if (!notions.length) notions.push(ucShort(s.titre, 40));
+  return { id: sid, course, code, titre: m ? m[2].trim() : s.titre, repere: s.repere || "", essentiel: s.essentiel.join("\n\n"),
+    sections: s.sections.map(x => ({ titre: x.titre, contenu: x.lines.join("\n") })), comparaisons: s.comparaisons.join("\n"), pieges: s.pieges.join("\n"),
+    notions, questions, vocab, added: todayKey() };
+}
+
+/* --- 5. Installation dans les disquettes (reconstruit à chaque changement, sans toucher aux données d'origine) --- */
+const UC_BASE = {};
+const UC_STARTERS = [
+  { id: null, nom: "Sans relique (Bonus +15 Drachmes)", unlockXp: 0, desc: "Départ équilibré avec bourse garnie." },
+  { id: "it_tablette_comptes", nom: "Tablette de comptes", unlockXp: 250, desc: "+15 % de Drachmes dès le départ." },
+  { id: "it_lampe_pausanias", nom: "Lampe de Pausanias", unlockXp: 650, desc: "Indice d'orientation (séance + notion) 1 fois par salle." },
+  { id: "it_colonne_dorique", nom: "Colonne dorique", unlockXp: 1200, desc: "+1 Endurance max dès l'Acte I." },
+  { id: "it_stylet_phidias", nom: "Stylet de Phidias", unlockXp: 2000, desc: "1 indice 50/50 gratuit par salle." }];
+const UC_EVENTS = [
+  { id: "uev_carnet", titre: "Le carnet retrouvé", texte: "Au fond de ton sac, un vieux carnet de notes de l'an dernier. Une page est cornée : saurais-tu encore répondre ?", sujet: null, recompense: { drachmes: 22, fragments: 2 } },
+  { id: "uev_amphi", titre: "La question de l'amphi", texte: "À la fin du cours, un camarade te pose une question sur une séance passée. Réponds-lui juste pour gagner sa reconnaissance.", sujet: null, recompense: { drachmes: 25, fragments: 2 } },
+  { id: "uev_biblio", titre: "Le rayon oublié", texte: "À la bibliothèque, un ouvrage mal rangé s'ouvre sur un passage de ton cours. Vérifie que tu l'as bien compris.", sujet: null, recompense: { drachmes: 28, fragments: 2 } },
+  { id: "uev_partiel", titre: "Le sujet de l'an dernier", texte: "Une annale circule dans le groupe. La première question porte sur ton programme : à toi.", sujet: null, recompense: { drachmes: 30, fragments: 3 } }];
+const ucRun = () => ({ boss: "Grand oral", bossUp: "GRAND ORAL", bossIcon: "🎓", foe: "Le jury", win: "🎓 Grand oral réussi !",
+  fatal: "🛡️ Égide poliorcétique : le coup fatal du Grand oral est paré !", egide: "🛡️ L'Égide d'Athéna annule le coup !", himation: "👘 Himation de l'orateur : la 1re erreur de la salle est amortie !",
+  lamp: "Lampe de Pausanias", relics: Object.fromEntries(["Tablette de comptes", "Lampe de Pausanias", "Colonne dorique", "Stylet de Phidias", "Égide d'Athéna"].map(k => [k, k])),
+  intro: "Chaque acte puise dans un tiers de tes séances, dans l'ordre du semestre. Chaque acte se termine par un Grand oral : 6 questions difficiles face au jury. Les reliques sont celles de la disquette 01 : leurs effets valent pour tous les cours.",
+  bossRule: "<strong>Grand oral :</strong> 6 questions tirées parmi les plus difficiles de l'acte ; une erreur coûte 2 points, et le réussir rapporte une relique légendaire.",
+  starters: UC_STARTERS });
+const UC_MIN_RUN = 30;
+function installUserContent(state = appState) {
+  for (let i = COURSE_DISKS.length - 1; i >= 0; i--) if (COURSE_DISKS[i].user) { delete COURSE_DATA[COURSE_DISKS[i].id]; delete COURSE_RUN[COURSE_DISKS[i].id]; COURSE_DISKS.splice(i, 1); }
+  Object.keys(BANK_BY_ID).forEach(id => { if (BANK_BY_ID[id].user) delete BANK_BY_ID[id]; });
+  Object.keys(COURSE_DATA).forEach(id => {
+    const c = COURSE_DATA[id];
+    if (!UC_BASE[id]) UC_BASE[id] = { bank: c.bank, cours: c.cours, seances: c.seances, sujets: c.sujets, vocab: c.vocab };
+    Object.assign(c, UC_BASE[id]);
+  });
+  const courses = (state.userCourses || []).filter(c => c && c.id && !UC_BASE[c.id]);
+  courses.forEach(c => {
+    COURSE_DATA[c.id] = { bank: [], cours: [], seances: {}, sujets: {}, vocab: {}, oeuvres: [], inconnues: [], reco: [], events: UC_EVENTS, acts: null, user: true };
+  });
+  const byCourse = {};
+  (state.userSeances || []).forEach(s => { if (s && COURSE_DATA[s.course]) (byCourse[s.course] = byCourse[s.course] || []).push(s); });
+  Object.entries(byCourse).forEach(([cid, list]) => {
+    const c = COURSE_DATA[cid], base = UC_BASE[cid];
+    c.bank = (base ? base.bank : []).slice(); c.cours = (base ? base.cours : []).slice();
+    c.seances = Object.assign({}, base && base.seances); c.sujets = Object.assign({}, base && base.sujets); c.vocab = Object.assign({}, base && base.vocab);
+    list.forEach((s, i) => {
+      const n = c.cours.length + 1, want = (s.code || "").replace(/^([A-Z]+)(\d)$/, "$10$2");
+      const code = want && !c.cours.some(f => f.code.split(" · ")[0] === want) ? want : "CM" + String(n).padStart(2, "0"); // code déjà pris : numéro suivant
+      const per = c.user && list.length >= 3 ? "p" + (1 + Math.floor(i * 3 / list.length)) : "transversal";
+      const keys = s.notions.map((_, k) => s.id + "_n" + k);
+      s.notions.forEach((lab, k) => { c.sujets[keys[k]] = lab; });
+      c.seances[s.id] = code.replace(/^([A-Z]+)0+(\d)/, "$1$2") + " · " + ucShort(s.titre, 36);
+      c.cours.push({ id: s.id, code, titre: s.titre, periode: s.repere || "", sujets: keys, essentiel: s.essentiel || "", sections: s.sections || [],
+        vocabulaire: s.vocab.map(v => v.t), comparaisons: s.comparaisons || "", pieges: s.pieges || "", user: true });
+      s.vocab.forEach(v => { if (!c.vocab[v.t]) c.vocab[v.t] = { terme: v.t, sujet: keys[v.n] || keys[0], def: v.d }; });
+      s.questions.forEach(q => {
+        const b = { id: q.id, seance: s.id, sujet: keys[q.n] || keys[0], type: "fiche", periode: per, source: s.id, question: q.q, options: q.o.slice(), answer: 0, explanation: q.e || "", user: true };
+        c.bank.push(b); BANK_BY_ID[b.id] = b;
+      });
+    });
+  });
+  courses.forEach(c => {
+    const d = COURSE_DATA[c.id];
+    if (!d.cours.length) { delete COURSE_DATA[c.id]; return; }
+    const split = d.cours.length >= 3, third = k => { const ids = d.cours.filter((_, i) => Math.floor(i * 3 / d.cours.length) === k - 1); return ids.length ? `séances ${ids[0].code.replace(/^([A-Z]+)0+(\d)/, "$1$2")} à ${ids[ids.length - 1].code.replace(/^([A-Z]+)0+(\d)/, "$1$2")}` : ""; };
+    d.acts = { 1: { nom: "Acte I — " + (split ? "Début du semestre (" + third(1) + ")" : "Tout le programme"), periode: split ? "p1" : "transversal" },
+      2: { nom: "Acte II — " + (split ? "Milieu du semestre (" + third(2) + ")" : "Tout le programme"), periode: split ? "p2" : "transversal" },
+      3: { nom: "Acte III — " + (split ? "Fin du semestre (" + third(3) + ")" : "Tout le programme"), periode: split ? "p3" : "transversal" } };
+    COURSE_RUN[c.id] = ucRun();
+    COURSE_DISKS.push({ id: c.id, code: String(COURSE_DISKS.length + 1).padStart(2, "0"), name: c.name, short: c.short || ucShortName(c.name), sub: c.sub || "", color: c.color || UC_COLORS[0], icon: c.icon || "book", user: true });
+  });
+  applyCourse(COURSE_DATA[activeCourse] ? activeCourse : "grece");
+}
+function ucCounts(list) { return list.reduce((a, s) => ({ q: a.q + s.questions.length, v: a.v + s.vocab.length, p: a.p + s.sections.length }), { q: 0, v: 0, p: 0 }); }
+function ucDeleteSeance(sid) {
+  const s = appState.userSeances.find(x => x.id === sid); if (!s) return false;
+  s.questions.forEach(q => { delete appState.leitner[q.id]; });
+  appState.userSeances = appState.userSeances.filter(x => x.id !== sid);
+  if (appState.userCourses.some(c => c.id === s.course) && !appState.userSeances.some(x => x.course === s.course)) {
+    appState.userCourses = appState.userCourses.filter(c => c.id !== s.course);
+    if (appState.activeRun && appState.activeRun.course === s.course) appState.activeRun = null;
+  }
+  if (appState.activeRun && appState.activeRun.course === s.course) appState.activeRun.usedQuestionIds = (appState.activeRun.usedQuestionIds || []).filter(id => !id.startsWith(sid));
+  installUserContent();
+  appState.course = activeCourse;
+  saveState();
+  return true;
+}
+function ucAdd(parsed, dest) {
+  let course = dest.course;
+  if (course === "new") {
+    course = "u" + Date.now().toString(36);
+    appState.userCourses.push({ id: course, name: dest.name, short: dest.short || ucShortName(dest.name), sub: dest.sub || "", color: dest.color, icon: dest.icon, added: todayKey() });
+  }
+  const added = parsed.seances.map(s => ucStoreSeance(s, course));
+  appState.userSeances.push(...added);
+  installUserContent();
+  if (!switchCourse(course)) { appState.course = activeCourse; saveState(); }
+  return added;
+}
+
+/* --- 6. Écran « Ajouter un cours » --- */
+let ucTarget = null, ucParsed = null;
+function renderAjout(main) {
+  const disks = COURSE_DISKS, target = ucTarget || activeCourse;
+  const mine = disks.map(k => ({ k, list: appState.userSeances.filter(s => s.course === k.id) })).filter(x => x.list.length);
+  main.innerHTML = `
+    <div class="uc">
+      <div class="cr-head">
+        <span class="cr-disk"><i aria-hidden="true"></i>AJOUTER · ${String(disks.length).padStart(2, "0")} DISQUETTES</span>
+        <button type="button" class="paper-btn tag-btn" id="uc-back"><span>Cours</span></button>
+      </div>
+      <h1 class="uc-h">Ajouter une séance <br>ou une matière</h1>
+      <p class="uc-lead">Range ton cours dans le modèle (ou fais-le remplir par une IA), puis importe-le ici : fiche, questions et vocabulaire arrivent dans le classeur.</p>
+
+      <section class="card uc-step" aria-labelledby="uc-s1">
+        <h2 id="uc-s1"><b class="uc-num">1</b>Préparer le cours</h2>
+        <p>Remplis le modèle Excel toi-même, ou donne ton PDF à une IA (Claude, ChatGPT…) avec le prompt : elle rendra un tableau prêt à coller.</p>
+        <div class="uc-row">
+          <button type="button" class="btn" id="uc-tpl">${svgIcon("download")}Modèle Excel</button>
+          <button type="button" class="btn" id="uc-prompt">${svgIcon("layers")}Copier le prompt</button>
+        </div>
+        <p class="uc-note" id="uc-copied" role="status" aria-live="polite"></p>
+        <details class="uc-help"><summary>Les types de lignes</summary>
+          <p>Colonnes : ${UC_COLS.map((c, i) => `<b>${String.fromCharCode(65 + i)}</b> ${escapeHtml(c.toLowerCase())}`).join(" · ")}. Mots importants entre <code>*étoiles*</code> (ou en gras dans Excel).</p>
+          <dl>${UC_TYPE_HELP.map(([t, d]) => `<dt>${t}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl>
+        </details>
+        <details class="uc-help"><summary>Voir le prompt</summary><pre class="uc-pre">${escapeHtml(UC_PROMPT)}</pre></details>
+      </section>
+
+      <section class="card uc-step" aria-labelledby="uc-s2">
+        <h2 id="uc-s2"><b class="uc-num">2</b>Où le ranger ?</h2>
+        <div class="uc-dest" role="radiogroup" aria-label="Matière de destination">
+          ${disks.map(k => `<label><input type="radio" name="uc-dest" value="${k.id}"${k.id === target ? " checked" : ""}><i style="background:${k.color}" aria-hidden="true"></i><span><b>${k.code}</b> ${escapeHtml(k.name)}</span></label>`).join("")}
+          <label><input type="radio" name="uc-dest" value="new"${target === "new" ? " checked" : ""}><i class="uc-plus" aria-hidden="true">+</i><span><b>${String(disks.length + 1).padStart(2, "0")}</b> Nouvelle matière</span></label>
+        </div>
+        <div class="uc-new" id="uc-new"${target === "new" ? "" : " hidden"}>
+          <label>Nom de la matière<input type="text" id="uc-name" maxlength="60" placeholder="ex. Histoire de l'art médiéval" autocomplete="off"></label>
+          <label>Nom court (disquette)<input type="text" id="uc-short" maxlength="18" placeholder="ex. Médiéval" autocomplete="off"></label>
+          <label>Sous-titre<input type="text" id="uc-sub" maxlength="60" placeholder="ex. de Charlemagne aux cathédrales" autocomplete="off"></label>
+          <div><span class="uc-lab">Couleur</span><div class="uc-sw" role="radiogroup" aria-label="Couleur de la disquette">${UC_COLORS.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="Couleur ${i + 1}" data-color="${c}" style="background:${c}"></button>`).join("")}</div></div>
+          <div><span class="uc-lab">Icône</span><div class="uc-ic" role="radiogroup" aria-label="Icône de la disquette">${UC_ICONS.map((ic, i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="Icône ${ic}" data-icon="${ic}">${svgIcon(ic)}</button>`).join("")}</div></div>
+        </div>
+      </section>
+
+      <section class="card uc-step" aria-labelledby="uc-s3">
+        <h2 id="uc-s3"><b class="uc-num">3</b>Importer</h2>
+        <label class="btn uc-file">${svgIcon("upload")}Choisir un fichier (.xlsx, .csv)<input type="file" id="uc-file" accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+        <label class="uc-lab" for="uc-paste">… ou colle le tableau (copié depuis Excel, Numbers ou la réponse de l'IA)</label>
+        <textarea id="uc-paste" rows="5" spellcheck="false" placeholder="| TYPE | NOTION | TITRE … |"></textarea>
+        <div class="uc-row"><button type="button" class="btn btn-ink" id="uc-check">Vérifier</button></div>
+        <div id="uc-preview" aria-live="polite"></div>
+      </section>
+
+      ${mine.length ? `<section class="card uc-step uc-mine" aria-labelledby="uc-s4">
+        <h2 id="uc-s4">Mes ajouts</h2>
+        ${mine.map(({ k, list }) => `<h3><i style="background:${k.color}" aria-hidden="true"></i>${k.code} · ${escapeHtml(k.name)}</h3><ul>${list.map(s => { const fiche = COURSE_DATA[k.id] && COURSE_DATA[k.id].cours.find(c => c.id === s.id); return `<li><span><b>${escapeHtml(fiche ? fiche.code.replace(/^([A-Z]+)0+(\d)/, "$1$2") : s.code)}</b> ${escapeHtml(s.titre)}<small>${s.questions.length} ${plural(s.questions.length, "question", "questions")} · ${s.vocab.length} ${plural(s.vocab.length, "terme", "termes")} · ajoutée le ${escapeHtml(s.added || "")}</small></span><button type="button" class="paper-btn uc-del" data-del="${s.id}" aria-label="Supprimer la séance ${escapeHtml(s.titre)}"><span>Supprimer</span></button></li>`; }).join("")}</ul>`).join("")}
+        <p class="uc-note">Supprimer une séance efface aussi sa progression. La dernière séance d'une matière ajoutée emporte la disquette avec elle.</p>
+      </section>` : ""}
+    </div>`;
+  const $ = id => document.getElementById(id), msg = $("uc-copied"), prev = $("uc-preview");
+  $("uc-back").addEventListener("click", () => navigateTo("cours"));
+  $("uc-tpl").addEventListener("click", () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(ucTemplateBlob()); a.download = "Agora - modele de cours.xlsx";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    msg.textContent = "Modèle téléchargé : ouvre-le dans Excel ou Numbers.";
+  });
+  $("uc-prompt").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(UC_PROMPT); msg.textContent = "Prompt copié : colle-le dans l'IA avec ton PDF."; }
+    catch (e) { msg.textContent = "Copie impossible ici : ouvre « Voir le prompt » et sélectionne le texte."; }
+  });
+  const dest = () => (main.querySelector('input[name="uc-dest"]:checked') || {}).value;
+  main.querySelectorAll('input[name="uc-dest"]').forEach(r => r.addEventListener("change", () => { ucTarget = dest(); $("uc-new").hidden = ucTarget !== "new"; }));
+  const pick = (sel, attr) => main.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => { main.querySelectorAll(sel).forEach(x => x.setAttribute("aria-checked", String(x === b))); }));
+  pick("[data-color]"); pick("[data-icon]");
+  const show = (parsed, err) => {
+    ucParsed = parsed;
+    if (err) { prev.innerHTML = `<div class="feedback-box ko">Lecture impossible : ${escapeHtml(err)}.</div>`; return; }
+    const n = ucCounts(parsed.seances), w = parsed.warnings;
+    if (parsed.matiere) { // ligne MATIERE : on présélectionne la disquette du même nom, sinon « Nouvelle matière »
+      const same = COURSE_DISKS.find(k => ucNorm(k.name) === ucNorm(parsed.matiere.name));
+      const r = main.querySelector(`input[name="uc-dest"][value="${same ? same.id : "new"}"]`); r.checked = true; ucTarget = r.value; $("uc-new").hidden = ucTarget !== "new";
+    }
+    if (parsed.matiere && !$("uc-name").value) { $("uc-name").value = parsed.matiere.name; $("uc-sub").value = parsed.matiere.sub; }
+    prev.innerHTML = `
+      ${parsed.seances.length ? `<div class="uc-sum"><strong>${parsed.seances.length} ${plural(parsed.seances.length, "séance", "séances")}</strong><span>${n.p} ${plural(n.p, "partie", "parties")} · ${n.q} ${plural(n.q, "question", "questions")} · ${n.v} ${plural(n.v, "terme", "termes")}</span></div>
+      <ul class="uc-list">${parsed.seances.map(s => `<li><b>${escapeHtml(ucShort(s.titre, 60))}</b><small>${s.sections.length} p. · ${s.questions.length} q. · ${s.vocab.length} t.</small></li>`).join("")}</ul>` : `<div class="feedback-box ko">Aucune séance trouvée : vérifie que la colonne A contient bien les types (SEANCE, PARTIE, QUESTION…).</div>`}
+      ${w.length ? `<details class="uc-warn"${parsed.seances.length ? "" : " open"}><summary>${svgIcon("alert")}${w.length} ${plural(w.length, "remarque", "remarques")}</summary><ul>${w.slice(0, 12).map(x => `<li>${escapeHtml(x)}</li>`).join("")}${w.length > 12 ? `<li>… et ${w.length - 12} autres.</li>` : ""}</ul></details>` : ""}
+      ${parsed.seances.length ? `<button type="button" class="btn btn-ink btn-block" id="uc-add">Ajouter au classeur</button>` : ""}`;
+    const add = $("uc-add");
+    if (add) add.addEventListener("click", () => {
+      const d = dest(); if (!d) { prev.insertAdjacentHTML("afterbegin", `<div class="feedback-box ko">Choisis où ranger le cours (étape 2).</div>`); return; }
+      const name = $("uc-name").value.trim();
+      if (d === "new" && !name) { $("uc-name").focus(); $("uc-name").setAttribute("aria-invalid", "true"); prev.insertAdjacentHTML("afterbegin", `<div class="feedback-box ko">Donne un nom à la nouvelle matière.</div>`); return; }
+      const color = (main.querySelector('[data-color][aria-checked="true"]') || {}).dataset?.color, icon = (main.querySelector('[data-icon][aria-checked="true"]') || {}).dataset?.icon;
+      const added = ucAdd(ucParsed, { course: d, name, short: $("uc-short").value.trim(), sub: $("uc-sub").value.trim(), color, icon });
+      ucTarget = null; ucParsed = null; selectedSeanceId = added[0].id; coursMode = "classeur";
+      navigateTo("cours");
+    });
+  };
+  $("uc-check").addEventListener("click", () => { const v = $("uc-paste").value; if (!v.trim()) { $("uc-paste").focus(); return; } show(ucBuild(ucParseText(v))); });
+  $("uc-file").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    prev.innerHTML = `<p class="uc-note">Lecture de « ${escapeHtml(f.name)} »…</p>`;
+    try { show(ucBuild(/\.xlsx$/i.test(f.name) ? await ucReadXlsx(await f.arrayBuffer()) : ucParseText(await f.text()))); }
+    catch (err) { show(null, err.message || String(err)); }
+    e.target.value = "";
+  });
+  main.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.querySelector("span").textContent = "Confirmer"; b.classList.add("uc-armed"); setTimeout(() => { if (document.body.contains(b)) { b.dataset.armed = ""; b.querySelector("span").textContent = "Supprimer"; b.classList.remove("uc-armed"); } }, 4000); return; }
+    ucDeleteSeance(b.dataset.del); renderAjout(main); iconize(main);
+  }));
+}
 const ARCHI_SUJETS = new Set(["origines", "parthenon", "delphes", "siphnos", "ordres", "posidonia", "egine", "chantier", "acropole", "norme_dorique", "erechtheion", "agrigente", "amphiprostyle", "tholoi", "mathematisation", "naos_interieur", "hephaisteion", "fortifications", "agora", "spectacle", "lindos", "archi_hellenistique", "quadriportique", "terrasses"]);
 const SCULPT_SUJETS = new Set(["sculpture_arch", "kouroi", "korai", "steles", "frontons", "metopes", "frise", "sounion", "moscophore", "critios", "artemision", "funeraire", "sculpture_class", "severe", "myron", "polyclete", "phidias", "parthenos", "diadumene", "riace", "atelier_phidias", "second_class", "praxitele", "scopas", "lysippe", "steles_class", "sauroctone", "agias", "galates"]);
 const ASCENSION_DESC = [
@@ -7998,8 +8514,8 @@ function grantRandomItem(run, rarityFilter = null) {
 }
 
 function eliminateOneWrong(item) {
-  const w = shuffleFY([0, 1, 2, 3].filter(i => i !== item.correctIndex && !item.eliminated.has(i)))[0];
-  if (w !== undefined) item.eliminated.add(w);
+  const left = item.displayOptions.map((_, i) => i).filter(i => i !== item.correctIndex && !item.eliminated.has(i));
+  if (left.length > 1) item.eliminated.add(shuffleFY(left)[0]); // v4.8 : il reste toujours au moins un piège
 }
 
 /* Lampe de Pausanias : indice d'ORIENTATION (séance + notion, terme de vocabulaire présent dans l'énoncé), jamais un extrait de la réponse */
@@ -8086,6 +8602,15 @@ function renderRun(main) {
     return;
   }
 
+  if (!run && COURSE_DATA[activeCourse].user && QUESTION_BANK.length < UC_MIN_RUN) {
+    main.innerHTML = `<div class="card card-accent"><span class="badge badge-terracotta">Run bientôt disponible</span>
+      <h1 style="margin:8px 0 6px;font-size:1.3rem;">Encore ${UC_MIN_RUN - QUESTION_BANK.length} ${plural(UC_MIN_RUN - QUESTION_BANK.length, "question", "questions")} à ajouter</h1>
+      <p style="margin:0 0 12px;color:var(--text-muted);">Le Run de « ${escapeHtml(currentDisk().short)} » s'ouvre à partir de ${UC_MIN_RUN} questions (il y en a ${QUESTION_BANK.length}). Ajoute des séances, ou entraîne-toi en attendant.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="run-uc-add" style="flex:1">+ Ajouter une séance</button><button type="button" class="btn" id="run-uc-train" style="flex:1">S'entraîner</button></div></div>`;
+    document.getElementById("run-uc-add").addEventListener("click", () => { ucTarget = activeCourse; navigateTo("ajout"); });
+    document.getElementById("run-uc-train").addEventListener("click", () => navigateTo("entrainement"));
+    return;
+  }
   if (!run) {
     const cr = COURSE_RUN[activeCourse];
     const starters = cr ? cr.starters : [
@@ -9560,6 +10085,7 @@ function runSelfTests() {
   const snapshot = JSON.stringify(appState);
   const realSave = saveState;
   saveState = () => {};
+  installUserContent({ userCourses: [], userSeances: [] }); // v4.8 : les tests portent sur les disquettes d'origine
   applyCourse("grece"); // v4.6 : les tests historiques portent sur la disquette 01
   try {
     t("P0.1 Bonne réponse la plus longue dans ≤ 30 % des questions", () => {
@@ -10664,8 +11190,99 @@ function runSelfTests() {
       const hidden = narmer && questionSchema(narmer, false) === "" && /svg_eg_narmer/.test(questionSchema(narmer, true));
       return (pure && hidden && ve.length >= 40 && vn.length >= 25) || [pure, hidden, ve.length, vn.length].map(String).join("/");
     });
+    /* v4.8 (P16) — ajout de cours par l'utilisateur */
+    const ucFixture = (nSeances, nQ, withMatiere) => {
+      const L = ["```", "| " + UC_COLS.join(" | ") + " |", "|" + " --- |".repeat(8)];
+      if (withMatiere) L.push("| MATIERE |  | Histoire test | sous-titre test |  |  |  |  |");
+      for (let s = 1; s <= nSeances; s++) {
+        L.push(`| SEANCE |  | CM${s} · Séance test ${s} | XIIe s. |  |  |  |  |`, `| ESSENTIEL |  |  | Le *point clé* de la séance ${s}. |  |  |  |  |`,
+          `| PARTIE | Notion A${s} | 1. Première partie | Intro. |  |  |  |  |`, `| POINT |  |  | Une idée avec un *mot* important. |  |  |  |  |`, `| VOCAB |  | Terme${s} | Définition du terme ${s}. |  |  |  |  |`);
+        for (let q = 1; q <= nQ; q++) L.push(`| QUESTION |  | Question ${s}-${q} ? | Bonne ${q} | Fausse a${q} | Fausse b${q} | Fausse c${q} | Parce que. |`);
+      }
+      L.push("```");
+      return L.join("\n");
+    };
+    t("P16.1 Import : tableau Markdown d'une IA → séances, parties, puces, *mots importants*, remarques par ligne", () => {
+      const txt = ucFixture(2, 3, true) + "\n| QUESTION |  | Trop courte ? | Oui | Non |  |  |  |\n| DIAPO |  | x | y |  |  |  |  |\n| COMPARAISON |  |  | *A* contre B |  |  |  |  |";
+      const p = ucBuild(ucParseText(txt)), s1 = p.seances[0], s2 = p.seances[1];
+      const ok = p.matiere && p.matiere.name === "Histoire test" && p.seances.length === 2 && s1.titre === "CM1 · Séance test 1" && s1.repere === "XIIe s."
+        && s1.sections.length === 1 && s1.sections[0].lines[1] === "- Une idée avec un **mot** important." && s1.essentiel[0].includes("**point clé**")
+        && s1.questions.length === 3 && s1.questions[0].o.length === 4 && s1.questions[0].notion === "Notion A1" && s1.vocab[0].t === "Terme1"
+        && s2.questions.length === 3 && s2.comparaisons[0] === "**A** contre B" && p.warnings.length === 2 && /Ligne \d+ : « Trop courte/.test(p.warnings[0]) && /DIAPO/.test(p.warnings[1]);
+      return ok || JSON.stringify({ n: p.seances.length, w: p.warnings, s1: s1 && s1.sections });
+    });
+    t("P16.2 Import : copier-coller Excel (TSV, cellule sur plusieurs lignes) et CSV à points-virgules", () => {
+      const tsv = 'TYPE\tNOTION\tTITRE\tTEXTE\tF1\tF2\tF3\tEXPL\nSEANCE\t\tTD2 · Les cathédrales\t\t\t\t\t\nPOINT\t\t\t"Deux lignes,\navec ""guillemets"""\t\t\t\t\nQUESTION\tGothique\tQuand ?\t1140\t1040\t1240\t1340\t';
+      const a = ucBuild(ucParseText(tsv));
+      const csv = "TYPE;NOTION;TITRE;TEXTE;F1;F2;F3;EXPL\nséance;;CM4 – Roman;;;;;\nquestion;;Où ?;Conques;Paris;Reims;Amiens;Le tympan.";
+      const b = ucBuild(ucParseText(csv));
+      const ok = a.seances.length === 1 && a.seances[0].sections[0].lines[0] === '- Deux lignes,\navec "guillemets"' && a.seances[0].questions[0].o.join() === "1140,1040,1240,1340"
+        && b.seances.length === 1 && b.seances[0].questions[0].e === "Le tympan." && ucStoreSeance(b.seances[0], "grece").code === "CM4" && ucStoreSeance(a.seances[0], "grece").titre === "Les cathédrales";
+      return ok || JSON.stringify([a.seances, b.seances, a.warnings, b.warnings]).slice(0, 400);
+    });
+    t("P16.3 Matière ajoutée : disquette 04, 3 actes répartis sur le semestre, fiche, lecture et Run « Grand oral » ; disquettes d'origine intactes", () => {
+      const p = ucBuild(ucParseText(ucFixture(3, 11, false))), extra = ucBuild(ucParseText(ucFixture(1, 2, false)));
+      const fake = { userCourses: [{ id: "utest", name: "Histoire test", short: "Test", color: UC_COLORS[1], icon: "book" }], userSeances: p.seances.map(s => ucStoreSeance(s, "utest")).concat(extra.seances.map(s => ucStoreSeance(s, "nantes"))) };
+      const m = document.getElementById("app-main"), qid = fake.userSeances[0].questions[0].id;
+      try {
+        installUserContent(fake);
+        const disk = COURSE_DISKS.length === 4 && COURSE_DISKS[3].code === "04" && COURSE_DISKS[3].user;
+        const nantes = withCourse("nantes", () => COURS.length === 5 && COURS[4].code === "CM05" && QUESTION_BANK.length === NANTES_DATA.bank.length + 2);
+        const user = withCourse("utest", () => {
+          const shape = COURS.length === 3 && SEANCE_META[COURS[0].id] === "CM1 · Séance test 1" && QUESTION_BANK.length === 33 && ACT_META[1].periode === "p1" && ACT_META[3].periode === "p3"
+            && [1, 2, 3].every(a => QUESTION_BANK.filter(q => q.periode === ACT_META[a].periode).length === 11) && VOCAB_DICT.Terme2 && BANK_BY_ID[qid] && invNumber(BANK_BY_ID[qid]) === "Inv. 001";
+          selectedSeanceId = COURS[1].id; navigateTo("cours");
+          const cours = /Séance test 2/.test(m.textContent) && m.querySelectorAll('.binder-tab[role="tab"]').length === 3 && !!document.getElementById("cr-add");
+          coursMode = "lecture"; navigateTo("cours"); coursMode = "classeur";
+          const lect = /point clé/.test(m.textContent) && m.querySelector(".postit strong, .postit b") && !m.querySelector(".rd-ticket");
+          appState.activeRun = null; navigateTo("run");
+          const run = /Grand oral/.test(m.textContent) && /Tablette de comptes/.test(m.textContent);
+          return [shape, cours, !!lect, run];
+        });
+        installUserContent({ userCourses: [], userSeances: [] });
+        const clean = COURSE_DISKS.length === 3 && !COURSE_DATA.utest && !BANK_BY_ID[qid] && withCourse("nantes", () => COURS.length === 4);
+        return (disk && nantes && user.every(Boolean) && clean) || [disk, nantes, ...user, clean].map(String).join("/");
+      } finally { installUserContent({ userCourses: [], userSeances: [] }); applyCourse("grece"); navigateTo("accueil"); }
+    });
+    t("P16.4 Ajouter puis supprimer : la séance arrive au classeur, sa suppression efface progression et disquette vide", () => {
+      const p = ucBuild(ucParseText(ucFixture(1, 4, true)));
+      try {
+        const added = ucAdd(p, { course: "new", name: "Histoire test", color: UC_COLORS[0], icon: "scroll" });
+        const cid = appState.userCourses[appState.userCourses.length - 1].id, q = added[0].questions[0].id;
+        const inside = activeCourse === cid && appState.course === cid && COURS.some(c => c.id === added[0].id) && currentDisk().icon === "scroll";
+        appState.leitner[q] = { boite: 2 };
+        navigateTo("run");
+        const gate = /Encore 26 questions/.test(document.getElementById("app-main").textContent);
+        ucDeleteSeance(added[0].id);
+        const gone = !appState.userCourses.some(c => c.id === cid) && !appState.leitner[q] && activeCourse === "grece" && appState.course === "grece" && !COURSE_DATA[cid];
+        return (inside && gate && gone) || [inside, gate, gone].map(String).join("/");
+      } finally { installUserContent({ userCourses: [], userSeances: [] }); applyCourse("grece"); navigateTo("accueil"); }
+    });
+    t("P16.5 Sauvegarde : champs userCourses / userSeances ajoutés sans changer la clé ; disquette ajoutée mémorisée", () => {
+      const a = migrateState({ version: STATE_VERSION, course: "uabc", userCourses: [{ id: "uabc", name: "X" }], userSeances: [{ id: "s1", course: "uabc", questions: [], notions: ["n"] }, { bad: 1 }] });
+      const b = migrateState({ version: STATE_VERSION, course: "uzzz" }), c = defaultState();
+      return (a.course === "uabc" && a.userSeances.length === 1 && b.course === "grece" && Array.isArray(b.userCourses) && Array.isArray(c.userSeances) && STORAGE_KEY === "archeo_grecque_v2_state") || JSON.stringify([a.course, a.userSeances.length, b.course]);
+    });
+    t("P16.6 50/50 et indices sur une question à 3 réponses : il reste toujours au moins un piège", () => {
+      const item = prepareDisplayQuestion({ id: "x", options: ["Bonne", "F1", "F2"], answer: 0 });
+      eliminateOneWrong(item); eliminateOneWrong(item);
+      return (item.displayOptions.length === 3 && item.eliminated.size === 1 && !item.eliminated.has(item.correctIndex)) || item.eliminated.size;
+    });
+    t("P16.7 Prompt et modèle : 8 colonnes, tous les types documentés, exemple du modèle lisible par l'import", () => {
+      const p = ucBuild(UC_EXAMPLE);
+      const types = [...new Set(Object.values(UC_TYPES))].every(k => UC_PROMPT.includes(k) && UC_TYPE_HELP.some(h => h[0] === k));
+      return (UC_COLS.length === 8 && types && UC_PROMPT.includes("| " + UC_COLS.join(" | ") + " |") && p.seances.length === 1 && p.seances[0].questions.length === 2 && !p.warnings.length && p.matiere.name === "Histoire de l'art médiéval") || JSON.stringify(p.warnings);
+    });
+    (async () => { // P16.8 asynchrone : le modèle .xlsx généré se relit (zip, feuilles, chaînes en ligne)
+      let r;
+      try { const rows = await ucReadXlsx(await ucTemplateBlob().arrayBuffer()), p = ucBuild(rows); r = (rows[0][0] === "TYPE" && p.seances.length === 1 && p.seances[0].questions.length === 2 && p.matiere.name === "Histoire de l'art médiéval") || JSON.stringify(rows.slice(0, 2)); }
+      catch (e) { r = "Exception : " + e.message; }
+      results.push({ test: "P16.8 Modèle Excel généré puis relu par l'import (.xlsx)", ok: r === true, detail: r === true ? "" : String(r) });
+      console.log(`%cP16.8 (asynchrone) : ${r === true ? "ok" : r}`, `font-weight:bold;color:${r === true ? "#5a7a2e" : "#b5523b"}`);
+    })();
   } finally {
     appState = migrateState(JSON.parse(snapshot)); // v3.7 : sans migrateState, les Set du Run revenaient en {} et l'onglet Run plantait
+    installUserContent(appState);
     applyCourse(appState.course);
     saveState = realSave;
     trainingSession = null;
@@ -11081,6 +11698,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", handleGlobalKey);
 
+  installUserContent(); // v4.8 : séances et matières importées
   applyCourse(appState.course);
   navigateTo("accueil");
   startIconObserver();
