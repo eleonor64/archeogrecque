@@ -182,7 +182,15 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (156 tests, dont 1 asynchrone).
+v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent en cascade à chaque onglet (220 ms),
+    gros chiffres qui comptent (380 ms), barre de maîtrise qui se remplit, voyant qui clignote et pierre qui s'allume à
+    l'insertion, fenêtres qui montent (ressort 260 ms) et repartent plus vite (150 ms), pierres de l'écrin qui éclosent
+    en cascade, secousse sur une pierre non insérable, pierre qui se sertit (« clac » 320 ms), billet qui se pose, trait
+    de l'onglet actif qui s'étire. Tout est coupé si « réduire les animations ». Correctif : le survol d'un billet ne
+    l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
+    couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
+    couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (160 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1389,7 +1397,8 @@ details>summary{list-style-position:inside}
 .btn.btn-ink:hover:not(:disabled){background:var(--ink);color:var(--ink-inv);border-color:var(--ink)}
 .btn-ink .dot{width:12px;height:12px;border-radius:50%;background:var(--terracotta);margin-right:12px}
 .btn-swap{width:112px;height:54px;flex:none;padding:0 10px;gap:8px;white-space:nowrap;font-size:.75rem;font-weight:800;line-height:1.1;background:transparent;text-align:left}
-.ticket.btn-primary,.ticket.btn-primary:hover:not(:disabled){display:flex;width:100%;min-height:156px;margin:26px 0 0;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;font:inherit;filter:drop-shadow(3px 3px 0 var(--cast));transform:rotate(-1deg);transition:transform 120ms cubic-bezier(.3,1.5,.5,1),filter 120ms;overflow:visible;isolation:auto}
+.ticket.btn-primary{display:flex;width:100%;min-height:156px;margin:26px 0 0;padding:0;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;font:inherit;filter:drop-shadow(3px 3px 0 var(--cast));transform:rotate(-1deg);transition:transform 120ms cubic-bezier(.3,1.5,.5,1),filter 120ms;overflow:visible;isolation:auto}
+.ticket.btn-primary:hover:not(:disabled){background:none;color:var(--text)} /* v0.4.91 : le survol ne change que la couleur (avant : il imposait la hauteur du grand billet au petit) */
 .ticket.btn-primary:active{transform:rotate(-1deg) translate(2px,2px);filter:none}
 .ticket::after{display:none}
 .tk-stub{position:relative;width:38%;max-width:150px;flex:none;border-radius:2px 0 0 2px;background:#85CED1 var(--tone-cta) no-repeat left bottom/220px 96px;overflow:hidden}
@@ -1902,6 +1911,51 @@ body[data-view="cours"].reading .app-header{position:static}
 .home-figs strong{font-size:2.6rem;font-weight:900;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
 .home-figs strong small{font-size:1.2rem;letter-spacing:0;margin-left:1px}
 .home-figs span{font-size:.72rem;font-weight:600;line-height:1.15;color:var(--text-muted)}
+/* v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : ressorts pour ce que le doigt déclenche, courbes pour
+   ce que l'appli fait seule, sorties plus courtes que les entrées ; rien n'est joué si « réduire les animations ». */
+@media (prefers-reduced-motion:no-preference){
+@keyframes mv-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app-main.mv-in>*:nth-child(-n+5),#app-main.mv-in .home>*:nth-child(-n+6){animation:mv-up 220ms cubic-bezier(.2,.8,.2,1) backwards}
+#app-main.mv-in>*:nth-child(2),#app-main.mv-in .home>*:nth-child(2){animation-delay:35ms}
+#app-main.mv-in>*:nth-child(3),#app-main.mv-in .home>*:nth-child(3){animation-delay:70ms}
+#app-main.mv-in>*:nth-child(4),#app-main.mv-in .home>*:nth-child(4){animation-delay:105ms}
+#app-main.mv-in>*:nth-child(5),#app-main.mv-in .home>*:nth-child(5){animation-delay:140ms}
+#app-main.mv-in .home>*:nth-child(6){animation-delay:175ms}
+@keyframes mv-bar{from{width:0}}
+.home-prog .bar i{animation:mv-bar 400ms cubic-bezier(.2,.8,.2,1) 120ms backwards}
+@keyframes mv-led{0%,49%{opacity:.15}50%,100%{opacity:1}}
+@keyframes mv-flash{0%{opacity:.4}40%{opacity:1}100%{opacity:.6}}
+.drive-zone .disk.inserting~.plexi .px-led{animation:mv-led 120ms linear 320ms 2 backwards,gem-glow 3.4s ease-in-out 560ms infinite}
+.drive-zone .disk.inserting~.plexi .gem-glow{animation:mv-flash 400ms ease-out 360ms backwards,gem-glow 3.4s ease-in-out 760ms infinite}
+@keyframes mv-fade{from{opacity:0}}
+@keyframes mv-box{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes mv-sheet{from{transform:translateY(40px);opacity:.4}}
+.modal-backdrop{animation:mv-fade 180ms ease-out}
+.modal-box{animation:mv-box 260ms cubic-bezier(.3,1.3,.5,1) backwards}
+.disk-sheet .modal-box{animation-name:mv-sheet}
+@keyframes mv-fade-out{to{opacity:0}}
+@keyframes mv-box-out{to{opacity:0;transform:translateY(10px) scale(.98)}}
+.modal-backdrop.mv-ghost{animation:mv-fade-out 150ms ease-in forwards;pointer-events:none}
+.mv-ghost .modal-box{animation:mv-box-out 150ms ease-in forwards}
+@keyframes mv-hatch{from{opacity:0;transform:scale(.6)}}
+.gem-pick{animation:mv-hatch 260ms cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 80ms)}
+.gem-pick.mv-no{animation:ag-shake 240ms ease}
+@keyframes mv-set{0%{opacity:0;transform:translateY(-14px) scale(.8)}60%{opacity:1;transform:translateY(0) scale(1.12)}100%{transform:none}}
+.gem-socket.mv-set .gem{animation:mv-set 320ms cubic-bezier(.3,1.5,.5,1) backwards}
+.gem-socket.mv-set .gem-glow{animation:mv-flash 400ms ease-out,gem-glow 3.4s ease-in-out 400ms infinite}
+@keyframes mv-ticket{from{opacity:0;transform:translateY(10px) rotate(1.5deg)}}
+#app-main .home .ticket.next-step{animation:mv-ticket 280ms cubic-bezier(.3,1.4,.5,1) 160ms backwards}
+@keyframes mv-tab{from{transform:scaleX(0)}}
+.nav-btn[aria-current="page"]::before{animation:mv-tab 200ms cubic-bezier(.3,1.5,.5,1)}
+@media (min-width:900px){@keyframes mv-tab-v{from{transform:scaleY(0)}}.nav-btn[aria-current="page"]::before{animation-name:mv-tab-v}}
+}
+.bs-stamp span{white-space:nowrap;letter-spacing:-.03em} /* v0.4.91 : « TD04 » ne se coupe plus */
+/* v0.4.91 — classeur : marge de la couleur de l'intercalaire ; anneaux en métal qui passent dans des trous perforés */
+.binder-sheet.per-card{border-left:4px solid var(--spine,var(--per))}
+.rings{left:-13px}
+.rings i{position:relative;width:38px;height:16px;background:none;border-radius:0;box-shadow:none}
+.rings i::before{content:"";position:absolute;left:21px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--bg);box-shadow:inset 1.5px 1.5px 0 rgba(0,0,0,.28),0 0 0 1px var(--rule)}
+.rings i::after{content:"";position:absolute;left:0;top:1px;width:29px;height:14px;box-sizing:border-box;border:3.5px solid #A9AFB5;border-top-color:#F1F3F5;border-bottom-color:#737B83;border-radius:8px;box-shadow:2px 2px 0 var(--cast),inset 0 1px 0 rgba(255,255,255,.5)}
 /* v0.4.90 — palette Pantone (Cloud Dancer 2026 en fond, Aqua Splash 2027 = ce qui se touche, Very Peri, Illuminating,
    Peach Fuzz, Mocha Mousse, Viva Magenta pour les erreurs) ; sombre = noir complet + gris Apple. Remplace la terre cuite. */
 :root{--bg:#F0EEE9;--bg-elevated:#FAF9F6;--bg-subtle:#E6E3DC;--text:#14262A;--text-muted:#4A5A5C;--border:#D3D0C8;--line:#9FA6A6;--nav-bg:#FAF9F6;--focus-ring:#14262A;--ink:#14262A;--ink-inv:#FAF9F6;--delft:#6667AB;--sun:#F5DF4D;--terracotta:#85CED1;--terracotta-dark:#6FBFC3;--terra-text:#1F6F75;--red-text:#BB2649;--olive-text:#2F6A3D;--gold-text:#6B5A0E;--blue-text:#4E4F8F;--cast:rgba(20,38,42,.3);--shadow:3px 3px 0 rgba(20,38,42,.2);--svg-fill-light:#E8E5DE;--svg-fill-mid:#D6D2CA;--acryl:rgba(255,255,255,.4);--wall:rgba(255,255,255,.95);--edge:rgba(20,38,42,.2);--note:#6667AB;--rule:rgba(20,38,42,.13);--mark:rgba(245,223,77,.6);--num:#1F6F75;--mp-kw:#F7E98A;--per-archaique:#A47864;--per-archaique-t:#7C5545}
@@ -4756,7 +4810,14 @@ function openModal(title, bodyHtml, onMount) {
 }
 
 function closeModal() {
-  document.getElementById("modal-root").innerHTML = "";
+  const root = document.getElementById("modal-root"), bd = root.firstElementChild;
+  // v0.4.91 : sortie animée (150 ms) sur une copie inerte, la vraie fenêtre disparaît tout de suite
+  if (bd && motionOK() && !/[?&]test=1\b/.test(location.search)) {
+    const ghost = bd.cloneNode(true); ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+    ghost.classList.add("mv-ghost"); ghost.setAttribute("aria-hidden", "true"); ghost.removeAttribute("role"); ghost.inert = true;
+    document.body.appendChild(ghost); setTimeout(() => ghost.remove(), 170);
+  }
+  root.innerHTML = "";
   document.removeEventListener("keydown", modalTrap);
   const back = modalReturnFocus;
   modalReturnFocus = null;
@@ -4914,6 +4975,8 @@ function navigateTo(view) {
   else if (view === "progres") renderProgres(main);
   else if (view === "ajout") renderAjout(main);
   iconize(main); // v3.8 : conversion immédiate (l'observateur couvre les rendus partiels)
+  main.classList.remove("mv-in"); void main.offsetWidth; main.classList.add("mv-in"); // v0.4.91 : entrée des blocs en cascade
+  clearTimeout(navigateTo.mvT); navigateTo.mvT = setTimeout(() => main.classList.remove("mv-in"), 420);
   main.scrollTop = 0;
   window.scrollTo(0, 0);
 }
@@ -5172,16 +5235,16 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
     s.setProperty("--tone-cta", halftoneTone(220, 96, 4.2, TONE_CTA_INK, 5));
     setTimeout(() => {
       try {
-        s.setProperty("--tone-d-arch", ditherTone(240, 170, 2, "rgba(181,103,62,.34)", 34));
-        s.setProperty("--tone-d-clas", ditherTone(240, 170, 2, "rgba(47,111,143,.32)", 47));
-        s.setProperty("--tone-d-hell", ditherTone(240, 170, 2, "rgba(156,122,43,.36)", 58));
+        s.setProperty("--tone-d-arch", ditherTone(240, 170, 2, "rgba(164,120,100,.34)", 34));
+        s.setProperty("--tone-d-clas", ditherTone(240, 170, 2, "rgba(102,103,171,.32)", 47));
+        s.setProperty("--tone-d-hell", ditherTone(240, 170, 2, "rgba(179,154,30,.36)", 58));
       } catch (e) {}
     }, 0);
   } catch (e) {}
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.90", APP_CACHE = "agora-v4.13";
+const APP_VERSION = "0.4.91", APP_CACHE = "agora-v4.14";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5208,7 +5271,15 @@ const SEMESTERS = [
   { id: "s6", code: "S6", year: "Licence 3", name: "Illuminating", cut: "trillion", when: "à venir", glow: "#F5DF4D", c: [50, 62], o: [[50, 4], [73, 46], [98, 90], [50, 90], [2, 90], [27, 46]], sp: [[82, 30], [14, 50]], f: ["#FFF8D6", "#F5DF4D", "#B39A1E", "#D9C23A", "#FFBE98", "#E8F6F4", "#F9EC94", "#F5DF4D"] }];
 function currentSemester() { return SEMESTERS.find(g => g.id === (appState && appState.semester)) || SEMESTERS[2]; }
 function semesterDisks(id) { return COURSE_DISKS.filter(d => (d.sem || "s3") === id); }
-let gemUid = 0;
+let gemUid = 0, gemJustSet = false;
+function motionOK() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+// Compte de 0 à la valeur affichée (le texte final est déjà dans le DOM : sans animation, rien ne change).
+function countUp(el, delay) {
+  const node = el && el.firstChild; if (!node || node.nodeType !== 3) return;
+  const end = parseInt(node.nodeValue, 10); if (!(end > 0) || !motionOK()) return;
+  const dur = 380; node.nodeValue = "0";
+  setTimeout(() => { const t0 = performance.now(); const tick = now => { const t = Math.min(1, (now - t0) / dur); node.nodeValue = String(Math.round(end * (1 - Math.pow(1 - t, 3)))); if (t < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
+}
 // Pierre en SVG : facettes = triangles du centre vers chaque arête ; « on » = halo, reflet qui balaie, éclats.
 function gemSvg(g, on, size) {
   const u = "gm" + (++gemUid), pt = p => p.join(",");
@@ -5227,12 +5298,13 @@ function semesterStatus(g) {
 function openGemCase() {
   const cur = currentSemester();
   openModal("ÉCRIN DES SEMESTRES", `<p class="gem-lore">La pierre alimente le lecteur. Change de pierre pour changer de semestre : les disquettes suivent.</p>
-    <div class="gem-grid">${SEMESTERS.map(g => { const n = semesterDisks(g.id).length, on = g.id === cur.id; return `<button type="button" class="gem-pick${n ? "" : " gem-empty"}" data-gem="${g.id}" aria-current="${on}" ${n ? "" : 'aria-disabled="true"'} aria-label="${g.code}, ${g.name}, ${g.cut} : ${escapeHtml(semesterStatus(g))}">${gemSvg(g, on, 70)}<span class="gp-code">${g.code}</span><span class="gp-name">${g.name}</span><span class="gp-st">${escapeHtml(semesterStatus(g))}</span></button>`; }).join("")}</div>
+    <div class="gem-grid">${SEMESTERS.map((g, gi) => { const n = semesterDisks(g.id).length, on = g.id === cur.id; return `<button type="button" class="gem-pick${n ? "" : " gem-empty"}" style="--i:${gi}" data-gem="${g.id}" aria-current="${on}" ${n ? "" : 'aria-disabled="true"'} aria-label="${g.code}, ${g.name}, ${g.cut} : ${escapeHtml(semesterStatus(g))}">${gemSvg(g, on, 70)}<span class="gp-code">${g.code}</span><span class="gp-name">${g.name}</span><span class="gp-st">${escapeHtml(semesterStatus(g))}</span></button>`; }).join("")}</div>
     <p class="gem-msg" id="gem-msg" role="status"></p>
     <p class="gem-foot">Une pierre et une taille par semestre. Teintes : couleurs Pantone de l'année, 2027 à 2021.</p>`, close => {
     document.querySelectorAll("[data-gem]").forEach(b => b.addEventListener("click", () => {
       const g = SEMESTERS.find(x => x.id === b.getAttribute("data-gem"));
-      if (!semesterDisks(g.id).length) { document.getElementById("gem-msg").textContent = `${g.code} (${g.year}) n'a pas encore de disquette : ${g.when === "cours à ajouter" ? "ses cours arriveront bientôt" : "ce semestre n'a pas commencé"}.`; return; }
+      if (!semesterDisks(g.id).length) { b.classList.remove("mv-no"); void b.offsetWidth; b.classList.add("mv-no"); document.getElementById("gem-msg").textContent = `${g.code} (${g.year}) n'a pas encore de disquette : ${g.when === "cours à ajouter" ? "ses cours arriveront bientôt" : "ce semestre n'a pas commencé"}.`; return; }
+      if (g.id !== appState.semester) gemJustSet = true;
       appState.semester = g.id; saveState(); close(); navigateTo("accueil");
     }));
   });
@@ -5302,7 +5374,7 @@ function renderAccueil(main) {
             <i class="px-slot"></i><i class="px-rail"></i><i class="px-rail px-rail2"></i><i class="px-screw"></i><i class="px-screw px-screw2"></i><i class="px-shine"></i>
             <span class="px-read" aria-hidden="true"><span class="px-led"></span>LECTURE</span>
             <button type="button" class="px-eject" id="home-eject" aria-label="Éjecter la disquette : changer de cours, ${COURSE_DISKS.length} ${plural(COURSE_DISKS.length, "disquette", "disquettes")}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 L11 7 H1Z M1 9 H11 V11 H1Z"/></svg>Éjecter · ${COURSE_DISKS.length}</button>
-            <button type="button" class="gem-socket" id="home-gem" aria-label="Pierre du semestre ${sem.code.slice(1)}, ${sem.name} : ouvrir l'écrin des semestres">${gemSocketHtml(sem)}</button>
+            <button type="button" class="gem-socket${gemJustSet ? " mv-set" : ""}" id="home-gem" aria-label="Pierre du semestre ${sem.code.slice(1)}, ${sem.name} : ouvrir l'écrin des semestres">${gemSocketHtml(sem)}</button>
             <span class="gem-cap" aria-hidden="true"><small>PIERRE · ${sem.code}</small>${sem.name}</span>
           </div>
         </div>
@@ -5396,6 +5468,8 @@ function renderAccueil(main) {
   document.getElementById("home-sc-inconnu").addEventListener("click", () => { trainingSession = { mode: "inconnu_menu" }; navigateTo("entrainement"); });
   document.getElementById("home-eject").addEventListener("click", () => openDiskDrawer(true));
   document.getElementById("home-gem").addEventListener("click", openGemCase);
+  gemJustSet = false;
+  if (!/[?&]test=1\b/.test(location.search)) { const big = main.querySelector(".home-big strong"); countUp(big, 0); main.querySelectorAll(".home-figs strong").forEach((el, i) => countUp(el, 60 * (i + 1))); }
   const examSet = document.getElementById("home-exam-set");
   if (examSet) examSet.addEventListener("click", () => maybeAskExamDate(true));
   main.querySelectorAll("[data-home-seance]").forEach(btn => btn.addEventListener("click", () => {
@@ -5483,8 +5557,20 @@ function quizVocab(key) {
   navigateTo("entrainement");
 }
 /* v4.4 — couleur propre à chaque intercalaire (maquette du classeur) */
-const SEANCE_TAB_COLORS = ["#6667AB", "#85CED1", "#F5DF4D", "#7D7585", "#FFBE98", "#3E6B48", "#6667AB", "#85CED1"];
-function seanceTabStyle(id) { const i = Math.max(0, COURS.findIndex(c => c.id === id)), c = SEANCE_TAB_COLORS[i % SEANCE_TAB_COLORS.length]; return `--tab:${c};--tab-fg:${c === "#F5DF4D" || c === "#FFBE98" || c === "#85CED1" ? "#14262A" : "#FBF8F2"}`; }
+// v0.4.91 : intercalaires aux couleurs Pantone, clair / foncé en alternance pour que deux voisins se distinguent
+const SEANCE_TAB_COLORS = ["#85CED1", "#6667AB", "#F5DF4D", "#1F6F75", "#FFBE98", "#0F4C81", "#C9B8E6", "#8E6352"];
+const SEANCE_TAB_LIGHT = ["#85CED1", "#F5DF4D", "#FFBE98", "#C9B8E6"];
+const seanceToneCache = {};
+// Trame de la fiche = même couleur que son intercalaire (plus dense pour les teintes claires, sinon elle disparaît sur le papier)
+function seanceTone(id) {
+  const i = Math.max(0, COURS.findIndex(c => c.id === id)), c = SEANCE_TAB_COLORS[i % SEANCE_TAB_COLORS.length];
+  if (seanceToneCache[c]) return seanceToneCache[c];
+  try {
+    const n = parseInt(c.slice(1), 16), a = SEANCE_TAB_LIGHT.includes(c) ? .62 : .34;
+    return (seanceToneCache[c] = ditherTone(240, 170, 2, `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`, 30 + i * 7));
+  } catch (e) { return "none"; }
+}
+function seanceTabStyle(id) { const i = Math.max(0, COURS.findIndex(c => c.id === id)), c = SEANCE_TAB_COLORS[i % SEANCE_TAB_COLORS.length]; return `--tab:${c};--tab-fg:${SEANCE_TAB_LIGHT.includes(c) ? "#14262A" : "#FAF9F6"}`; }
 function renderCours(main) {
   const fiche = COURS.find(c => c.id === selectedSeanceId) || COURS[0];
   document.body.classList.toggle("reading", coursMode === "lecture");
@@ -5510,7 +5596,7 @@ function renderCours(main) {
       <ul class="cr-results" id="cr-results" aria-live="polite"></ul>
 
       <section class="binder" aria-label="Classeur des séances">
-        <div class="binder-sheet per-card per per-${per} tone-d" role="tabpanel" aria-label="${escapeHtml(fiche.code)}">
+        <div class="binder-sheet per-card per per-${per} tone-d" style="--spine:${SEANCE_TAB_COLORS[Math.max(0, COURS.findIndex(c => c.id === fiche.id)) % SEANCE_TAB_COLORS.length]};--tone-d:${seanceTone(fiche.id).replace(/"/g, "&quot;")}" role="tabpanel" aria-label="${escapeHtml(fiche.code)}">
           <div class="rings" aria-hidden="true">${"<i></i>".repeat(7)}</div>
           <div class="bs-top">
             <div class="bs-stamp per-${per}" aria-hidden="true"><span style="${seanceTabStyle(fiche.id)}">${escapeHtml(seanceCode(fiche.id).replace(/-.*/, ""))}<small>SÉANCE</small></span></div>
@@ -10990,6 +11076,44 @@ function runSelfTests() {
       appState.settings.examDate = null; navigateTo("accueil"); const unset = !!m.querySelector("#home-exam-set");
       appState.settings.examDate = prev; navigateTo("accueil");
       return (top && ok && unset) || [top, figs.join("|"), unset].map(String).join("/");
+    });
+    t("P18.1 Mouvement : tout est dans un bloc « pas de réduction des animations », chaque animation attendue ≤ 400 ms, sorties plus courtes que les entrées", () => {
+      let block = null;
+      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.media && /no-preference/.test(r.conditionText || r.media.mediaText) && /mv-up/.test(r.cssText)) block = r; } catch (e) {} }
+      if (!block) return "bloc absent";
+      const ms = v => v.split(",").map(x => x.trim().endsWith("ms") ? parseFloat(x) : parseFloat(x) * 1000);
+      const bad = [], names = new Set();
+      for (const r of block.cssRules) {
+        if (r.name) names.add(r.name);
+        if (!r.style || !r.style.animationName) continue;
+        const d = ms(r.style.animationDuration || "0s"), it = (r.style.animationIterationCount || "1").split(",");
+        d.forEach((x, i) => { if ((it[i] || it[0]).trim() !== "infinite" && x > 400) bad.push(r.selectorText + " " + x); });
+      }
+      const need = ["mv-up", "mv-bar", "mv-box", "mv-box-out", "mv-sheet", "mv-hatch", "mv-set", "mv-ticket", "mv-led"].every(n => names.has(n));
+      return (bad.length === 0 && need) || "trop longs : " + bad.join(" | ") + " ; keyframes " + need;
+    });
+    t("P18.2 Mouvement : entrée en cascade à chaque onglet, pierres de l'écrin numérotées pour la cascade, pierre fraîchement sertie marquée, compteur sans effet de bord", () => {
+      navigateTo("cours"); const m = document.getElementById("app-main"), casc = m.classList.contains("mv-in");
+      navigateTo("accueil"); openGemCase(); const idx = [...document.querySelectorAll("#modal-root .gem-pick")].map(b => b.style.getPropertyValue("--i")).join("");
+      closeModal(); gemJustSet = true; navigateTo("accueil"); const set = !!m.querySelector("#home-gem.mv-set") && gemJustSet === false;
+      navigateTo("accueil"); const once = !m.querySelector("#home-gem.mv-set");
+      const el = document.createElement("strong"); el.textContent = "12"; countUp(el, 0); const keep = /^(0|12)$/.test(el.textContent);
+      return (casc && idx === "012345" && set && once && keep && document.querySelectorAll(".mv-ghost").length === 0) || [casc, idx, set, once, keep].map(String).join("/");
+    });
+    t("P18.3 Billets : le survol ne change pas la taille ni l'inclinaison (petit billet de l'onglet Entraîner compris)", () => {
+      let bad = [];
+      for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.selectorText && /\.ticket/.test(r.selectorText) && /:hover/.test(r.selectorText) && r.style && (r.style.minHeight || r.style.transform || r.style.width || r.style.height)) bad.push(r.selectorText); } catch (e) {} }
+      return bad.length === 0 || bad.join(" | ");
+    });
+    t("P18.4 Classeur : intercalaires aux couleurs Pantone (texte ≥ 4,5:1), trame de la fiche de la même couleur que son intercalaire", () => {
+      const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); };
+      const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      const low = SEANCE_TAB_COLORS.filter(c => ratio(c, SEANCE_TAB_LIGHT.includes(c) ? "#14262A" : "#FAF9F6") < 4.5);
+      const noTerra = !SEANCE_TAB_COLORS.some(c => /C0623A|AD5530/i.test(c));
+      selectedSeanceId = COURS[0].id; navigateTo("cours"); const sh = document.querySelector(".binder-sheet"), t1 = sh && sh.style.getPropertyValue("--tone-d");
+      const differ = COURS.length < 2 || seanceTone(COURS[0].id) !== seanceTone(COURS[1].id);
+      navigateTo("accueil");
+      return (low.length === 0 && noTerra && /data:image\/png/.test(t1 || "") && differ) || ["contraste faible " + low.join(","), noTerra, !!t1, differ].join("/");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");

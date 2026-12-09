@@ -133,3 +133,21 @@ Piste retenue (2026-12-09) : **cœur de la liseuse**. Gemme dans une fenêtre ro
 - Analyse des couleurs des concurrents (« prendre la couleur que personne n'a ») : pas de concurrents ici, la palette vient des couleurs Pantone de l'année.
 - Charte de marque complète, fichiers de logo pour imprimeur.
 - Accessibilité à grande échelle au-delà des bases du §4 et §6 (on garde contraste, couleur jamais seule, focus clavier).
+
+## 9. Mouvement (v0.4.91)
+
+Règles : rien qu'on attend ne dure plus de 400 ms ; **ressorts** pour ce que le doigt touche ou fait arriver, **courbes** pour ce que l'appli fait seule ; entrée, sortie et tap ont des réglages distincts (la sortie est toujours plus courte) ; tout est coupé si l'iPhone demande de réduire les animations.
+
+| Moment | Rôle du mouvement | Ce qui bouge, dans quel ordre | Durée · courbe | Au lieu du défaut paresseux |
+|---|---|---|---|---|
+| Changer d'onglet | dire « tu es ailleurs » sans faire attendre | les 5 premiers blocs montent de 8 px et apparaissent, l'un après l'autre (+35 ms) | 220 ms · courbe douce | fondu de toute la page, ou rien |
+| Accueil : gros chiffres | donner envie, montrer que ça bouge | chaque chiffre compte de 0 à sa valeur, décalés de 60 ms | 380 ms · décélération | chiffre posé d'un coup |
+| Accueil : barre de maîtrise | relier le % à la barre | la barre se remplit depuis 0 après les chiffres | 400 ms · décélération, +120 ms | barre déjà pleine |
+| Disquette insérée | confirmer la lecture | la disquette descend (existant), puis le voyant clignote 2 fois et la pierre s'allume | 320 ms + 2×120 ms | voyant fixe |
+| Ouvrir une fenêtre | faire « sortir » l'objet | fond qui s'assombrit, puis la boîte qui monte de 12 px (feuille du bas : 40 px) | fond 180 ms · boîte 260 ms · ressort | apparition sèche |
+| Fermer une fenêtre | rendre la main vite | la boîte descend et s'efface avec le fond | 150 ms · accélération | disparition sèche |
+| Écrin : les pierres | montrer qu'il y a 6 objets | les pierres éclosent en cascade (échelle 0,6 → 1), 30 ms d'écart | 260 ms · ressort | grille posée |
+| Écrin : pierre non insérable | dire non sans texte rouge | la pierre tremble 3 fois de côté | 240 ms · secousse | message seul |
+| Pierre sertie (après choix) | « clac » dans le chaton | la pierre tombe de 14 px, dépasse un peu (1,12) et se pose, le halo flashe | 320 ms · ressort | changement instantané |
+| Billet « Prochaine étape » | inviter au tap | le billet glisse de 10 px et se penche à sa place, après les chiffres | 280 ms · ressort, +160 ms | billet statique |
+| Onglet actif (barre du bas) | suivre le doigt | le trait au-dessus de l'onglet s'étire depuis le centre | 200 ms · ressort | trait qui apparaît |
