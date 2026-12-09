@@ -171,6 +171,8 @@ v4.8 (P16) — ajouter ses propres cours. Tiroir des disquettes « + Ajouter un 
     oral » (actes = tiers du semestre, reliques de la disquette 01) dès 30 questions. Suppression en deux temps depuis
     « Mes ajouts » (progression effacée, disquette vide retirée). Sauvegarde : champs userCourses / userSeances, même
     clé. 50/50 et indices compatibles avec 3 réponses ; blocs vides de la lecture masqués.
+v4.8.1 — petits boutons papier (Réglages, Changer, Tout voir, Sac, Supprimer…) en rectangles à coins de 2 px :
+    l'ancienne découpe en biais des coins tronquait leur bordure.
 Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (153 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
@@ -1427,7 +1429,7 @@ details>summary{list-style-position:inside}
 .cr-disk i::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:9px;background:#FBF8F2}
 .paper-btn{display:inline-flex;min-height:44px;align-items:center;border:0;padding:0;background:none;cursor:pointer;font:inherit;filter:drop-shadow(3px 3px 0 var(--cast));transition:transform 120ms cubic-bezier(.3,1.5,.5,1),filter 120ms}
 .paper-btn:active{transform:translate(2px,2px);filter:none}
-.paper-btn>span{padding:7px 12px;background:var(--bg-elevated);color:var(--text);font-size:.75rem;font-weight:800;border:2px solid var(--ink);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.paper-btn>span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--bg-elevated);color:var(--text);font-size:.75rem;font-weight:800;line-height:1.2;border:2px solid var(--ink);border-radius:2px} /* v4.8.1 : coins droits (l'ancienne découpe en biais tronquait la bordure) */
 .cr-big{display:flex;align-items:flex-end;justify-content:space-between;margin:12px 4px 0}
 .cr-big h1{margin:0;display:flex;align-items:flex-start;gap:6px;font-family:var(--font-sans)}
 .cr-big h1 strong{font-size:6rem;font-weight:900;letter-spacing:-.06em;line-height:.78}
@@ -5104,7 +5106,7 @@ const TONE_CTA_INK = "rgba(58,20,6,.34)"; // encre sombre sur le bouton terre cu
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "4.8", APP_CACHE = "agora-v4.11";
+const APP_VERSION = "4.8.1", APP_CACHE = "agora-v4.12";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
