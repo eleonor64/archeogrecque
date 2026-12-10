@@ -175,5 +175,29 @@ Règles : rien qu'on attend ne dure plus de 400 ms ; **ressorts** pour ce que le
 | Run : choix de la relique | changer de carte | le talon choisi se soulève de 3 px ; la carte holo se rabat sur le billet avec la nouvelle relique (−4°, −10 px, 0,92 → 1) | 160 ms · ressort / 260 ms · ressort | changement immédiat |
 | Run : composter et partir | poinçonner un ticket | une perforation ronde apparaît sur le carton (0 → 1) et la carte holo se soulève (9°), puis la carte de l'acte arrive | 220 ms · ressort + 260 ms à +100 ms (total 360 ms) | départ immédiat |
 | Run : ligne du record | rappeler le défi | rien : la ligne est posée avec les cases, sans animation à elle | — | — |
+| Run (livre crypté, v0.5.10) : amas vivant | une chose qui respire | respiration (échelle 1 → 1,04), oscillation ±2°, halo ; ~10 % des lettres changent de caractère toutes les 140 ms | boucle d'ambiance 2,4 s (pas une réponse au toucher) | immobile, halo fixe |
+| Run : toucher un amas | il se réveille | saut à ressort, puis le panneau monte | 120 ms + 320 ms · ressort | panneau direct |
+| Run : bonne réponse | l'encre se remet en place | vague de déchiffrement du segment, gauche → droite ; lettres qui quittent l'amas | ≤ 380 ms par segment | texte remplacé d'un coup |
+| Run : mauvaise réponse | l'amas frappe | élan vers le bas de l'amas, tremblement de la page, « −N PV » | 340 ms · ressort | « −N PV » seul |
+| Run : fin de rencontre | on referme | le panneau redescend, le reste du paragraphe se déchiffre, la page glisse vers le paragraphe suivant | 280 + 380 + 300 ms | direct |
+| Run : panneau qui redescend | rendre la page, vite | le panneau descend sous le bord de l'écran et le voile s'efface (sortie plus courte que l'entrée) | 280 ms · accélération | panneau retiré d'un coup |
+| Run : Sceau brisé | une page qui tourne | l'amas éclate en lettres, puis la page tourne (`.page-flip`) | 300 + 380 ms | feuillet suivant affiché |
 
 Le lancement est la seule séquence au-delà de 400 ms : rien ne l'attend (l'appli se charge dessous) et un toucher la passe.
+
+Run (livre crypté) : la fin de rencontre et le Sceau brisé enchaînent plusieurs temps, mais chacun reste sous 400 ms et le déchiffrement ne bloque jamais la saisie : on peut répondre à la question suivante pendant qu'il se termine.
+
+(Les lignes « billet de métro », « choix de la relique », « composter », « Chapka dort » et « toucher Chapka » décrivent le Run d'avant la v0.5.10 : elles restent pour mémoire, le Run ne les joue plus.)
+
+## 10. Run : chronique cryptée (v0.5.10)
+
+Phrase : *le Run est un livre trouvé, scellé par des gemmes ; on le lit en le déchiffrant.*
+
+- **Monde.** Une chronique d'un monde creux sous la croûte (gemmes, strates, neuf rivières, passeurs, gemmes qui gardent la mémoire des morts). Un narrateur dit « je », jamais nommé. Ni noms de lieux, ni croyances réelles, ni Chapka : ce n'est pas l'histoire du joueur. Une ou deux phrases sobres par paragraphe ; 3 feuillets × 7 paragraphes (une ouverture lisible + six étapes, la sixième est le Sceau), plus deux fins courtes.
+- **Vocabulaire.** « Feuillet I/II/III » pour les actes. Épreuve = **Écho**, élite = **Nœud**, marché = **Passeur**, repos = **Halte**, événement = **Fissure**, boss / siège = **Sceau**. Les légendes disent ces mots en clair (« Écho · 3 questions »), sans emoji ni icône de jeu.
+- **Page.** Papier ligné du carnet de Stats, grain, largeur de lecture (≈ 620 px). Passé déchiffré (le mot de la rencontre souligné), étape en cours brouillée avec ses amas vivants, suite brouillée avec ses amas endormis, Sceau en bas. Le départ tient dans un écran : toucher un amas lance le run.
+- **Amas.** Des mots du paragraphe, brouillés et empilés en forme ; la forme vient de l'id de la rencontre (même forme au rechargement). Écho petit et rond, Nœud gros et hérissé (Braise), Passeur un mot bordé d'or, Halte un mot qui luit (Lagune), Fissure une ligne fendue avec « ? », Sceau grand et circulaire (Aurore). Vivant : respire, quelques lettres changent ; endormi : gris, immobile. La forme n'est jamais le seul indice : chaque amas a sa légende. Brouillage avec des glyphes présents partout (latin étendu, grec, cyrillique, ▒▓), testés contre le « tofu ».
+- **Panneau.** Une rencontre s'ouvre dans un panneau de papier qui monte du bas (≈ 60 % de l'écran, 92 % pour la rédaction et la forge) ; la page reste visible au-dessus. Pas de fuite en plein combat ; il redescend sur « Continuer ». La fin du run s'y affiche aussi : la fin de la chronique sur la page, le bilan dans le panneau, « Rouvrir le livre ».
+- **Déchiffrement.** Un segment du paragraphe par question : une bonne réponse le déchiffre en vague (gauche → droite), une mauvaise le laisse brouillé ; à la fin de la rencontre, les ratés se déchiffrent en **encre pâlie** (≥ 4,5:1, trace de l'erreur). Le déchiffrement ne bloque jamais la saisie.
+- **Page qui tourne.** Au Sceau brisé, l'amas éclate en lettres, puis la page du feuillet (déchiffrée, encre pâlie comprise) tourne comme une feuille du classeur ; dessous, le feuillet suivant est déjà là, son ouverture lisible.
+- **Réduire les animations / mode test.** Amas immobiles, texte remplacé d'un coup, panneau direct, feuillet suivant affiché sans page qui tourne ; une mauvaise réponse montre seulement « −N PV ».

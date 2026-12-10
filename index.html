@@ -182,6 +182,19 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.5.10 — le Run devient un livre crypté : une chronique trouvée d'un autre monde, en trois feuillets de sept paragraphes
+    (ouverture lisible + six étapes, la sixième est le Sceau) et deux courtes fins. Plus de billet, de carte dessinée, de
+    scène de combat ni de Chapka dans le Run : la page du feuillet en papier ligné, les rencontres sont des amas de lettres
+    brouillées (Écho, Nœud, Passeur, Halte, Fissure, Sceau) vivants pour l'étape en cours, endormis pour la suite. Départ
+    sur un seul écran : toucher un amas lance le run ; relique en marque-page, record en une ligne, « ? » pour les règles.
+    Une rencontre s'ouvre dans un panneau qui monte du bas (la page reste visible, le paragraphe en cours au-dessus ;
+    PV, drachmes et fragments dans l'en-tête du panneau) ; chaque bonne réponse déchiffre un
+    segment du paragraphe en vague, les ratés finissent en encre pâlie ; mauvaise réponse : l'amas frappe, la page tremble,
+    « −N PV » (seul et immobile si « réduire les animations »). Sceau brisé : l'amas éclate et la page tourne vers le
+    feuillet suivant. Fin du run : la fin de la chronique sur la page, le bilan dans le panneau, « Rouvrir le livre ».
+    Un run commencé avant la mise à jour reprend au bon feuillet, sa rencontre ouverte dans le panneau. Correctifs : mort
+    en pleine salle (le panneau redescend avant la fin), double validation de l'auto-évaluation du Sceau. CSS mort retiré
+    (billet, Chapka endormie, scène de combat). Cache agora-v4.22.
 v0.5.00 — Chapka : le personnage dessiné a un nom. Elle dort sous le billet du Run (respire, « z » qui montent, sursaute au
     toucher et au compostage), papier granuleux. Badge de Stats refait (B3) : l'avatar dans un anneau qui se remplit comme une
     tirelire selon la « forme » (révisions des 14 derniers jours), quatre humeurs = quatre poses, icône du rang après le nom ;
@@ -230,7 +243,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (173 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (185 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1445,20 +1458,6 @@ body[data-view="progres"] .tile:nth-of-type(2) strong::before{animation-delay:22
 .chapka-paper{position:relative;display:block}
 .chapka-paper img{display:block;width:100%}
 .chapka-paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--paper-grain) 0 0/110px 110px;opacity:.28;-webkit-mask:var(--chap) center/100% 100% no-repeat;mask:var(--chap) center/100% 100% no-repeat}
-.chapka-nap{position:relative;max-width:560px;height:250px;margin:8px 0 16px}
-.cn-rug{position:absolute;left:50%;bottom:28px;width:230px;height:28px;margin-left:-115px;border-radius:50%;background:var(--gr-noise) 0 0/160px 160px,linear-gradient(90deg,#C9E9EA,#D9CBEE,#F7C9C2);background-blend-mode:overlay,normal;opacity:.75}
-.cn-sign{position:absolute;left:4px;top:4px;margin:0;font-family:var(--hand);font-weight:700;font-size:1rem;line-height:1.1;color:var(--note);text-align:left;transform:rotate(-4deg);max-width:42%}
-.cn-who{position:absolute;left:50%;bottom:20px;width:172px;margin-left:-94px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(3px 3px 0 rgba(20,38,42,.22));-webkit-tap-highlight-color:transparent}
-.cn-z{position:absolute;left:68%;top:15%;font-family:var(--hand);font-weight:700;color:var(--note);opacity:0;pointer-events:none}
-.cn-z1{font-size:16px}.cn-z2{font-size:21px}.cn-z3{font-size:26px}
-@media (prefers-reduced-motion:no-preference){
-.cn-who{animation:cn-breathe 3.6s ease-in-out infinite}
-.cn-z{animation:cn-z 3.6s ease-out infinite}.cn-z2{animation-delay:1.2s}.cn-z3{animation-delay:2.4s}
-.cn-who.jolt{animation:cn-jolt 340ms cubic-bezier(.3,1.6,.5,1)}
-}
-@keyframes cn-breathe{0%,100%{transform:none}45%{transform:scale(1.012,1.028)}}
-@keyframes cn-z{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-70px) scale(1.25) rotate(-8deg)}}
-@keyframes cn-jolt{0%{transform:none}35%{transform:translateY(-14px) rotate(-3deg)}70%{transform:translateY(2px)}100%{transform:none}}
 @property --f{syntax:"<number>";inherits:true;initial-value:0}
 .av-ring{flex:none;position:relative;width:100px;height:100px;padding:7px;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(var(--per,#6667AB) calc(var(--f)*1%),var(--border) 0);-webkit-tap-highlight-color:transparent}
 .av-in{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:50%;border:3px solid var(--bg-elevated);background:var(--gr-noise) 0 0/120px 120px,var(--avbg,#FCE7D8);background-blend-mode:overlay,normal}
@@ -1791,8 +1790,7 @@ body[data-view="cours"].reading .app-header{position:static}
 /* v4.4 — Run en papier découpé (étape 5) */
 @keyframes rn-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes rn-nudge{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-@keyframes rs-hit{0%{transform:translateY(8px) scale(.6) rotate(-8deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
-@media (prefers-reduced-motion: no-preference){.sway{transform-origin:50% 92%;animation:rn-sway 2.6s ease-in-out infinite alternate}.rn-next{animation:rn-nudge .9s ease-in-out infinite alternate}.rs-hit{animation:rs-hit 320ms cubic-bezier(.3,1.6,.5,1) both}}
+@media (prefers-reduced-motion: no-preference){.sway{transform-origin:50% 92%;animation:rn-sway 2.6s ease-in-out infinite alternate}.rn-next{animation:rn-nudge .9s ease-in-out infinite alternate}}
 .run-page{max-width:460px}
 .run-hud{display:block;margin:0;padding:0;background:none;border:0;box-shadow:none}
 .rh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 0}
@@ -1863,16 +1861,6 @@ body[data-view="cours"].reading .app-header{position:static}
 .relic:active{transform:translate(2px,2px) !important}
 .relic>span,.relic>span>span{display:flex;width:100%;height:100%;clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
 .relic>span{background:#FFFFFF;padding:3px;box-sizing:border-box}.relic>span>span{align-items:center;justify-content:center;color:#14262A}.relic .ico{width:20px;height:20px}
-/* combat */
-.run-scene{position:relative;height:300px;margin:0 -4px;border-radius:2px;overflow:hidden;background:#FBD9A6;box-shadow:var(--shadow)}
-.rs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.rs-hero{position:absolute;left:-6px;bottom:-10px;width:140px;filter:drop-shadow(4px 4px 0 rgba(20,38,42,.3))}
-.rs-foe{position:absolute;right:12px;bottom:18px;display:flex;flex-direction:column;align-items:center}
-.rs-tag{width:116px;margin-bottom:6px;padding:5px 6px;background:#FAF9F6;color:#14262A;box-shadow:3px 3px 0 rgba(20,38,42,.3);transform:rotate(2deg)}
-.rs-tag b{display:block;font-size:.62rem;font-weight:900}
-.rs-hp{display:block;margin-top:4px;height:6px;background:#E2DAD0;overflow:hidden}.rs-hp i{display:block;height:100%;background:#A32E26;transition:width 300ms ease-out}
-.rs-foe>img{width:104px;filter:drop-shadow(4px 4px 0 rgba(20,38,42,.3))}
-.rs-hit{position:absolute;top:90px;left:-30px;padding:4px 10px;background:#F5DF4D;color:#14262A;font-size:1.3rem;font-weight:900;border:3px solid #FFFFFF;transform:rotate(-8deg);box-shadow:3px 3px 0 rgba(20,38,42,.3)}
 .rs-turn{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
 .rs-turn>b{font-size:.75rem;font-weight:800}.rs-turn>i{flex:1;height:1px;background:var(--border);min-width:20px}
 .cut-btn{display:inline-flex;min-height:44px;align-items:center;padding:0;border:0;background:none;font:inherit;cursor:pointer;filter:drop-shadow(3px 3px 0 var(--cast));transform:rotate(-1.5deg);transition:transform 120ms cubic-bezier(.3,1.5,.5,1),filter 120ms}
@@ -1888,9 +1876,6 @@ body[data-view="cours"].reading .app-header{position:static}
 .run-q .option-btn:nth-child(odd){transform:rotate(-.5deg)}.run-q .option-btn:nth-child(even){transform:rotate(.5deg)}
 .run-q .option-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--cast)}
 .run-q .option-key{border-radius:0;background:var(--ink);color:var(--bg);transform:rotate(-4deg)}
-.rs-note{margin:10px 24px 0;font-family:var(--hand);font-size:1.12rem;font-weight:700;color:var(--note);transform:rotate(-2deg)}
-.run-rest-pose{display:block;width:120px;margin:0 auto 6px;filter:drop-shadow(4px 4px 0 var(--cast))}
-.run-end-pose{float:right;width:96px;margin:-6px -4px 0 8px;filter:drop-shadow(4px 4px 0 var(--cast))}
 /* v4.5 — gamefeel du combat : bonne / mauvaise réponse bien visibles (≤ 400 ms, rien si mouvement réduit) */
 .run-q .option-btn.correct{border-color:#2F6A3D;background:#E5F0E3;color:#1F3D26}
 .run-q .option-btn.wrong{border-color:#A32E26;background:#F6E1DE;color:#5A1712}
@@ -1901,32 +1886,11 @@ body[data-view="cours"].reading .app-header{position:static}
 .run-q .option-btn{position:relative;overflow:visible}
 .opt-stamp{position:absolute;right:10px;top:-12px;transform-origin:100% 50%;padding:3px 8px;font-size:.75rem;font-weight:900;letter-spacing:.06em;border:2.5px solid currentColor;background:#FAF9F6;transform:rotate(-8deg);box-shadow:2px 2px 0 rgba(20,38,42,.3);pointer-events:none}
 .opt-stamp.ok{color:#2F6A3D}.opt-stamp.ko{color:#A32E26}
-.rs-verdict{position:absolute;z-index:3;left:50%;top:22px;padding:6px 14px;font-size:1.6rem;font-weight:900;letter-spacing:.02em;border:3px solid #FFFFFF;box-shadow:4px 4px 0 rgba(20,38,42,.35);transform:translateX(-50%) rotate(-6deg);white-space:nowrap}
-.rs-verdict.ok{background:#2F6A3D;color:#FFFFFF}.rs-verdict.ko{background:#A32E26;color:#FFFFFF}
-.rs-herow{position:absolute;left:-6px;bottom:-10px;width:140px}.rs-herow .rs-hero{position:static;display:block;width:100%}
-.rs-ouch{z-index:3;top:auto;bottom:170px;left:92px;background:#A32E26;color:#FFFFFF}
-.run-scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
 @keyframes fx-stamp{0%{transform:scale(1.7) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
-@keyframes fx-verdict{0%{transform:translateX(-50%) scale(2.6) rotate(-18deg);opacity:0}55%{transform:translateX(-50%) scale(.9) rotate(-4deg);opacity:1}100%{transform:translateX(-50%) scale(1) rotate(-6deg);opacity:1}}
-@keyframes fx-flash-ok{0%{opacity:.75;background:#FFFFFF}100%{opacity:0;background:#FFFFFF}}
-@keyframes fx-flash-ko{0%{opacity:.55;background:#A32E26}100%{opacity:0;background:#A32E26}}
-@keyframes fx-foe-hit{0%{transform:none}25%{transform:translateX(16px) rotate(7deg);filter:brightness(2.2)}60%{transform:translateX(-4px) rotate(-2deg)}100%{transform:none}}
-@keyframes fx-hero-jump{0%{transform:none}40%{transform:translateY(-26px) scale(1.04)}75%{transform:translateY(3px) scaleY(.96)}100%{transform:none}}
-@keyframes fx-foe-lunge{0%{transform:none}40%{transform:translateX(-90px) rotate(-8deg)}100%{transform:none}}
-@keyframes fx-hero-knock{0%{transform:none}40%{transform:translateX(-14px) rotate(-9deg)}70%{transform:translateX(4px) rotate(3deg)}100%{transform:none}}
 @keyframes fx-shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @keyframes fx-pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
 @keyframes fx-paper{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
 @media (prefers-reduced-motion: no-preference){
-.run-scene.fx-hit::after{animation:fx-flash-ok 260ms ease-out}
-.run-scene.fx-miss::after{animation:fx-flash-ko 320ms ease-out}
-.run-scene.fx-hit .rs-foe{animation:fx-foe-hit 340ms cubic-bezier(.3,.7,.4,1) 60ms}
-.run-scene.fx-hit .rs-herow{animation:fx-hero-jump 380ms cubic-bezier(.3,1.5,.5,1)}
-.run-scene.fx-miss .rs-foe{animation:fx-foe-lunge 360ms cubic-bezier(.5,0,.3,1)}
-.run-scene.fx-miss .rs-herow{animation:fx-hero-knock 340ms cubic-bezier(.3,.7,.4,1) 120ms}
-.run-scene.fx-miss{animation:fx-shake 300ms ease-out 120ms}
-.run-scene.fx-hit .rs-verdict,.run-scene.fx-miss .rs-verdict{animation:fx-verdict 300ms cubic-bezier(.3,1.5,.5,1) 80ms both}
-.run-scene.fx-hit .rs-hit,.run-scene.fx-miss .rs-hit{animation:rs-hit 320ms cubic-bezier(.3,1.6,.5,1) 160ms both}
 .opt-stamp.fx{animation:fx-stamp 280ms cubic-bezier(.3,1.5,.5,1) both}
 .run-q .option-btn.correct.just{animation:fx-pop 300ms cubic-bezier(.3,1.5,.5,1) !important}
 .run-q.fx-shake{animation:fx-shake 300ms ease-out}
@@ -2131,71 +2095,6 @@ body[data-view="cours"].reading .app-header{position:static}
 .st-btns .btn{justify-content:center;gap:6px;min-height:44px}
 .st-save textarea{width:100%;box-sizing:border-box;font-size:.82rem;resize:vertical}
 .st-danger{display:block;width:100%;margin:22px 0 4px;min-height:46px;background:none;border:1.5px solid var(--border);border-radius:2px;color:var(--red-text,#BB2649);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
-/* v0.4.97 — Run : billet d'expédition façon ticket de métro (carton gris, code-barres, pastilles d'actes) + relique en carte holographique granuleuse */
-.xt{position:relative;display:flex;align-items:center;margin:14px 0 4px 6px;max-width:560px}
-.xt-stock{position:relative;flex:1;min-width:0;display:flex;background:#D9D7D2;color:#14262A;border-radius:8px;box-shadow:3px 4px 0 rgba(20,38,42,.28);transform:rotate(-2deg);z-index:1}
-.xt-bars{flex:none;width:40px;border-right:2px dashed #A9A6A0;margin:10px 0;padding:0 9px;background:repeating-linear-gradient(90deg,#14262A 0 2px,transparent 2px 4px,#14262A 4px 5px,transparent 5px 7px,#14262A 7px 10px,transparent 10px 12px) content-box}
-.xt-body{flex:1;min-width:0;padding:12px 12px 12px 12px}
-.xt-title{margin:0;font-family:var(--font-sans);font-size:2.05rem;line-height:1;font-weight:800;letter-spacing:-.055em;color:#14262A}
-.xt-box{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 8px;font-size:.6rem;font-weight:800;letter-spacing:.08em}
-.xt-box span{border:1.2px solid #14262A;border-radius:2px;padding:1px 5px}
-.xt-box .xt-stamp{border-color:#BB2649;color:#BB2649;transform:rotate(-4deg)}
-.xt-line{display:flex;align-items:center;gap:8px}
-.xt-date{margin:0;display:flex;flex-direction:column;font-size:1.05rem;font-weight:900;line-height:.88;letter-spacing:-.03em}
-.xt-dim{color:transparent;-webkit-text-stroke:1px #8C8984}
-.xt-circ{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;letter-spacing:-.04em}
-.xt-c1{background:#85CED1;color:#14262A}.xt-c3{background:#6667AB;color:#F0EEE9}
-.xt-arrow{width:30px;height:30px;flex:none;color:#14262A}
-.xt-hole{position:absolute;right:16px;bottom:12px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 1px 1px 0 rgba(0,0,0,.35);transform:scale(0)}
-.xt-holo{position:relative;flex:none;width:92px;height:128px;margin-left:-14px;border-radius:7px;overflow:hidden;transform:rotate(5deg);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;color:#F0EEE9;box-shadow:3px 4px 0 rgba(0,0,0,.3);--a:#FFBE98;--b:#6667AB}
-.xt-holo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 22%,var(--a),var(--b) 58%,#14262A)}
-.xt-holo::after{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.xt-holo>*{position:relative;z-index:1}
-.xt-holo .ico{width:30px;height:30px;stroke-width:1.3}
-.xt-holo b{font-size:.68rem;font-weight:800;line-height:1.15}
-.xt-holo[data-h="1"]{--a:#F5DF4D;--b:#FFBE98}.xt-holo[data-h="1"] b,.xt-holo[data-h="1"] .ico{color:#14262A}
-.xt-holo[data-h="2"]{--a:#85CED1;--b:#6667AB}
-.xt-holo[data-h="3"]{--a:#FFBE98;--b:#A47864}
-.xt-holo[data-h="4"]{--a:#F5DF4D;--b:#85CED1}.xt-holo[data-h="4"] b,.xt-holo[data-h="4"] .ico{color:#14262A}
-.xt-route{margin:12px 2px 0;font-size:.8rem;font-weight:700;color:var(--text-muted)}
-.xt-kick{margin:16px 2px 8px;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--text-muted)}
-.xt-talons{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;margin:0 -2px;max-width:564px}
-.xt-talons::-webkit-scrollbar{display:none}
-.xt-talon{flex:none;width:132px;min-height:70px;text-align:left;padding:8px 10px;border:1.5px dashed var(--border);border-radius:4px;background:var(--bg);color:var(--text-muted);font:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.3,1.5,.5,1),border-color 160ms ease-out}
-.xt-chip{display:block;width:22px;height:6px;border-radius:2px;margin-bottom:6px;background:linear-gradient(90deg,#FFBE98,#6667AB)}
-.xt-talon[data-h="1"] .xt-chip{background:linear-gradient(90deg,#F5DF4D,#FFBE98)}.xt-talon[data-h="2"] .xt-chip{background:linear-gradient(90deg,#85CED1,#6667AB)}
-.xt-talon[data-h="3"] .xt-chip{background:linear-gradient(90deg,#FFBE98,#A47864)}.xt-talon[data-h="4"] .xt-chip{background:linear-gradient(90deg,#F5DF4D,#85CED1)}
-.xt-talon b{display:flex;align-items:center;gap:4px;font-size:.82rem;font-weight:800;line-height:1.2}
-.xt-talon b .ico{width:13px;height:13px;flex:none}
-.xt-talon small{display:block;margin-top:3px;font-size:.72rem;line-height:1.25}
-.xt-talon[aria-checked="true"]{border:2px solid var(--text);color:var(--text);background:var(--bg-elevated);transform:translateY(-3px);box-shadow:2px 2px 0 var(--cast)}
-.xt-talon[aria-disabled="true"]{opacity:.6}
-.xt-talon:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.xt-desc{margin:4px 2px 0;min-height:1.3em;font-size:.8rem;color:var(--text-muted)}
-.xt-record{display:flex;align-items:center;gap:6px;margin:12px 2px 10px;font-size:.84rem;font-weight:700;color:var(--text-muted)}
-.xt-record .ico{width:16px;height:16px;flex:none}
-.xt-go{min-height:52px}
-.xt-record,.xt-go,.xt-more,.xt-route{max-width:560px}
-.xt-more{margin-top:10px;border:1.5px solid var(--border);border-radius:2px;padding:0 14px}
-.xt-more summary{min-height:46px;display:flex;align-items:center;font-weight:800;font-size:.88rem;cursor:pointer;list-style:none}
-.xt-more summary::-webkit-details-marker{display:none}
-.xt-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform 160ms ease-out}
-.xt-more[open] summary::after{transform:rotate(-135deg)}
-.xt-more[open]{padding-bottom:12px}
-.xt-more .run-preview{border:0;box-shadow:none;padding:0;background:none}
-.punched .xt-hole{transform:scale(1);transition:transform 220ms cubic-bezier(.3,1.6,.5,1)}
-.punched .xt-holo{transform:rotate(9deg) translate(10px,-6px);transition:transform 260ms cubic-bezier(.3,1.5,.5,1) 100ms}
-@media (max-width:380px){.xt-circ{width:40px;height:40px;font-size:1rem}.xt-title{font-size:1.7rem}.xt-holo{width:80px;height:114px}}
-@media (prefers-reduced-motion:no-preference){
-  .xt-stock{animation:xt-in 320ms cubic-bezier(.3,1.3,.5,1) backwards}
-  .xt-holo{animation:xt-holo 300ms cubic-bezier(.3,1.7,.5,1) 240ms backwards}
-  .xt-holo.swap{animation:xt-swap 260ms cubic-bezier(.3,1.7,.5,1)}
-  .xt-circ{animation:xt-pop 220ms cubic-bezier(.3,1.7,.5,1) backwards}.xt-c1{animation-delay:200ms}.xt-c3{animation-delay:300ms}
-  @keyframes xt-in{from{transform:rotate(-10deg) translateY(24px);opacity:0}}
-  @keyframes xt-holo{from{transform:rotate(16deg) translateX(30px);opacity:0}}
-  @keyframes xt-swap{from{transform:rotate(-4deg) translateY(-10px) scale(.92)}}
-  @keyframes xt-pop{from{transform:scale(0)}}
-}
 /* v0.4.98 — boutons en dégradés granuleux, une famille par rôle : G1 Aurore (actions principales), G2 Lagune (révision,
    interrupteurs), G3 Braise (Run). Sombre : saturé, texte blanc. Clair : pastel, texte encre, sans contour (ombre décalée). Grain en SVG en ligne. */
 :root{--gr-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");--g-fg:#14262A;--g-shadow:none;
@@ -2214,7 +2113,7 @@ html body .btn-primary:not(.ticket),html body .btn.btn-ink.btn-ink{--g:var(--g1)
 html body .btn-primary:not(.ticket):hover:not(:disabled),html body .btn.btn-ink.btn-ink:hover:not(:disabled){background:var(--gr-noise) 0 0/160px 160px,var(--g);background-blend-mode:overlay,normal;color:var(--g-fg);filter:saturate(1.15) brightness(1.04)}
 html body .btn.btn-ink .dot{background:var(--g-fg);opacity:.9}
 html body #btn-test-seance.btn-ink,html body[data-view="entrainement"] .btn-primary:not(.ticket){--g:var(--g2)}
-html body[data-view="run"] .btn-primary:not(.ticket),html body .xt-go{--g:var(--g3)}
+html body[data-view="run"] .btn-primary:not(.ticket){--g:var(--g3)}
 .st-sw:checked{background:var(--gr-noise) 0 0/160px 160px,var(--g2);background-blend-mode:overlay,normal}
 .st-sw:checked::after{background:var(--g-fg)}
 .st-seg input:checked+span{background:var(--gr-noise) 0 0/160px 160px,var(--g2);background-blend-mode:overlay,normal;color:var(--g-fg);text-shadow:var(--g-shadow)}
@@ -2249,6 +2148,197 @@ html body[data-view="run"] .btn-primary:not(.ticket),html body .xt-go{--g:var(--
 @keyframes sp-lit{from{fill:var(--sp-off,#0B2328)}}
 @keyframes sp-in{from{opacity:0}}
 }
+/* v0.5.10 — les amas du Run (spec §8–9) : lettres brouillées empilées en forme ; vivant = respire 2,4 s (1 → 1,04, ±2°) + halo granuleux ; endormi = gris immobile */
+.amas{--amas-ink:var(--text);--halo:var(--g2);display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:8px 10px;border:0;background:none;color:var(--amas-ink);font:inherit;line-height:1;cursor:default;-webkit-tap-highlight-color:transparent;vertical-align:middle}
+button.amas{cursor:pointer;border-radius:14px}
+button.amas:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.amas-body{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;font-size:1.02rem;font-weight:600;letter-spacing:0;transform-origin:50% 60%}
+.amas-l{display:block;white-space:pre;transform:translateX(var(--x,0))}
+.amas-l i{display:inline-block;width:.7em;text-align:center;font-style:normal}
+.amas-l i.sp{width:.35em}
+.amas-l i.o{transform:translateY(var(--y)) rotate(var(--o));font-size:1.18em;width:.62em}
+.amas-cap{font-size:.78rem;font-weight:600;line-height:1.2;color:var(--text-muted);letter-spacing:.01em;white-space:nowrap}
+.amas.is-awake .amas-cap{color:var(--text)}
+.amas-body::before{content:"";position:absolute;inset:-6px -10px;z-index:-1;border-radius:46%;background:var(--gr-noise) 0 0/120px 120px,var(--halo);background-blend-mode:overlay,normal;filter:blur(7px);opacity:0;pointer-events:none}
+.amas.is-awake .amas-body::before{opacity:.55}
+/* Écho : petit et rond */
+.amas-epreuve .amas-body{font-size:.98rem}
+.amas-epreuve .amas-body::before{border-radius:50%}
+/* Nœud : gros, irrégulier, hérissé, teinte Braise */
+.amas-elite{--amas-ink:#A8456B;--halo:var(--g3)}
+.amas-elite .amas-body{font-size:1.14rem;font-weight:700;gap:0}
+.amas-elite .amas-body::before{border-radius:38% 52% 44% 56%;inset:-8px -12px}
+/* Passeur : un mot bordé d'or (Illuminating) */
+.amas-agora{--halo:linear-gradient(90deg,#F5DF4D,#FCF4C6)}
+.amas-agora .amas-body{font-size:1.16rem;padding:7px 12px;border:2px solid #F5DF4D;border-radius:999px;box-shadow:0 0 0 1px rgba(92,74,18,.28),inset 0 0 0 1px rgba(92,74,18,.12)}
+/* Halte : un mot, lueur Lagune */
+.amas-repos{--halo:radial-gradient(closest-side,#85CED1,rgba(133,206,209,0))}
+.amas-repos .amas-body{font-size:1.16rem;font-weight:500;text-shadow:0 0 8px rgba(133,206,209,.75)}
+.amas-repos.is-awake .amas-body::before{opacity:.8}
+/* Fissure : une ligne fendue d'où sort un « ? » */
+.amas-evenement .amas-body{flex-direction:row;align-items:flex-end;gap:0}
+.amas-fl{transform:rotate(-4deg) translateY(1px);transform-origin:100% 100%}
+.amas-fr{transform:rotate(5deg) translateY(1px);transform-origin:0 100%}
+.amas-q{display:inline-block;margin:0 3px;transform:translateY(-.55em);font-family:var(--font-serif);font-size:1.5em;font-weight:700;line-height:1;color:var(--text)}
+.amas-evenement .amas-body::before{border-radius:40%;--halo:var(--g1)}
+/* Sceau : grand, circulaire, dégradé Aurore discret */
+.amas-boss{--halo:var(--g1)}
+.amas-boss .amas-body{font-size:1.08rem;padding:16px 18px;gap:2px}
+.amas-boss .amas-body::before{inset:-4px;border-radius:50%}
+.amas-boss.is-awake .amas-body::before{opacity:.42}
+.amas-boss .amas-body::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid var(--border);z-index:-1}
+/* endormi : visible, gris, immobile */
+.amas.is-asleep{--amas-ink:var(--text-muted)}
+.amas.is-asleep .amas-body{opacity:.62;filter:grayscale(1)}
+.amas-agora.is-asleep .amas-body{border-color:var(--border);box-shadow:none}
+.amas-repos.is-asleep .amas-body{text-shadow:none}
+:root[data-theme="dark"] .amas-elite{--amas-ink:#F09A78}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .amas-elite{--amas-ink:#F09A78}}
+:root[data-theme="dark"] .amas-agora .amas-body{box-shadow:0 0 10px rgba(245,223,77,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .amas-agora .amas-body{box-shadow:0 0 10px rgba(245,223,77,.25)}}
+:root[data-theme="dark"] .amas.is-awake .amas-body::before{opacity:.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .amas.is-awake .amas-body::before{opacity:.4}}
+@media (prefers-reduced-motion:no-preference){
+.amas.is-awake:not(.amas-still) .amas-body{animation:amas-breathe 2.4s ease-in-out infinite;animation-delay:var(--amas-d,0s)}
+.amas.is-awake:not(.amas-still) .amas-body::before{animation:amas-halo 2.4s ease-in-out infinite;animation-delay:var(--amas-d,0s)}
+}
+@keyframes amas-breathe{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.04) rotate(2deg)}}
+@keyframes amas-halo{0%,100%{opacity:.4}50%{opacity:.68}}
+@media (prefers-reduced-motion:reduce){.amas .amas-body,.amas .amas-body::before{animation:none!important}}
+/* v0.5.10 — la page du feuillet (spec §7.1–7.2) : papier ligné du carnet + grain, largeur de lecture ≈ 620 px ; le départ tient dans l'écran */
+:root{--nav-h:0px;--top-h:0px}
+body.run-start{padding-bottom:var(--nav-h);min-height:0}
+body.run-start #app-main{padding-bottom:0}
+.livre{container:livre/inline-size;max-width:620px;margin:0 auto}
+.livre-start{display:flex;flex-direction:column;height:calc(100dvh - var(--nav-h) - var(--top-h));overflow-y:auto} /* rien ne défile à taille normale ; texte agrandi / écran très bas : on peut encore atteindre les amas (WCAG 1.4.4 / 1.4.10) */
+.livre.livre-start{max-width:900px}
+.livre.livre-start>*{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
+.livre-bar{display:flex;align-items:center;gap:6px 12px;min-height:42px;margin:0 2px 8px;flex:none}
+.livre-bar .run-hud.compact{flex:1 1 auto;margin:0}
+.livre-pos{flex:none;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.livre-rec{min-width:0;margin-left:auto;font-family:var(--hand);font-weight:700;font-size:.95rem;line-height:1.1;color:var(--note);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.livre-help{flex:none;margin-left:auto;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg-elevated);color:var(--text);font:700 1.15rem/1 var(--font-serif);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.livre-rec+.livre-help{margin-left:0}
+.livre-help:focus-visible,.livre-bm:focus-visible,.livre-relic:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.livre-page{position:relative;isolation:isolate;padding:18px 18px 22px;border-radius:2px;background-color:var(--bg-elevated);background-image:repeating-linear-gradient(180deg,transparent 0 23px,var(--rule) 23px 24px);background-position:0 17px;box-shadow:0 1px 2px rgba(20,38,42,.08),0 8px 24px -14px rgba(20,38,42,.22)}
+.livre-page::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--gr-noise) 0 0/160px 160px;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
+:root[data-theme="dark"] .livre-page::before{mix-blend-mode:screen;opacity:.05}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .livre-page::before{mix-blend-mode:screen;opacity:.05}}
+.lp-head{display:flow-root}
+.lp-open{margin:0 0 12px;font-family:var(--font-serif);font-style:italic;font-size:1.02rem;line-height:24px;color:var(--text)}
+.lp{margin:0 0 14px}
+.lp:last-child{margin-bottom:0}
+.lp-done{font-family:var(--font-serif);font-size:1rem;line-height:24px;color:var(--text)}
+.lp-word{text-decoration:underline;text-decoration-color:var(--note);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.lp-txt{margin:0;font-family:var(--font-serif);font-size:.95rem;line-height:24px;letter-spacing:.05em;word-spacing:.15em;color:var(--text-muted);opacity:.62;overflow-wrap:anywhere}
+.lp-current .lp-txt{opacity:.8}
+/* v0.5.10 — déchiffrer (spec §7.4) : un segment par question ; clair = encre du texte, raté à la fin = encre pâlie (≥ 4,5:1, P19.8) */
+.lp-current.lp-segs .lp-txt{opacity:1}
+.lp-seg.is-sealed{opacity:.8}
+.lp-seg.is-ok{font-size:1rem;letter-spacing:0;word-spacing:normal;color:var(--text)}
+.lp-seg.is-pale{color:var(--text-muted)}
+.rp-win{margin:-4px 0 8px;font-family:var(--font-serif);font-style:italic;color:var(--text-muted)}
+.lp-amas{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:2px 6px;margin:8px 0 0}
+.lp-seal{margin-top:20px}
+/* départ : en-tête et paragraphe en cours fixes, la suite remplit ce qui reste et s'efface en fondu */
+.livre-start .livre-page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.livre-start .lp-head,.livre-start .lp-current{flex:none}
+.lp-rest{flex:1 1 0;min-height:0;overflow:hidden;margin-top:6px;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 45%,transparent 85%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 45%,transparent 85%);pointer-events:none}
+.livre-hint{flex:none;margin:10px 0 4px;text-align:center;font-size:.84rem;font-weight:600;color:var(--text-muted)}
+/* marque-page : ruban qui pend du haut de la page (téléphone), languette dans la marge droite (large) */
+.livre-bm{float:right;position:relative;z-index:1;margin:-18px -4px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;min-height:64px;padding:9px 6px 20px;border:0;border-radius:0;color:var(--g-fg);background:var(--gr-noise) 0 0/120px 120px,var(--g1);background-blend-mode:overlay,normal;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 11px),0 100%);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.livre-bm small{font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.livre-bm .bm-name{font-size:.78rem;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.livre-bm{transition:transform 160ms cubic-bezier(.3,1.4,.5,1)}.livre-bm:active{transform:translateY(3px)}}
+@container livre (max-width:460px){
+  .livre-page{padding:18px 14px 20px}
+  .lp-amas .amas{padding:6px 2px}
+  .lp-amas .amas-body{font-size:.84rem}
+  .lp-amas .amas-cap{font-size:.72rem;white-space:normal;max-width:10em;text-align:center}
+}
+@container livre (min-width:600px){
+  .livre-page{padding:30px 40px 34px}
+  .livre-bm{position:absolute;float:none;top:42px;left:calc(100% - 6px);margin:0;width:max-content;min-width:0;max-width:150px;min-height:0;padding:8px 22px 8px 12px;align-items:flex-start;text-align:left;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+}
+.livre-start .livre-page{overflow:visible}
+.livre-lead{margin:0 0 12px;color:var(--text-muted);font-size:.92rem}
+.livre-relics{display:flex;flex-direction:column;gap:8px}
+.livre-relic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--border);border-radius:2px;background:var(--bg-elevated);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.livre-relic b{display:flex;align-items:center;gap:6px;font-size:.95rem}
+.livre-relic small{color:var(--text-muted);font-size:.82rem;line-height:1.3}
+.livre-relic[aria-checked="true"]{border-color:var(--text);box-shadow:inset 4px 0 0 var(--text)}
+.livre-relic[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.livre-rules p,.livre-rules li{font-size:.92rem;line-height:1.45}
+.livre-rules ul{padding-left:20px;margin:8px 0 10px}
+.livre-rules li{margin:0 0 4px}
+/* v0.5.10 — le panneau des rencontres (spec §7.3) : papier qui monte du bas, ~60 % de l'écran (92 % pour la rédaction du boss et la forge) ; la page reste visible au-dessus et ne défile plus */
+body.rp-open{overflow:hidden}
+/* sous la page, autant de place que le panneau : le défilement du panneau amène le paragraphe en cours (même le Sceau, le dernier) au-dessus de lui */
+body.rp-open #app-main .livre:not(.livre-end){padding-bottom:calc(60dvh + var(--nav-h))}
+body.rp-open #app-main .livre:not(.livre-end):has(~ .run-panel.rp-tall){padding-bottom:calc(92dvh + var(--nav-h))}
+.run-panel{position:fixed;z-index:35;left:0;width:100%;bottom:var(--nav-h);height:60dvh;max-height:calc(100dvh - var(--nav-h) - 8px);display:flex;flex-direction:column;isolation:isolate;border-radius:18px 18px 0 0;background-color:var(--bg-elevated);box-shadow:0 -1px 0 var(--border),0 -16px 40px -14px rgba(20,38,42,.42)}
+.run-panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--gr-noise) 0 0/160px 160px;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
+:root[data-theme="dark"] .run-panel::before{mix-blend-mode:screen;opacity:.05}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .run-panel::before{mix-blend-mode:screen;opacity:.05}}
+.run-panel.rp-tall{height:92dvh}
+.rp-head{flex:none;display:flex;align-items:center;gap:10px 14px;padding:14px 16px 10px;border-bottom:1px solid var(--rule)}
+.rp-title{display:flex;flex-direction:column;min-width:0;margin:0;font-family:var(--font-serif);font-size:1.25rem;font-weight:800;line-height:1.1;color:var(--text)}
+.rp-title small{margin-top:4px;font-family:var(--font-sans);font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+.rp-title:focus{outline:none}.rp-title:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.rp-lt{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;min-width:72px;max-width:200px;margin-left:auto}
+.rp-letters{display:block;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.rp-letters i{display:block;height:100%;border-radius:inherit;background:var(--text)}
+.rp-lt small{font-size:.68rem;font-weight:700;color:var(--text-muted);text-align:right;white-space:nowrap}
+.rp-title+.rp-bag,.rp-res+.rp-bag{margin-left:auto}
+/* PV, drachmes et fragments dans l'en-tête du panneau : la barre de la page est hors d'atteinte pendant la rencontre (les effets du Run visent cette copie) */
+.rp-res{flex:none;display:flex;align-items:center;gap:8px}
+.rp-res .hud-stat{gap:2px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.rp-res .hud-stat .ico{width:14px;height:14px}
+.rp-res .rp-hp{color:var(--red-text)}
+@media (max-width:519px){ /* téléphone : titre, ressources et sac sur la première ligne, la jauge des lettres en dessous sur toute la largeur */
+  .rp-head{flex-wrap:wrap}
+  .rp-res{margin-left:auto}
+  .rp-res+.rp-bag{margin-left:0}
+  .rp-lt{order:3;flex:1 1 100%;max-width:none;margin-left:0;flex-direction:row;align-items:center;gap:8px}
+  .rp-lt .rp-letters{flex:1 1 auto}
+}
+@media (max-width:359px){.rp-res [data-hud="fragments"]{display:none}}
+.rp-bag{flex:none}
+.rp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.rp-body>.card:first-child,.rp-body>.rs-turn:first-child{margin-top:0}
+@media (min-width:900px){.run-panel{border-radius:18px 18px 0 0}}
+@media (prefers-reduced-motion:no-preference){
+.run-panel.rp-enter{animation:rp-up 320ms cubic-bezier(.3,1.22,.5,1) both}
+.run-panel.rp-leave{animation:rp-down 280ms cubic-bezier(.5,0,.75,.4) forwards}
+.amas.amas-jolt .amas-body{animation:amas-jolt 120ms cubic-bezier(.3,1.6,.5,1) both!important}
+.amas.is-awake.is-foe:not(.amas-still).fx-hit .amas-body{animation:amas-hit 320ms cubic-bezier(.3,1.4,.5,1)}
+.amas.is-awake.is-foe:not(.amas-still).fx-miss .amas-body{animation:amas-lunge 340ms cubic-bezier(.3,1.5,.5,1)}
+}
+@keyframes rp-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes rp-down{to{transform:translateY(100%)}}
+@keyframes amas-jolt{50%{transform:translateY(-8px) scale(1.1)}to{transform:translateY(-3px) scale(1.05)}}
+@keyframes amas-hit{30%{transform:scale(.84) rotate(-4deg)}to{transform:none}}
+@keyframes amas-lunge{40%{transform:translateY(16px) scale(1.14)}to{transform:none}}
+/* v0.5.10 — Sceau brisé (spec §9) : l'amas éclate en lettres (300 ms), puis la page tourne (calque .page-flip du classeur, fixé à l'écran) */
+.page-flip.run-flip{position:fixed;z-index:25}
+.run-flip .page-ghost{position:absolute;margin:0}
+@media (prefers-reduced-motion:no-preference){
+.amas.amas-burst .amas-body{animation:amas-burst 300ms cubic-bezier(.2,.8,.3,1) forwards!important}
+.amas.amas-burst .amas-body::before{animation:none!important;opacity:0;transition:opacity 200ms}
+.amas.amas-burst .amas-l i:not(.sp){animation:amas-fly 300ms cubic-bezier(.2,.8,.3,1) forwards}
+.amas.amas-burst .amas-cap{opacity:0;transition:opacity 120ms}
+}
+@keyframes amas-burst{25%{transform:scale(1.1)}to{transform:scale(1.18)}}
+@keyframes amas-fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+/* mode test : la page ne tremble pas (la classe reste posée, P11.9) ; mouvement réduit : « −N PV » immobile à côté des PV */
+.livre-still .run-hit{animation:none!important}
+.rj-still{margin-left:5px;font-size:.74rem;font-weight:800;color:var(--red-text);white-space:nowrap}
+/* fin du run (spec §7.5) : la courte fin sur la page, le bilan dans le panneau */
+.livre-end .livre-page{min-height:9em}
+.lp-fin{margin:6px 0 0;font-size:1.08rem;line-height:26px;font-style:italic}
+.rp-end .rp-head .run-end-badge{margin-left:auto}
+.rp-sum{margin:0 0 6px;font-size:.92rem}
+.rp-rec{margin:0 0 10px;font-family:var(--hand);font-weight:700;font-size:1rem;color:var(--note)}
 </style>
 </head>
 <body>
@@ -5248,6 +5338,9 @@ function bindSvgInteractions(container) {
    NAVIGATION & ROUTAGE PRINCIPAL
    ========================================================================== */
 let currentView = "accueil"; // accueil | cours | entrainement | run | progres
+let runPicking = false; // v0.5.10 : un amas vient d'être touché (saut de 120 ms en cours)
+let runPanelKey = null, runPanelReturn = false, runShowEnd = false; // rencontre dont le panneau est ouvert ; rendre le focus à la page après fermeture
+let runDraft = null; // v0.5.10 : { map, starterId } — carte de l'acte I tirée pour la page de départ du Run, gardée tant qu'on reste sur l'onglet
 let selectedSeanceId = COURS[0].id;
 let trainingSession = null;
 
@@ -5263,6 +5356,10 @@ function navigateTo(view) {
   document.body.classList.remove("reading");
   if (view === "accueil" && currentView !== "accueil") homeDiskInserted = false; // v0.4.99 : le « clic » de la disquette à chaque arrivée sur l'accueil
   currentView = view;
+  if (view !== "run") runDraft = null;
+  runPanelKey = null; runPanelReturn = false; // v0.5.10 : un autre onglet (ou un retour sur le Run) repart sans panneau ni focus à rendre
+  document.body.classList.remove("run-start", "rp-open");
+  document.querySelectorAll(".page-flip.run-flip").forEach(x => x.remove()); // v0.5.10 : la page du Run qui tourne ne passe pas par-dessus l'autre onglet
   document.body.setAttribute("data-view", view);
   setSessionMode(false);
   document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -5283,7 +5380,7 @@ function navigateTo(view) {
   motionStagger(main);
   if (view !== "accueil" && !/[?&]test=1\b/.test(location.search)) main.querySelectorAll(".pg-top h1 strong, .cr-big h1 strong, .tiles .tile strong").forEach((el, i) => countUp(el, 40 * i));
   main.scrollTop = 0;
-  window.scrollTo(0, 0);
+  if (!(view === "run" && document.querySelector("#run-panel:not(.rp-end)"))) window.scrollTo(0, 0); // v0.5.10 : rencontre ouverte, openRunPanel a déjà placé le paragraphe en cours
 }
 
 /* ==========================================================================
@@ -5538,7 +5635,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.5.00", APP_CACHE = "agora-v4.21";
+const APP_VERSION = "0.5.10", APP_CACHE = "agora-v4.22";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5572,7 +5669,7 @@ let gemUid = 0, gemJustSet = false;
 function motionOK() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 // Compte de 0 à la valeur affichée (le texte final est déjà dans le DOM : sans animation, rien ne change).
 // v0.4.93 : rang de chaque élément d'une série (--i) pour les entrées en cascade des onglets Cours, Entraîner, Run, Stats.
-const MV_SERIES = [".leitner>div", ".mode-grid>*", ".mg-list>*", ".binder-tab", ".bs-works>li", ".tiles>.tile", ".act-bars>span", ".succ-grid>*", ".xt-talon", ".seance-row"];
+const MV_SERIES = [".leitner>div", ".mode-grid>*", ".mg-list>*", ".binder-tab", ".bs-works>li", ".tiles>.tile", ".act-bars>span", ".succ-grid>*", ".seance-row"];
 function motionStagger(root) { MV_SERIES.forEach(sel => root.querySelectorAll(sel).forEach((el, i) => el.style.setProperty("--i", Math.min(i, 14)))); }
 function countUp(el, delay) {
   const node = el && el.firstChild; if (!node || node.nodeType !== 3) return;
@@ -8951,7 +9048,7 @@ function addItemToRun(run, id) {
   if (id === "it_colonne_dorique") run.hp = Math.min(run.maxHp, run.hp + runMods(run.inventaire).colonneHeal);
 }
 
-function startNewRun(starterItemId) {
+function startNewRun(starterItemId, map) { // v0.5.10 : « map » = la carte de l'acte I montrée sur la page de départ (runDraft)
   const inv = starterItemId ? [{ id: starterItemId, niveau: 1 }] : [];
   const maxHp = computeMaxHp(inv);
   appState.activeRun = {
@@ -8978,7 +9075,7 @@ function startNewRun(starterItemId) {
     himationUsedAct: 0,
     egideUsedRun: 0,
     egideUsedAct: 0,
-    map: generateActMap(1, inv),
+    map: map || generateActMap(1, inv),
     currentRoom: null,
     finished: false,
     victory: false
@@ -9119,14 +9216,15 @@ function enterRunNode(node) {
 
 function renderRun(main) {
   const run = appState.activeRun;
+  document.body.classList.remove("run-start", "rp-open"); // v0.5.10 : remis par renderRunPage (départ) / openRunPanel (rencontre ouverte)
 
   // v4.6 — un run commencé sur une autre disquette : la réinsérer ou l'abandonner
   if (run && runCourseOf(run) !== activeCourse) {
     const other = COURSE_DISKS.find(k => k.id === runCourseOf(run)) || COURSE_DISKS[0];
     main.innerHTML = `<div class="card card-accent">
       <span class="badge badge-terracotta">Run en cours sur une autre disquette</span>
-      <h1 style="margin:8px 0 6px;font-size:1.3rem;">Expédition « ${escapeHtml(other.short)} » en cours</h1>
-      <p style="margin:0 0 12px;color:var(--text-muted);">Ce run (acte ${run.acte}, étape ${run.etape} sur 6) puise dans le cours ${escapeHtml(other.code)} · ${escapeHtml(other.name)}. Réinsère cette disquette pour le reprendre, ou abandonne-le pour partir sur ${escapeHtml(currentDisk().short)}.</p>
+      <h1 style="margin:8px 0 6px;font-size:1.3rem;">Chronique « ${escapeHtml(other.short)} » en cours</h1>
+      <p style="margin:0 0 12px;color:var(--text-muted);">Ce run (Feuillet ${LIVRE_ROMAN[Math.min(3, Math.max(1, run.acte || 1))]}, § ${run.etape}) puise dans le cours ${escapeHtml(other.code)} · ${escapeHtml(other.name)}. Réinsère cette disquette pour le reprendre, ou abandonne-le pour partir sur ${escapeHtml(currentDisk().short)}.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="run-reinsert" style="flex:1">${svgIcon("disk")}Réinsérer la disquette ${escapeHtml(other.code)}</button><button type="button" class="btn" id="run-drop">Abandonner ce run</button></div>
     </div>`;
     document.getElementById("run-reinsert").addEventListener("click", () => { switchCourse(other.id); renderRun(main); });
@@ -9143,112 +9241,36 @@ function renderRun(main) {
     document.getElementById("run-uc-train").addEventListener("click", () => navigateTo("entrainement"));
     return;
   }
-  if (!run) {
-    const cr = COURSE_RUN[activeCourse];
-    const starters = cr ? cr.starters : [
-      { id: null, nom: "Sans relique (Bonus +15 Drachmes)", unlockXp: 0, desc: "Départ équilibré avec bourse garnie." },
-      { id: "it_tablette_comptes", nom: "Tablette de comptes", unlockXp: 250, desc: "+15 % de Drachmes dès le départ." },
-      { id: "it_lampe_pausanias", nom: "Lampe de Pausanias", unlockXp: 650, desc: "Indice d'orientation (séance + notion) 1 fois par salle." },
-      { id: "it_colonne_dorique", nom: "Colonne dorique", unlockXp: 1200, desc: "+1 Endurance max dès l'Acte I." },
-      { id: "it_stylet_phidias", nom: "Stylet de Phidias", unlockXp: 2000, desc: "1 indice 50/50 gratuit par salle." }
-    ];
-
-    // v0.4.97 — accueil du Run en billet d'expédition (direction R1c + record) : un seul objet, le billet, avec talon détachable pour la relique
-    const actShort = n => { const m = ((ACT_META[n] || {}).nom || "").replace(/\(.*?\)/g, "").split(/\s[—–-]\s/).pop().replace(/^\s*(Époque|Epoque)\s+/i, "").trim(); return m ? m.charAt(0).toUpperCase() + m.slice(1) : "Acte " + n; };
-    const bossWord = cr ? cr.boss : "boss", bossPl = cr ? (cr.boss === "Siège" ? "sièges" : cr.boss.toLowerCase()) : "boss";
-    const reach = appState.bestRunReach || 0, romans = ["", "I", "II", "III"];
-    const recordTxt = appState.runsWon ? `Record : expédition bouclée · ${appState.runsWon} ${plural(appState.runsWon, "victoire", "victoires")} · meilleur Savoir ${appState.bestRunScore}`
-      : reach ? `Record : acte ${romans[Math.floor(reach / 10)] || Math.floor(reach / 10)}, salle ${reach % 10}`
-      : appState.runsPlayed ? `${appState.runsPlayed} ${plural(appState.runsPlayed, "départ", "départs")}, pas encore de record enregistré` : "Premier départ : le record t'attend";
-    const firstOpen = starters.findIndex(st => appState.xp >= st.unlockXp);
-    const asc = appState.settings.ascension || 0;
-    main.innerHTML = `
-      <div class="xt" id="xt">
-        <div class="xt-stock">
-          <span class="xt-bars" aria-hidden="true"></span>
-          <div class="xt-body">
-            <h1 class="xt-title">Expédition</h1>
-            <p class="xt-box"><span>VALABLE 3 ACTES</span><span>N° ${String(appState.runsPlayed + 1).padStart(2, "0")}</span><span class="xt-stamp" title="${escapeHtml(ASCENSION_DESC[asc] || "")}">ASC ${asc}</span></p>
-            <div class="xt-line">
-              <p class="xt-date" aria-label="Date du billet">${(() => { const d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear() % 100].map((n, k) => `<span${k === 2 ? ' class="xt-dim"' : ""}>${String(n).padStart(2, "0")}</span>`).join(""); })()}</p>
-              <span class="xt-circ xt-c1" title="${escapeHtml(actShort(1))}">I</span>
-              <svg class="xt-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>
-              <span class="xt-circ xt-c3" title="${escapeHtml(actShort(3))}">III</span>
-            </div>
-          </div>
-          <span class="xt-hole" aria-hidden="true"></span>
-        </div>
-        <div class="xt-holo" id="xt-holo" aria-hidden="true"><span class="xt-holo-ico"></span><b></b></div>
-      </div>
-      <p class="xt-route">${escapeHtml(actShort(1))} → ${escapeHtml(actShort(3))} · 18 salles · 3 ${escapeHtml(bossPl)} · ${computeMaxHp([])} endurance</p>
-      <p class="xt-kick">RELIQUE DE DÉPART</p>
-      <div class="xt-talons" role="radiogroup" aria-label="Relique de départ">
-        ${starters.map((st, n) => {
-          const unlocked = appState.xp >= st.unlockXp;
-          return `<button type="button" class="xt-talon" role="radio" aria-checked="${n === firstOpen}" data-relic="${st.id || ""}" data-h="${n % 5}" ${!unlocked ? 'aria-disabled="true"' : ""}>
-            <i class="xt-chip" aria-hidden="true"></i>
-            <b>${unlocked ? "" : svgIcon("lock")}${escapeHtml(st.nom.replace(/\s*\(.*\)$/, ""))}</b>
-            <small>${unlocked ? escapeHtml(st.id ? st.desc : "+15 drachmes au départ.") : `À ${st.unlockXp} XP`}</small>
-          </button>`;
-        }).join("")}
-      </div>
-      <p class="xt-desc" id="xt-desc" aria-live="polite"></p>
-      <p class="xt-record">${svgIcon("history")}${escapeHtml(recordTxt)}</p>
-      <button type="button" class="btn btn-primary btn-block xt-go" id="xt-go">Composter et partir</button>
-      <details class="xt-more"><summary>Règles du run</summary>
-        <p style="margin:8px 0 0;color:var(--text-muted);">${cr ? cr.intro : `Chaque acte puise dans les questions de sa période réelle (archaïque → classique → hellénistique). Chaque Boss est un mini-commentaire d'œuvre. Pour préparer l'épreuve, l'Atelier commentaire reste prioritaire.`}</p>
-        <ul style="padding-left:20px;margin:8px 0;">
-            <li><strong>Tirage adaptatif :</strong> priorité aux cartes Leitner 1-2 et jamais vues, dans la période de l'acte.</li>
-            <li><strong>Endurance exigeante :</strong> 6 points ; une erreur coûte 1, une erreur au Boss 2, et chaque erreur d'affilée +1. Le Repos rend 2 points, chaque nouvel acte 2.</li>
-            <li><strong>Réinjection des erreurs :</strong> une question ratée revient au plus tôt 3 salles plus tard ; ses fiches s'affichent en fin de salle.</li>
-            <li>${cr ? cr.bossRule : "<strong>Boss :</strong> fiche, comparaison, problématique + plan rédigés avec grille d'auto-évaluation, puis erreur à repérer."}</li>
-            <li><strong>Atelier & fusions :</strong> améliore tes items (Niv. I → III) ou fusionne deux items d'une même famille.</li>
-          </ul>
-      </details>
-      <details class="xt-more"><summary>Aperçu de la carte · acte I</summary>
-        <div class="run-preview">
-        <p style="margin:6px 0 12px;color:var(--text-muted);font-size:.9rem;">À chaque étape, tu choisis ta salle en montant vers ${PLAYABLE_WORKS.length ? "le Boss" : courseRun().boss === "Siège" ? "le Siège" : "la " + courseRun().boss} : musée, bibliothèque, théâtre, marché, forêt, lac, et le temple tout en haut.</p>
-        <div aria-hidden="true" inert>${runMapHtml({ acte: 1, etape: 0, cartes: RUN_MAP_KEYS.slice(0, 3), map: generateActMap(1, []) }, runNodeLabels(), { preview: true })}</div>
-        </div>
-      </details>
-      <div class="chapka-nap" id="chapka-nap">
-        <p class="cn-sign" aria-hidden="true">Chapka dort…<br>composte pour<br>la réveiller ↑</p><i class="cn-rug" aria-hidden="true"></i>
-        <button type="button" class="cn-who" id="chapka-who" aria-label="Chapka dort en attendant le départ (la toucher la fait sursauter)">
-          <span class="chapka-paper">${motionOK() ? `<img src="${chapkaDortSrc()}" alt="" aria-hidden="true" draggable="false">` : runPoseImg("assoupie", "", "")}</span>
-          <span class="cn-z cn-z1" aria-hidden="true">z</span><span class="cn-z cn-z2" aria-hidden="true">z</span><span class="cn-z cn-z3" aria-hidden="true">Z</span>
-        </button>
-      </div>
-    `;
-    chapkaGrain(main);
-    const nap = main.querySelector("#chapka-who"), jolt = () => { nap.classList.remove("jolt"); void nap.offsetWidth; nap.classList.add("jolt"); setTimeout(() => nap.classList.remove("jolt"), 360); };
-    nap.addEventListener("click", jolt);
-    const talons = [...main.querySelectorAll(".xt-talon")], desc = main.querySelector("#xt-desc");
-    const XT_ICO = ["laurel", "scroll", "lamp", "temple", "star"], holo = main.querySelector("#xt-holo");
-    const setHolo = b => { const n = talons.indexOf(b), st = starters[n]; if (!st) return; holo.dataset.h = String(n % 5); holo.querySelector(".xt-holo-ico").innerHTML = svgIcon(XT_ICO[n % 5]); holo.querySelector("b").textContent = st.nom.replace(/\s*\(.*\)$/, ""); holo.classList.remove("swap"); void holo.offsetWidth; holo.classList.add("swap"); };
-    const pick = b => { setHolo(b); talons.forEach(t => t.setAttribute("aria-checked", String(t === b))); const st = starters[talons.indexOf(b)]; desc.textContent = st ? (appState.xp >= st.unlockXp ? st.desc : `${st.nom.replace(/\s*\(.*\)$/, "")} : débloquée à ${st.unlockXp} XP de fouilleur (tu en as ${appState.xp}).`) : ""; };
-    talons.forEach(b => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") === "true") { desc.textContent = `Débloquée à ${starters[talons.indexOf(b)].unlockXp} XP de fouilleur (tu en as ${appState.xp}).`; return; } pick(b); }));
-    if (talons[firstOpen]) pick(talons[firstOpen]);
-    main.querySelector("#xt-go").addEventListener("click", () => {
-      const sel = talons.find(t => t.getAttribute("aria-checked") === "true");
-      const id = sel ? (sel.getAttribute("data-relic") || null) : null;
-      const go = () => { startNewRun(id); if (!id && appState.activeRun) appState.activeRun.drachmes += 15; saveState(); renderRun(main); };
-      // compostage : perforation sur le billet + talon qui se détache, puis la carte de l'acte (360 ms au total)
-      if (motionOK() && !/[?&]test=1\b/.test(location.search)) { jolt(); main.querySelector("#xt").classList.add("punched"); main.querySelector("#xt-go").disabled = true; setTimeout(go, 360); }
-      else go();
-    });
-    return;
-  }
+  // v0.5.10 — plus de billet ni de carte : la page du feuillet (départ ou run en cours) ; une rencontre s'ouvre dans le panneau, par-dessus la page
+  if (!run) { runPanelKey = null; renderRunPage(main, null); return; }
 
   if (run.finished) {
+    // mort en pleine salle : la salle montre d'abord le coup (RATÉ, « Voir la fin »), puis son panneau redescend avant la fin (runShowEnd)
+    const open = document.getElementById("run-panel");
+    if (run.currentRoom && !runShowEnd && open && !open.classList.contains("rp-end")) {
+      renderRunRoom(main, run, runHudHtml(run, true)); runJuice(main, run);
+      main.querySelectorAll("[data-run-bag]").forEach(b => b.addEventListener("click", () => openInventoryModal(run, () => renderRun(main))));
+      return;
+    }
+    runShowEnd = false; runPanelKey = null; runPanelReturn = false;
     renderRunEndScreen(main, run);
     runJuice(main, run);
     return;
   }
 
-  const hudHtml = runHudHtml(run, !!run.currentRoom);
-
-  if (run.currentRoom) renderRunRoom(main, run, hudHtml);
-  else renderRunMap(main, run, hudHtml);
+  if (run.currentRoom) {
+    renderRunRoom(main, run, runHudHtml(run, true));
+    const p = document.getElementById("run-panel");
+    if (p && !p.contains(document.activeElement)) p.querySelector("#rp-title").focus({ preventScroll: true });
+  } else {
+    runPanelKey = null;
+    renderRunPage(main, run); requestAnimationFrame(() => runScrollToCurrent(main));
+    if (runPanelReturn) { // fin de rencontre : le focus revient sur la page, au premier amas vivant
+      runPanelReturn = false;
+      const back = main.querySelector(".lp-current .amas.is-awake") || main.querySelector(".livre-page");
+      if (back) { if (!back.matches("button")) back.setAttribute("tabindex", "-1"); back.focus({ preventScroll: true }); }
+    }
+  }
   runJuice(main, run);
 
   const bagBtn = document.getElementById("run-open-bag");
@@ -9257,6 +9279,19 @@ function renderRun(main) {
   const quit = document.getElementById("run-quit");
   if (quit) quit.addEventListener("click", () => navigateTo("accueil"));
 }
+
+/* reliques de départ du cours (verrouillées sous un seuil d'XP) ; « Sans relique » en premier */
+function runStarters() {
+  const cr = COURSE_RUN[activeCourse];
+  return cr ? cr.starters : [
+    { id: null, nom: "Sans relique (Bonus +15 Drachmes)", unlockXp: 0, desc: "Départ équilibré avec bourse garnie." },
+    { id: "it_tablette_comptes", nom: "Tablette de comptes", unlockXp: 250, desc: "+15 % de Drachmes dès le départ." },
+    { id: "it_lampe_pausanias", nom: "Lampe de Pausanias", unlockXp: 650, desc: "Indice d'orientation (séance + notion) 1 fois par salle." },
+    { id: "it_colonne_dorique", nom: "Colonne dorique", unlockXp: 1200, desc: "+1 Endurance max dès l'Acte I." },
+    { id: "it_stylet_phidias", nom: "Stylet de Phidias", unlockXp: 2000, desc: "1 indice 50/50 gratuit par salle." }
+  ];
+}
+const runStarterName = st => st.nom.replace(/\s*\(.*\)$/, "");
 
 function openInventoryModal(run, onCloseRefresh) {
   const sets = getActiveSets(run.inventaire);
@@ -9370,6 +9405,484 @@ function openAvatarPicker(onDone) {
     box.querySelectorAll("[data-emo]").forEach(b => b.addEventListener("click", () => { appState.avatar.kind = "emoji"; appState.avatar.emoji = b.dataset.emo; box.querySelectorAll("[data-emo]").forEach(x => x.setAttribute("aria-checked", String(x === b))); save(); }));
   });
 }
+/* ════ La chronique du Run (v0.5.10) ════
+   Une chronique trouvée, écrite par quelqu'un d'un autre monde (jamais nommé). 3 feuillets :
+   1 ouverture lisible + 6 paragraphes (un par étape de l'acte ; paras[5] = le Sceau), puis 2 fins.
+   Texte à relire par l'utilisateur avant la mise en ligne. */
+const CHRONIQUE = {
+  feuillets: [
+    { // Feuillet I : le puits
+      ouverture: "Ce qui suit a été écrit loin sous la terre, à la lumière des pierres. Si l’encre bouge sous vos yeux, c’est qu’elles se souviennent encore.",
+      paras: [
+        "Le premier puits s’ouvre derrière la dernière maison. On y descend par des marches taillées pour des pieds plus petits que les nôtres.",
+        "Plus bas, la roche devient tiède et commence à luire. Chaque pierre qui brille a été quelqu’un, et l’on apprend vite à ne pas la fixer trop longtemps.",
+        "J’ai ramassé une gemme verte au bord du chemin. Elle pesait comme une main posée sur l’épaule, et je l’ai gardée.",
+        "La première rivière est si claire qu’on la croirait vide. On ne l’entend que lorsqu’on cesse de marcher, comme un souffle derrière une porte.",
+        "On disait autrefois qu’il y en a neuf, chacune plus lente que la précédente. Je n’en connais qu’une, et déjà je compte mes pas autrement.",
+        "Au bas du puits, une dalle ferme le passage. J’y ai pressé la gemme verte, et la pierre a cédé comme on ouvre les yeux."
+      ]
+    },
+    { // Feuillet II : les passeurs
+      ouverture: "Je reprends l’écriture de l’autre côté de la dalle. Ici, le haut et le bas n’ont plus tout à fait le même sens.",
+      paras: [
+        "Le passeur de la deuxième rivière ne demande pas de pièce. Il prend un souvenir, au hasard, et ne dit jamais lequel.",
+        "La troisième rivière ne coule pas, elle descend. Ceux qui la suivent perdent d’abord leur nom, puis leur ombre. J’ai gardé la mienne en la cousant à mon manteau.",
+        "Dans la gemme verte, il m’arrive d’entendre une voix qui fredonne. Je ne sais plus si je l’ai connue ou si c’est elle qui me connaît.",
+        "Au bord de la quatrième rivière, un enfant pêchait des lueurs avec un fil sans hameçon. Il m’a dit que les morts mordent mieux quand on ne les attend pas.",
+        "Le cinquième passeur avait mon visage, en plus vieux. Il m’a fait traverser sans un mot et m’a rendu la monnaie d’une pièce que je n’avais pas donnée.",
+        "Au fond, les pierres se sont serrées jusqu’à former une porte. Je leur ai lu à voix haute ce que j’avais écrit, et elles se sont écartées pour mieux l’entendre."
+      ]
+    },
+    { // Feuillet III : le fond
+      ouverture: "Les dernières pages sont les plus lourdes. Plus on descend, plus l’encre devient sensible aux pierres.",
+      paras: [
+        "La sixième rivière tourne autour d’elle-même. J’ai marché un jour entier pour me retrouver devant mes propres traces, encore humides.",
+        "Sur la septième, il n’y a pas de passeur, seulement une barque qui attend qu’on se décide. Elle m’a porté sans que j’aie à ramer.",
+        "La huitième rivière est faite de voix. J’ai reconnu celle de la gemme verte, et pour la première fois elle a dit mon nom.",
+        "Plus bas encore, les gemmes ne brillent plus pour éclairer. Elles brillent pour qu’on se souvienne d’elles, et c’est une lumière plus froide.",
+        "Je n’ai pas trouvé la neuvième rivière. Je crois qu’on la porte en soi, et qu’elle commence le jour où l’on cesse de compter.",
+        "Je scelle ici cette chronique, la gemme verte posée sur la dernière page. Si quelqu’un la lit un jour, c’est que les pierres auront accepté de rendre l’encre."
+      ]
+    }
+  ],
+  victoire: "L’encre est revenue à sa place. Quelque part tout au fond, une gemme verte cesse un instant de fredonner.",
+  defaite: "Les lettres se sont refermées sur elles-mêmes. La chronique attendra une autre main ; les pierres, elles, ont tout leur temps."
+};
+/* alphabet de brouillage : latin étendu, grec, cyrillique, blocs ; rien hors des polices système (P19.1 vérifie l'absence de « tofu ») */
+const CHRON_GLYPHS = "ðþßøæœłŧħŋđƒĸŀıžščřğαβγδεζηθλμξπσςφψωΔΘΛΞΣΦΨΩжзилфцшщъыюяЖЗЛФЦШЩЮЯЂЉЊЋ▒▓";
+/* PRNG déterministe : mulberry32 sur un hash FNV-1a de la graine */
+function chronRand(seed) {
+  let h = 2166136261 >>> 0; const s = String(seed);
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  let a = h;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/* même longueur ; espaces et ponctuation gardés ; chaque lettre devient un glyphe différent d'elle-même */
+function scrambleText(text, seed) {
+  const r = chronRand(seed), G = CHRON_GLYPHS, out = [];
+  for (const c of String(text).split("")) { // unités UTF-16 : la longueur ne bouge pas
+    if (!/\p{L}/u.test(c)) { out.push(c); continue; }
+    let g = G[Math.floor(r() * G.length)];
+    while (g === c) g = G[Math.floor(r() * G.length)];
+    out.push(g);
+  }
+  return out.join("");
+}
+/* n morceaux coupés aux espaces, longueurs les plus égales possibles ; join(" ") redonne le texte.
+   S'il y a moins de mots que n, renvoie un morceau par mot. */
+function chronSegments(text, n) {
+  const w = String(text).split(" "), k = Math.max(1, Math.min(n, w.length)), L = w.length;
+  const pre = [0]; w.forEach(x => pre.push(pre[pre.length - 1] + x.length));
+  const len = (i, j) => pre[j] - pre[i] + (j - i - 1); // mots i..j-1 recollés
+  // cost[s][j] : meilleur découpage des j premiers mots en s morceaux (somme des carrés des longueurs)
+  const cost = Array.from({ length: k + 1 }, () => new Array(L + 1).fill(Infinity)), cut = Array.from({ length: k + 1 }, () => new Array(L + 1).fill(0));
+  cost[0][0] = 0;
+  for (let s = 1; s <= k; s++) for (let j = s; j <= L; j++) for (let i = s - 1; i < j; i++) {
+    const c = cost[s - 1][i] + len(i, j) ** 2; if (c < cost[s][j]) { cost[s][j] = c; cut[s][j] = i; }
+  }
+  const segs = []; for (let s = k, j = L; s > 0; s--) { const i = cut[s][j]; segs.unshift(w.slice(i, j).join(" ")); j = i; }
+  return segs;
+}
+function chronPara(acte, etape) {
+  const f = CHRONIQUE.feuillets[Math.min(3, Math.max(1, acte | 0)) - 1];
+  return f.paras[Math.min(6, Math.max(1, etape | 0)) - 1];
+}
+/* ── Les amas : créatures typographiques faites des mots brouillés du paragraphe (spec §8) ── */
+const RUN_LIVRE = { epreuve: "Écho", elite: "Nœud", agora: "Passeur", repos: "Halte", evenement: "Fissure", boss: "Sceau" };
+const AMAS_STILL = /[?&]test=1\b/.test(location.search); // rien ne bouge en mode test
+/* nombre de questions : même logique qu'enterRunNode ; null pour les rencontres sans questions */
+function amasQuestions(type) {
+  if (type === "epreuve") return (appState.settings.ascension || 0) >= 4 ? 4 : 3;
+  if (type === "elite") return 5;
+  if (type === "boss") return PLAYABLE_WORKS.length ? 4 : 6;
+  return null;
+}
+function amasLegend(node, run) {
+  const nm = RUN_LIVRE[node.type] || "Écho", q = amasQuestions(node.type);
+  if (node.type === "elite") return `${nm} · ${q} questions · relique rare`;
+  if (node.type === "boss") return `${nm} · ${q} ${PLAYABLE_WORKS.length ? "étapes" : "questions"}`;
+  if (q) return `${nm} · ${q} questions`;
+  return `${nm} · ${{ agora: "échanges", repos: "repos", evenement: "?" }[node.type] || "?"}`;
+}
+/* nom long pour le lecteur d'écran (« Nœud, 5 questions, relique rare à la clé ») */
+function amasLabel(node) {
+  const nm = RUN_LIVRE[node.type] || "Écho", q = amasQuestions(node.type);
+  if (node.type === "elite") return `${nm}, ${q} questions, relique rare à la clé`;
+  if (node.type === "boss") return PLAYABLE_WORKS.length ? `${nm}, commentaire d’œuvre en ${q} étapes` : `${nm}, siège de ${q} questions`;
+  if (q) return `${nm}, ${q} questions`;
+  return `${nm}, ${{ agora: "échanges", repos: "repos", evenement: "rencontre inconnue" }[node.type] || "rencontre"}`;
+}
+/* acte et étape lus dans l'id du nœud (« a2_s3_n1 », « a2_boss ») ; sinon ceux du run */
+function amasPlace(node, run) {
+  const m = /^a(\d)_(?:s(\d)|boss)/.exec(node.id || "");
+  return { acte: m ? +m[1] : (run && run.acte) || 1, etape: m ? (m[2] ? +m[2] : 6) : (run && run.etape) || 1 };
+}
+function amasHtml(node, run, state) {
+  if (state === "gone" || !node) return "";
+  const type = RUN_LIVRE[node.type] ? node.type : "epreuve", r = chronRand(node.id), p = amasPlace(node, run);
+  // matière : les mots du paragraphe, brouillés (graine = id), lettres seules
+  const words = scrambleText(chronPara(p.acte, p.etape), node.id).split(" ").map(w => [...w].filter(c => CHRON_GLYPHS.includes(c)).join("")).filter(Boolean);
+  const pool = words.join(" ");
+  let at = Math.floor(r() * pool.length);
+  const take = n => { // n caractères consécutifs du paragraphe, sans espace au bord
+    let s = ""; while (s.length < n) { s += pool[at % pool.length]; at++; }
+    return s.replace(/^ | $/g, () => CHRON_GLYPHS[Math.floor(r() * CHRON_GLYPHS.length)]);
+  };
+  const word = (lo, hi) => { const ok = words.filter(w => w.length >= lo && w.length <= hi); return ok.length ? ok[Math.floor(r() * ok.length)] : take(lo + 1); };
+  const g = (s, out) => [...s].map(c => c === " " ? `<i class="sp"> </i>` : (out && r() < out ? `<i class="o" style="--o:${Math.round(r() * 50 - 25)}deg;--y:${(r() * .5 - .25).toFixed(2)}em">${c}</i>` : `<i>${c}</i>`)).join("");
+  const line = (s, extra = "", out = 0) => `<span class="amas-l"${extra}>${g(s, out)}</span>`;
+  let body = "";
+  if (type === "epreuve") body = [3 + Math.floor(r() * 2), 6 + Math.floor(r() * 2), 4 + Math.floor(r() * 2)].map(n => line(take(n))).join("");
+  else if (type === "elite") {
+    const n = 5 + Math.floor(r() * 2);
+    for (let k = 0; k < n; k++) body += line(take(5 + Math.floor(r() * 7)), ` style="--x:${Math.round(r() * 16 - 8)}px"`, .14);
+  }
+  else if (type === "agora" || type === "repos") body = line(word(4, 8));
+  else if (type === "evenement") { const s = take(10 + Math.floor(r() * 3)), k = 4 + Math.floor(r() * 3); body = `<span class="amas-l amas-fl">${g(s.slice(0, k))}</span><span class="amas-q">?</span><span class="amas-l amas-fr">${g(s.slice(k))}</span>`; }
+  else body = [5, 9, 12, 13, 12, 9, 5].map(n => line(take(n))).join(""); // Sceau : profil circulaire
+  const delay = ` style="--amas-d:-${(r() * 2.4).toFixed(2)}s"`; // chaque amas respire à son rythme
+  const cls = `amas amas-${type} ${state === "awake" ? "is-awake" : state === "foe" ? "is-awake is-foe" : "is-asleep"}${AMAS_STILL || !motionOK() ? " amas-still" : ""}`; // « foe » : la rencontre ouverte (vivante, mais plus un bouton)
+  const inner = `<span class="amas-body" aria-hidden="true">${body}</span><span class="amas-cap">${amasLegend(node, run)}</span>`;
+  return state === "awake"
+    ? `<button type="button" class="${cls}"${delay} data-pick-node="${escapeHtml(node.id)}" aria-label="${escapeHtml(amasLabel(node))}">${inner}</button>`
+    : `<span class="${cls}"${delay} aria-hidden="true">${inner}</span>`;
+}
+/* frémissement : ~10 % des lettres des amas vivants changent toutes les 140 ms ; un seul intervalle pour toute la page */
+let amasTimer = 0;
+function amasTick(root) {
+  if (amasTimer || AMAS_STILL || !motionOK()) return;
+  if (!((root && root.querySelector && root.querySelector(".amas.is-awake")) || document.querySelector(".amas.is-awake"))) return;
+  amasTimer = setInterval(() => {
+    if (!document.querySelector(".amas.is-awake") || !motionOK()) { clearInterval(amasTimer); amasTimer = 0; return; }
+    if (document.hidden) return;
+    const ls = document.querySelectorAll(".amas.is-awake .amas-l i:not(.sp)"), n = Math.max(1, Math.round(ls.length * .1));
+    for (let k = 0; k < n; k++) ls[Math.floor(Math.random() * ls.length)].textContent = CHRON_GLYPHS[Math.floor(Math.random() * CHRON_GLYPHS.length)];
+  }, 140);
+}
+/* ── La page du feuillet (v0.5.10, spec §7.1–7.2) : la page cryptée sert de carte ── */
+const LIVRE_ROMAN = ["", "I", "II", "III"];
+/* hauteurs de la barre du bas (0 sur ordinateur : elle est sur le côté) et de l'espace au-dessus du contenu (en-tête s'il existe + marge haute de #app-main) */
+function runChromeHeights() {
+  const nav = document.querySelector(".nav-bar"), main = document.getElementById("app-main"), hdr = document.querySelector(".app-header");
+  const nr = nav && getComputedStyle(nav).display !== "none" ? nav.getBoundingClientRect() : null;
+  const navH = nr && nr.top > innerHeight / 2 ? Math.ceil(nr.height) : 0;
+  const top = (hdr ? Math.ceil(hdr.getBoundingClientRect().height) : 0) + (main ? Math.ceil(parseFloat(getComputedStyle(main).paddingTop) || 0) : 0);
+  return { nav: navH, top };
+}
+function runSetChromeVars() {
+  const c = runChromeHeights(), st = document.documentElement.style;
+  st.setProperty("--nav-h", c.nav + "px"); st.setProperty("--top-h", c.top + "px");
+}
+addEventListener("resize", () => { if (document.querySelector(".livre-start")) runSetChromeVars(); });
+addEventListener("orientationchange", () => setTimeout(() => { if (document.querySelector(".livre-start")) runSetChromeVars(); }, 120));
+/* paragraphe déchiffré : un mot (graine = id de la rencontre choisie) est souligné, l'amas est « rentré » dans la phrase */
+function lpDoneHtml(txt, node, st) {
+  const words = txt.split(" ");
+  const ok = node ? words.map((w, i) => [...w].filter(c => /\p{L}/u.test(c)).length >= 5 ? i : -1).filter(i => i >= 0) : [];
+  const k = ok.length ? ok[Math.floor(chronRand(node.id)() * ok.length)] : -1;
+  const html = words.map((w, i) => {
+    if (i !== k) return escapeHtml(w);
+    const m = /^(.*?)([.,;:!?»…]*)$/u.exec(w);
+    return `<span class="lp-word" title="${escapeHtml(RUN_LIVRE[node.type] || "")}">${escapeHtml(m[1])}</span>${escapeHtml(m[2])}`;
+  });
+  // v0.5.10 (spec §7.4) : les segments ratés de la rencontre gardent leur encre pâlie (st.pale, st.segN : optionnels)
+  const pale = st && Array.isArray(st.pale) && st.pale.length && st.segN ? st.pale : null;
+  if (!pale) return html.join(" ");
+  let at = 0;
+  return chronSegments(txt, st.segN).map((sg, i) => {
+    const n = sg.split(" ").length, part = html.slice(at, at + n).join(" "); at += n;
+    return pale.includes(i) ? `<span class="lp-seg is-pale">${part}</span>` : part;
+  }).join(" ");
+}
+/* ── Déchiffrer (v0.5.10, spec §7.4) : chaque question de la rencontre déchiffre un segment du paragraphe en cours ── */
+/* un état par question : épreuve/élite/siège d'après room.items, boss d'après room.stepsOk (absent sur un ancien boss : étapes passées = ok) ; [] sans questions */
+function runSegmentStates(room) {
+  if (!room) return [];
+  if ((room.type === "epreuve" || room.type === "elite") && Array.isArray(room.items)) return room.items.map(it => !it.answered ? "locked" : it.chosenIndex === it.correctIndex ? "ok" : "miss");
+  if (room.type === "boss") return [0, 1, 2, 3].map(k => {
+    const v = Array.isArray(room.stepsOk) ? room.stepsOk[k] : undefined;
+    if (typeof v === "boolean") return v ? "ok" : "miss";
+    return k + 1 < (room.step || 1) ? "ok" : "locked";
+  });
+  return [];
+}
+function runRoomEnded(room) {
+  return !!room && (room.type === "boss" ? room.step > 4 : Array.isArray(room.items) ? room.qIndex >= room.items.length : !!room.resolved);
+}
+/* segments du paragraphe : texte clair et texte brouillé (le brouillage garde longueur et espaces, on coupe aux mêmes places) */
+function lpSegParts(txt, seed, n) {
+  const scr = scrambleText(txt, seed); let at = 0;
+  return chronSegments(txt, n).map(t => { const s = scr.slice(at, at + t.length); at += t.length + 1; return { t, s }; });
+}
+/* vague gauche → droite : chaque caractère brouillé redevient sa lettre (≤ 380 ms pour le segment) ; direct si mouvement réduit ou en mode test */
+function decryptSeg(el, text) {
+  return new Promise(res => {
+    if (!el) return res();
+    const fin = () => { el.textContent = text; el.classList.remove("is-waving"); res(); };
+    const from = el.textContent.split(""), to = String(text).split("");
+    if (AMAS_STILL || !motionOK() || runReduced() || from.length !== to.length) return fin();
+    const D = 360, t0 = performance.now(), n = to.length;
+    el.classList.add("is-waving");
+    const step = now => {
+      if (!el.isConnected) return res();
+      const k = Math.floor(n * Math.min(1, (now - t0) / D));
+      if (k >= n) return fin();
+      const front = /\p{L}/u.test(to[k]) ? CHRON_GLYPHS[Math.floor(Math.random() * CHRON_GLYPHS.length)] : to[k]; // la lettre qui bascule frémit
+      el.textContent = to.slice(0, k).join("") + front + from.slice(k + 1).join("");
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+/* fait jouer la vague sur le segment i du paragraphe en cours (il était clair au rendu : on le rebrouille avant la première image) */
+function runWaveSeg(main, run, i) {
+  const el = main.querySelector(`.lp-current .lp-seg[data-seg="${i}"]`);
+  if (!el) return Promise.resolve();
+  const parts = lpSegParts(chronPara(run.acte, run.etape), `a${run.acte}_p${run.etape}`, runSegmentStates(run.currentRoom).length), p = parts[i];
+  if (!p || AMAS_STILL || !motionOK() || runReduced()) return Promise.resolve();
+  el.textContent = p.s;
+  return decryptSeg(el, p.t);
+}
+function runRecordText() {
+  const r = appState.bestRunReach || 0;
+  return r ? `plus loin : Feuillet ${LIVRE_ROMAN[Math.floor(r / 10)] || Math.floor(r / 10)}, § ${r % 10}` : "";
+}
+function renderRunPage(main, run) {
+  const start = !run;
+  if (start && !runDraft) runDraft = { map: generateActMap(1, []), starterId: null };
+  const map = start ? runDraft.map : run.map, acte = start ? 1 : Math.min(3, Math.max(1, run.acte)), etape = start ? 1 : run.etape;
+  const place = { acte, etape, map }, f = CHRONIQUE.feuillets[acte - 1], room = !start && !!run.currentRoom; // rencontre ouverte : son amas encaisse, les autres dorment
+  const paras = map.map(st => {
+    const s = st.step, txt = chronPara(acte, s);
+    if (s < etape) return `<p class="lp lp-done" data-step="${s}">${lpDoneHtml(txt, st.nodes.find(n => n.id === st.chosenNodeId), st)}</p>`;
+    const cur = s === etape;
+    // rencontre de questions ouverte : un segment par question (spec §7.4) ; ok = clair, raté = brouillé pendant la salle puis encre pâlie à la fin
+    const states = cur && room ? runSegmentStates(run.currentRoom) : [];
+    if (states.length) {
+      const ended = runRoomEnded(run.currentRoom), parts = lpSegParts(txt, `a${acte}_p${s}`, states.length);
+      const spans = parts.map((p, i) => {
+        const v = states[i] || "locked", lit = v === "ok" || (v === "miss" && ended);
+        return `<span class="lp-seg ${lit ? "is-ok" : "is-sealed"}${v === "miss" && ended ? " is-pale" : ""}" data-seg="${i}">${escapeHtml(lit ? p.t : p.s)}</span>`;
+      });
+      const all = ended; // tout est lisible : le paragraphe expose son vrai texte
+      return `<div class="lp lp-current lp-segs${s === 6 ? " lp-seal" : ""}" role="group" aria-label="${all ? "paragraphe déchiffré" : "paragraphe scellé"}" data-step="${s}">
+      <p class="lp-txt"${all ? "" : ' aria-hidden="true"'}>${spans.join(" ")}</p>
+      <div class="lp-amas">${st.nodes.map(n => amasHtml(n, place, n.id === st.chosenNodeId ? "foe" : "asleep")).join("")}</div>
+    </div>`;
+    }
+    return `<div class="lp ${cur ? "lp-current" : "lp-next"}${s === 6 ? " lp-seal" : ""}" role="group" aria-label="paragraphe scellé" data-step="${s}">
+      <p class="lp-txt" aria-hidden="true">${escapeHtml(scrambleText(txt, `a${acte}_p${s}`))}</p>
+      <div class="lp-amas">${st.nodes.map(n => amasHtml(n, place, !cur ? "asleep" : !room ? "awake" : n.id === st.chosenNodeId ? "foe" : "asleep")).join("")}</div>
+    </div>`;
+  });
+  const cut = start ? 1 : paras.length; // départ : seul le 1er paragraphe est net, la suite s'efface en fondu
+  const starter = start ? (runStarters().find(st => (st.id || null) === (runDraft.starterId || null)) || runStarters()[0]) : null;
+  const rec = runRecordText();
+  const bar = start
+    ? `<div class="livre-bar"><b class="livre-pos">Feuillet I</b>${rec ? `<span class="livre-rec">${escapeHtml(rec)}</span>` : ""}<button type="button" class="livre-help" aria-label="Comment se joue la chronique">?</button></div>`
+    : `<div class="livre-bar">${runHudHtml(run, true)}<b class="livre-pos">Feuillet ${LIVRE_ROMAN[acte]} · § ${etape}</b></div>`;
+  main.innerHTML = `<div class="livre${start ? " livre-start" : ""}${AMAS_STILL ? " livre-still" : ""}">
+    ${bar}
+    <article class="livre-page" aria-label="Feuillet ${LIVRE_ROMAN[acte]}">
+      <div class="lp-head">${start ? `<button type="button" class="livre-bm" aria-label="Relique de départ : ${escapeHtml(runStarterName(starter))}. Changer"><small aria-hidden="true">relique</small><span class="bm-name">${escapeHtml(runStarterName(starter))}</span></button>` : ""}<p class="lp-open">${escapeHtml(f.ouverture)}</p></div>
+      ${paras.slice(0, cut).join("")}
+      ${start ? `<div class="lp-rest">${paras.slice(cut).join("")}</div>` : ""}
+    </article>
+    ${start ? `<p class="livre-hint">Touche un amas pour commencer.</p>` : ""}
+  </div>`;
+  if (start) { document.body.classList.add("run-start"); runSetChromeVars(); }
+  main.querySelectorAll(".livre [data-pick-node]").forEach(el => el.addEventListener("click", () => {
+    const id = el.getAttribute("data-pick-node");
+    if (runPicking) return; // double toucher pendant le saut
+    // spec §9 « Toucher un amas » : saut à ressort 120 ms, puis le panneau monte (direct si animations réduites / mode test)
+    if (!AMAS_STILL && motionOK() && !runReduced()) {
+      runPicking = true; el.classList.add("amas-jolt");
+      setTimeout(() => { runPicking = false; if (el.isConnected) pick(id); }, 120);
+    } else pick(id);
+  }));
+  function pick(id) {
+    if (start) {
+      const d = runDraft, nd = d && d.map[0].nodes.find(n => n.id === id);
+      if (!nd) return;
+      startNewRun(d.starterId, d.map);
+      if (!d.starterId && appState.activeRun) appState.activeRun.drachmes += 15; // « Sans relique » : +15 drachmes, comme avant
+      runDraft = null; enterRunNode(nd); renderRun(main);
+    } else {
+      const r = appState.activeRun, nd = r && r.map[r.etape - 1].nodes.find(n => n.id === id);
+      if (nd && !r.currentRoom) { enterRunNode(nd); renderRun(main); }
+    }
+  }
+  if (start) {
+    main.querySelector(".livre-help").addEventListener("click", openChroniqueRules);
+    const bm = main.querySelector(".livre-bm");
+    bm.addEventListener("click", () => openRelicPicker(bm));
+  }
+  amasTick(main);
+}
+/* le paragraphe en cours au tiers haut de l'écran (instantané si animations réduites) */
+function runScrollToCurrent(main) {
+  const cur = main && main.querySelector(".lp-current");
+  if (!cur) return;
+  const y = cur.getBoundingClientRect().top + window.scrollY - innerHeight / 3;
+  window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: runReduced() || AMAS_STILL || runTurning ? "auto" : "smooth" }); // page qui tourne : le nouveau feuillet est déjà en place sous la page qui part
+}
+/* ── Le panneau des rencontres (v0.5.10, spec §7.3) : la page reste derrière, la rencontre s'ouvre dans un panneau qui monte du bas ── */
+function runRoomName(room) { return room.siege ? RUN_LIVRE.boss : RUN_LIVRE[room.type] || "Écho"; }
+/* « lettres restantes » (0–100) : remplace la barre de vie du gardien, même valeur ; null pour Passeur et Halte */
+function runRoomLetters(room) {
+  if (room.type === "epreuve" || room.type === "elite") return Math.round(100 * (1 - room.items.filter(it => it.answered && it.chosenIndex === it.correctIndex).length / room.items.length));
+  if (room.type === "boss") return Math.round(100 * (1 - Math.min(4, room.step - 1 + (room.stepOk ? 1 : 0)) / 4));
+  if (room.type === "evenement") return room.resolved && room.ok ? 0 : 100;
+  return null;
+}
+function runPanelPlace(p) {
+  const lv = document.querySelector("#app-main .livre");
+  if (innerWidth >= 900 && lv) { const r = lv.getBoundingClientRect(); p.style.left = Math.round(r.left) + "px"; p.style.width = Math.round(r.width) + "px"; }
+  else { p.style.left = ""; p.style.width = ""; }
+}
+addEventListener("resize", () => { const p = document.getElementById("run-panel"); if (p) { runSetChromeVars(); runPanelPlace(p); } });
+/* focus piégé dans le panneau (sauf quand une fenêtre openModal est par-dessus) */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const p = document.getElementById("run-panel"), mr = document.getElementById("modal-root");
+  if (!p || p.inert || (mr && mr.innerHTML)) return;
+  const f = [...p.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+  if (!f.length) { e.preventDefault(); return; }
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (e.shiftKey && (a === first || !p.contains(a))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (a === last || !p.contains(a))) { e.preventDefault(); first.focus(); }
+});
+function openRunPanel(main) {
+  const run = appState.activeRun, room = run.currentRoom;
+  const old = document.getElementById("run-panel"), oldBody = old && old.querySelector(".rp-body");
+  const key = [run.acte, run.etape, run.roomCount].join(":"), sub = [room.qIndex, room.step, room.mode, room.showForge].join(":");
+  const fresh = !old || runPanelKey !== key, keepScroll = !fresh && old.dataset.sub === sub && oldBody ? oldBody.scrollTop : 0;
+  runPanelKey = key;
+  renderRunPage(main, run);
+  const lv = main.querySelector(".livre"); if (lv) lv.inert = true; // la page reste visible derrière, mais hors d'atteinte
+  const letters = runRoomLetters(room), name = runRoomName(room);
+  const tall = (room.type === "boss" && room.step === 3) || (room.type === "agora" && room.showForge);
+  const prog = room.items ? `question ${Math.min(room.qIndex + 1, room.items.length)} / ${room.items.length}` : room.type === "boss" ? `étape ${Math.min(room.step, 4)} / 4` : "";
+  const sous = [room.siege ? courseRun(runCourseOf(run)).foe : "", prog].filter(Boolean).join(" · ");
+  const p = document.createElement("div");
+  p.id = "run-panel"; p.className = `run-panel rp-${room.siege ? "boss" : room.type}${tall ? " rp-tall" : ""}${fresh && !AMAS_STILL && motionOK() && !runReduced() ? " rp-enter" : ""}`;
+  p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "rp-title"); p.dataset.sub = sub;
+  p.innerHTML = `<div class="rp-head">
+      <h2 class="rp-title" id="rp-title" tabindex="-1">${escapeHtml(name)}${sous ? `<small>${escapeHtml(sous)}</small>` : ""}</h2>
+      ${runPanelResHtml(run)}
+      ${letters === null ? "" : `<span class="rp-lt"><span class="rp-letters" role="img" aria-label="${letters} % de lettres restantes"><i style="width:${letters}%"></i></span><small aria-hidden="true">lettres restantes</small></span>`}
+      <button type="button" class="paper-btn rp-bag" data-run-bag aria-label="Sac : ${run.inventaire.length} ${plural(run.inventaire.length, "objet", "objets")}"><span>${svgIcon("bag")}${run.inventaire.length}</span></button>
+    </div>
+    <div class="rp-body"></div>`;
+  main.appendChild(p);
+  document.body.classList.add("rp-open");
+  runSetChromeVars(); runPanelPlace(p);
+  const body = p.querySelector(".rp-body");
+  if (keepScroll) requestAnimationFrame(() => { // même question : on garde la place dans le panneau, sans cacher le bouton qui vient de prendre le focus
+    body.scrollTop = keepScroll;
+    const a = document.activeElement; if (a && a !== body && body.contains(a)) a.scrollIntoView({ block: "nearest" });
+  });
+  // le paragraphe en cours juste sous la barre, au-dessus du panneau (la page a autant de place dessous que le panneau) ; à chaque rendu, la page vient d'être refaite
+  const toCur = () => { const cur = main.querySelector(".lp-current"); if (!cur || !p.isConnected) return; const y = cur.getBoundingClientRect().top + scrollY - (runChromeHeights().top || 0) - 8; scrollTo({ top: Math.max(0, Math.round(y)), behavior: "auto" }); };
+  toCur(); if (fresh) requestAnimationFrame(toCur);
+  return body;
+}
+/* en-tête du panneau : PV, drachmes, fragments (mêmes crochets data-hud que la barre : « −N PV » et gains s'y affichent) */
+function runPanelResHtml(run) {
+  return `<span class="rp-res">
+      <span class="hud-stat rp-hp" data-hud="hp" role="img" aria-label="${run.hp} points de vie sur ${run.maxHp}">${svgIcon("heart")}${run.hp}/${run.maxHp}</span>
+      <span class="hud-stat" data-hud="drachmes" role="img" aria-label="${run.drachmes} drachmes">${svgIcon("coin")}${run.drachmes}</span>
+      <span class="hud-stat" data-hud="fragments" role="img" aria-label="${run.fragments} fragments">${svgIcon("amphora")}${run.fragments}</span>
+    </span>`;
+}
+/* le panneau redescend (280 ms, direct si animations réduites ou en mode test), puis then() */
+function closeRunPanel(main, then) {
+  const p = document.getElementById("run-panel");
+  runPanelKey = null; runPanelReturn = true;
+  if (p && p.classList.contains("rp-leave")) return; // double toucher sur « Continuer »
+  if (!p || AMAS_STILL || !motionOK() || runReduced()) { document.body.classList.remove("rp-open"); then(); return; }
+  p.classList.remove("rp-enter"); p.classList.add("rp-leave"); p.inert = true;
+  setTimeout(() => { if (currentView !== "run" || !p.isConnected) return; document.body.classList.remove("rp-open"); then(); }, 280); // parti ailleurs entre-temps : la salle reste à sa fin
+}
+/* fin de rencontre : le panneau redescend, l'étape avance ; si un Sceau vient d'être brisé (changement de feuillet), la page tourne */
+function runCloseAndAdvance(main, run) {
+  closeRunPanel(main, () => {
+    const from = run.acte;
+    advanceRunStep(run);
+    if (run.acte !== from && !run.finished) runTurnPage(main, from, () => renderRun(main));
+    else renderRun(main);
+  });
+}
+/* Sceau brisé (spec §7.4, §9) : l'amas du Sceau éclate en lettres (300 ms), puis la page tourne (calque .page-flip du classeur, 380 ms).
+   La page qui part est la page affichée (feuillet « fromActe », déchiffré, encre pâlie comprise), copiée avant que then() rende le feuillet suivant dessous.
+   Direct si animations réduites ou en mode test. */
+let runTurning = false;
+function runTurnPage(main, fromActe, then) {
+  const page = main && main.querySelector(".livre-page");
+  if (!page || AMAS_STILL || !motionOK()) { then(); return; }
+  runTurning = true;
+  const seal = page.querySelector(".lp-seal .amas");
+  if (seal) {
+    seal.querySelectorAll(".amas-l i:not(.sp)").forEach(i => {
+      const a = Math.random() * 2 * Math.PI, d = 40 + Math.random() * 70;
+      i.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px"); i.style.setProperty("--dy", Math.round(Math.sin(a) * d) + "px"); i.style.setProperty("--rot", Math.round(Math.random() * 120 - 60) + "deg");
+    });
+    seal.classList.add("amas-burst");
+  }
+  setTimeout(() => {
+    if (currentView !== "run" || !page.isConnected) { runTurning = false; return; } // parti ailleurs : le feuillet suivant s'affichera au retour
+    const r = page.getBoundingClientRect();
+    const ghost = document.createElement("div"); ghost.className = "livre page-ghost"; // .livre : mêmes requêtes de conteneur que la vraie page
+    const sheet = page.cloneNode(true);
+    sheet.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); sheet.removeAttribute("aria-label"); sheet.classList.remove("run-hit");
+    sheet.querySelectorAll(".lp-seal .lp-amas").forEach(x => x.remove()); // l'amas a éclaté
+    ghost.appendChild(sheet); ghost.inert = true;
+    Object.assign(ghost.style, { left: Math.round(r.width) + "px", top: Math.round(r.top) + "px", width: Math.round(r.width) + "px", height: Math.round(r.height) + "px", maxWidth: "none" });
+    const wrap = document.createElement("div"); wrap.className = "page-flip run-flip"; wrap.setAttribute("aria-hidden", "true"); wrap.dataset.from = fromActe;
+    Object.assign(wrap.style, { left: Math.round(r.left - r.width) + "px", top: "0px", width: Math.round(2 * r.width) + "px", height: innerHeight + "px", perspectiveOrigin: `${Math.round(r.width)}px ${Math.round(innerHeight / 2)}px` });
+    wrap.appendChild(ghost);
+    then(); // le feuillet suivant, avec son ouverture lisible, est rendu sous la page qui part
+    document.body.appendChild(wrap);
+    ghost.classList.add("flip-away");
+    setTimeout(() => { wrap.remove(); runTurning = false; }, 380);
+  }, 300);
+}
+function openRelicPicker(bm) {
+  const starters = runStarters();
+  openModal("Relique de départ", `<p class="livre-lead">Une relique glissée entre les pages t'accompagne tout le run.</p>
+    <div class="livre-relics" role="radiogroup" aria-label="Relique de départ">${starters.map(st => {
+      const un = appState.xp >= st.unlockXp, on = (st.id || null) === ((runDraft && runDraft.starterId) || null);
+      return `<button type="button" class="livre-relic" role="radio" aria-checked="${on}" data-relic="${st.id || ""}"${un ? "" : ' aria-disabled="true"'}>
+        <b>${un ? "" : svgIcon("lock")}${escapeHtml(runStarterName(st))}</b>
+        <small>${un ? escapeHtml(st.id ? st.desc : "+15 drachmes au départ.") : `Débloquée à ${st.unlockXp} XP de fouilleur (tu en as ${appState.xp}).`}</small>
+      </button>`;
+    }).join("")}</div>`, close => {
+    document.querySelectorAll("#modal-content .livre-relic").forEach(b => b.addEventListener("click", () => {
+      if (b.getAttribute("aria-disabled") === "true" || !runDraft) return;
+      runDraft.starterId = b.getAttribute("data-relic") || null;
+      const st = starters.find(x => (x.id || null) === runDraft.starterId);
+      if (bm && st) { bm.querySelector(".bm-name").textContent = runStarterName(st); bm.setAttribute("aria-label", `Relique de départ : ${runStarterName(st)}. Changer`); }
+      close();
+    }));
+  });
+}
+function openChroniqueRules() {
+  const asc = appState.settings.ascension || 0, works = PLAYABLE_WORKS.length > 0;
+  openModal("Comment se joue la chronique", `<div class="livre-rules">
+    <p>La chronique a trois feuillets de six paragraphes scellés. À chaque paragraphe, touche l'un des amas qui bougent pour ouvrir la rencontre, puis descends jusqu'au Sceau en bas de la page. Chaque bonne réponse déchiffre un morceau du texte.</p>
+    <ul>
+      <li><strong>Écho</strong> : ${amasQuestions("epreuve")} questions, des drachmes et du savoir.</li>
+      <li><strong>Nœud</strong> : 5 questions ciblées, une relique rare et des fragments.</li>
+      <li><strong>Passeur</strong> : échanger des drachmes contre des reliques, se soigner, améliorer (niv. I → III) ou fusionner deux reliques d'une même famille.</li>
+      <li><strong>Halte</strong> : reprendre ${asc >= 5 ? 1 : 2} ${plural(asc >= 5 ? 1 : 2, "point", "points")} d'endurance, ou fouiller (une question pour un bonus).</li>
+      <li><strong>Fissure</strong> : un dilemme et une question.</li>
+      <li><strong>Sceau</strong>${COURSE_RUN[activeCourse] ? ` (${escapeHtml(COURSE_RUN[activeCourse].boss)})` : ""} : ${works ? "un commentaire d'œuvre en 4 étapes (fiche, comparaison, problématique et plan rédigés avec grille d'auto-évaluation, puis l'erreur à repérer)." : "6 questions parmi les plus difficiles du feuillet ; une erreur coûte 2 points, et le briser rapporte une relique légendaire."}</li>
+    </ul>
+    <p><strong>Questions :</strong> chaque feuillet puise dans une période du cours, en priorité les cartes jamais vues ou souvent ratées. Une question ratée revient au plus tôt ${RUN_REQUEUE_DELAY} rencontres plus tard, et ses fiches s'affichent à la fin de la rencontre.</p>
+    <p><strong>Endurance :</strong> une erreur coûte 1 point, 2 au Sceau, et chaque erreur d'affilée 1 de plus. Chaque nouveau feuillet en rend ${RUN_ACT_HEAL}.</p>
+    ${works ? `<p class="livre-lead">Pour préparer l'épreuve, l'Atelier commentaire reste prioritaire.</p>` : ""}
+  </div>`);
+}
 /* les 3 cartes d'un run (une par acte) ; les anciens runs sans « cartes » prennent les trois premières */
 function runCartes(run) { return Array.isArray(run.cartes) && run.cartes.length === 3 && run.cartes.every(k => RUN_MAP_KEYS.includes(k)) ? run.cartes : RUN_MAP_KEYS.slice(0, 3); }
 function runPlaceOf(nd, idx, step) {
@@ -9474,7 +9987,7 @@ function runNodeLabels() {
 /* v3.6 — « juice » du Run : on compare l'état à celui du rendu précédent et on anime seulement ce qui vient de changer.
    Tout ≤ 400 ms, rien si l'appareil demande moins de mouvement. Le premier affichage (rechargement) n'anime rien sauf la carte. */
 let runJuicePrev = null;
-const runReduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const runReduced = () => !motionOK(); // v0.5.10 : une seule source (forçable dans les tests)
 function runFloat(el, txt, cls, delay) {
   const f = document.createElement("span");
   f.className = "rj-float " + cls; f.textContent = txt; f.setAttribute("aria-hidden", "true");
@@ -9527,31 +10040,25 @@ function runPaperBurst(anchor, cols) {
 function runJuice(main, run) {
   const now = { hp: run.hp, maxHp: run.maxHp, drachmes: run.drachmes, fragments: run.fragments, savoir: run.savoir, acte: run.acte, etape: run.etape, finished: !!run.finished, room: !!run.currentRoom };
   const prev = runJuicePrev; runJuicePrev = now;
-  if (runReduced()) return;
-  // carte : les salles disponibles éclosent à chaque nouvelle étape
-  if (!now.room && !now.finished && (!prev || prev.etape !== now.etape || prev.acte !== now.acte || prev.room)) {
-    main.querySelectorAll('.run-node[aria-disabled="false"] .rn-in').forEach((g, i) => { g.style.setProperty("--i", i); g.classList.add("node-in"); });
+  if (runReduced()) { // spec §9 « Mauvaise réponse », animations réduites : « −N PV » seul, immobile
+    const el = prev && now.hp < prev.hp && (main.querySelector('#run-panel [data-hud="hp"]') || main.querySelector('[data-hud="hp"]'));
+    if (el) el.insertAdjacentHTML("beforeend", `<span class="rj-still" aria-hidden="true">−${prev.hp - now.hp} PV</span>`);
+    return;
   }
   if (!prev) return;
-  // nouvel acte
-  if (now.acte !== prev.acte && !now.finished) { const ah = main.querySelector(".act-head"); if (ah) ah.classList.add("act-new"); }
   // ressources
-  const stat = k => main.querySelector(`[data-hud="${k}"]`);
+  const stat = k => main.querySelector(`#run-panel [data-hud="${k}"]`) || main.querySelector(`[data-hud="${k}"]`); // panneau ouvert : la copie visible de son en-tête
   let d = 0;
   if (now.hp < prev.hp) {
     const el = stat("hp"); if (el) { el.classList.add("hit"); runFloat(el, "−" + (prev.hp - now.hp), "rj-bad", 0); }
-    const card = main.querySelector(".run-hud ~ .card"); if (card) card.classList.add("run-hit");
+    const card = main.querySelector("#run-panel") ? main.querySelector(".livre-page") : main.querySelector(".run-hud ~ .card"); if (card) card.classList.add("run-hit"); // v0.5.10 : la page tremble derrière le panneau (spec §9)
+    const foe = main.querySelector(".amas.is-foe"); if (foe) foe.classList.add("fx-miss"); // … et l'amas de la rencontre se jette en avant
     const v = document.createElement("div"); v.className = "run-vignette"; v.setAttribute("aria-hidden", "true"); document.body.appendChild(v); setTimeout(() => v.remove(), 360);
   } else if (now.hp > prev.hp) {
     const el = stat("hp"); if (el) { el.classList.add("heal"); runFloat(el, "+" + (now.hp - prev.hp), "rj-good", 0); }
   }
   for (const k of ["drachmes", "savoir", "fragments"]) {
     if (now[k] > prev[k]) { const el = stat(k); if (el) { el.style.setProperty("--d", d + "ms"); el.classList.add("gain"); runFloat(el, "+" + (now[k] - prev[k]), "rj-gold", d); d += 60; } }
-  }
-  // fin de run
-  if (now.finished && !prev.finished) {
-    const b = main.querySelector(".run-end-badge");
-    if (b) { b.classList.add("stamp-in"); if (run.victory) runPixelBurst(b); else { const c = b.closest(".card"); if (c) c.classList.add("run-hit"); } }
   }
 }
 
@@ -9639,6 +10146,9 @@ function applyRunDamage(run, isBoss = false) {
 function advanceRunStep(run) {
   const mods = runMods(run.inventaire);
   if (mods.fragEveryRoom) run.fragments += mods.fragEveryRoom;
+  // v0.5.10 : les segments ratés restent en encre pâlie dans le paragraphe déchiffré (champs optionnels de l'étape)
+  const sts = runSegmentStates(run.currentRoom), stp = run.map && run.map[run.etape - 1];
+  if (stp && sts.includes("miss")) { stp.segN = sts.length; stp.pale = sts.map((v, i) => v === "miss" ? i : -1).filter(i => i >= 0); }
   run.currentRoom = null;
   if (run.etape < 6) {
     run.etape += 1;
@@ -9718,17 +10228,18 @@ function renderRunRoom(main, run, hudHtml) {
         } else if (isElite) room.wonItem = grantRandomItem(run, "Rare");
         saveState();
       }
-      main.innerHTML = `
-        ${hudHtml}
+      openRunPanel(main).innerHTML = `
         <div class="card card-accent">
-          <h2>${siege ? courseRun(runCourseOf(run)).win : isElite ? "🏛️ Salle Élite conquise !" : "⚔️ Épreuve terminée !"}</h2>
+          <h2>${siege ? "Sceau brisé" : isElite ? "Nœud dénoué" : "Écho dissipé"}</h2>
+          ${siege ? `<p class="rp-win">${escapeHtml(courseRun(runCourseOf(run)).win.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, ""))}</p>` : ""}
           <p>Tu récupères <strong>+${bonusFrag} Fragment(s)</strong>${siege ? `, <strong>+${room.rewardDr} Drachmes</strong> et <strong>+150 Savoir</strong>${mods.bossHeal ? ` (+${mods.bossHeal} ❤️)` : ""}` : ""}${unusedBonus ? ` et <strong>+${unusedBonus} Drachmes</strong> (indices non utilisés)` : ""}.</p>
           ${room.wonItem ? `<div class="card card-gold loot"><strong>🎁 Nouvel artefact : ${room.wonItem.icone} ${escapeHtml(room.wonItem.nom)}</strong><p style="margin:4px 0 0;font-size:0.9rem;">📖 ${escapeHtml(room.wonItem.ficheCours)}</p></div>` : ""}
           ${missedNotionsHtml(room.roomMissed)}
-          <button type="button" class="btn btn-primary btn-block" id="room-continue" style="margin-top:10px;">${siege ? (run.acte < 3 ? "Passer à l'acte suivant →" : "Terminer l'expédition →") : "Continuer l'expédition →"}</button>
+          <button type="button" class="btn btn-primary btn-block" id="room-continue" style="margin-top:10px;">${siege ? (run.acte < 3 ? "Tourner la page →" : "Refermer la chronique →") : "Continuer l'expédition →"}</button>
         </div>
       `;
-      document.getElementById("room-continue").addEventListener("click", () => { advanceRunStep(run); renderRun(main); });
+      document.getElementById("room-continue").addEventListener("click", () => runCloseAndAdvance(main, run));
+      if (!room.endWaved) { room.endWaved = true; runSegmentStates(room).forEach((v, i) => { if (v === "miss") runWaveSeg(main, run, i); }); } // fin de salle : les ratés se déchiffrent, en encre pâlie
       return;
     }
 
@@ -9739,32 +10250,17 @@ function renderRunRoom(main, run, hudHtml) {
       eliminateOneWrong(item); eliminateOneWrong(item);
     }
 
-    const hits = room.items.filter(it => it.answered && it.chosenIndex === it.correctIndex).length;
-    const foeHp = Math.round(100 * (1 - hits / room.items.length));
-    const isElite = room.type === "elite", foeName = room.siege ? courseRun(runCourseOf(run)).foe : isElite ? "Gardien d'élite" : "Gardien de pierre";
-    const right = item.answered && item.chosenIndex === item.correctIndex, wrong = item.answered && !right;
-    const pose = right ? ["victoire", "Ton personnage fait le V de la victoire"] : wrong ? ["boude", "Ton personnage boude"] : ["attend", "Ton personnage attend, bras croisés"];
+    const isElite = room.type === "elite"; // v0.5.10 : plus de scène dessinée ni de pose, l'amas de la page encaisse (lettres restantes = ancienne vie du gardien, en tête du panneau)
+    const right = item.answered && item.chosenIndex === item.correctIndex;
     const cleanMsg = (item.msg || "").replace(/\p{Extended_Pictographic}️?\s*/gu, "");
     const fx = item._fx; item._fx = null; // "hit" / "miss" : seulement au rendu qui suit la réponse
-    const sceneCls = item.answered ? (right ? " is-hit" : " is-miss") + (fx && !runReduced() ? " fx-" + fx : "") : "";
-    main.innerHTML = `
-      ${hudHtml}
-      <section class="run-scene${sceneCls}" aria-label="Scène du combat">
-        <img class="rs-bg" src="${runArtSrc("scene", RUN_ART.scene)}" alt="" draggable="false">
-        <span class="rs-herow">${runPoseImg(pose[0], "rs-hero sway", pose[1])}</span>
-        ${wrong && item.dmg ? `<span class="rs-hit rs-ouch" aria-hidden="true">−${item.dmg} PV</span>` : ""}
-        <div class="rs-foe">
-          <div class="rs-tag"><b>${foeName}</b><span class="rs-hp" role="img" aria-label="${foeName} : ${foeHp} % de vie"><i style="width:${foeHp}%"></i></span></div>
-          <img src="${runArtSrc("gardien", RUN_ART.gardien)}" alt="" draggable="false">
-          ${right ? `<span class="rs-hit" aria-hidden="true">−1</span>` : ""}
-        </div>
-      </section>
+    openRunPanel(main).innerHTML = `
       ${!item.answered && (room.freeHints > 0 || (room.freeLamps > 0 && !room.lampText)) ? `<div class="rs-turn"><b>Ton tour</b><i></i>
         ${room.freeHints > 0 ? `<button type="button" class="cut-btn" id="run-hint-btn"><span>${svgIcon("scissors")}Retirer 2 réponses<em>×${room.freeHints}</em></span></button>` : ""}
         ${room.freeLamps > 0 && !room.lampText ? `<button type="button" class="cut-btn alt" id="run-lamp-btn"><span>${svgIcon("compass")}Orientation<em>×${room.freeLamps}</em></span></button>` : ""}
       </div>` : ""}
       <div class="card run-q">
-        <span class="rq-k">${room.siege ? courseRun(runCourseOf(run)).bossUp : isElite ? "ÉLITE" : "ÉPREUVE"} · QUESTION ${room.qIndex + 1} / ${room.items.length}${mods.revealSeance ? ` · ${escapeHtml(runCourseOf(run) === "egypte" ? seanceCode(q.seance) : q.seance)}` : ""}${mods.revealType ? ` · ${escapeHtml(q.type)}` : ""}</span>
+        <span class="rq-k">${room.siege ? courseRun(runCourseOf(run)).bossUp : isElite ? "NŒUD" : "ÉCHO"}${mods.revealSeance ? ` · ${escapeHtml(runCourseOf(run) === "egypte" ? seanceCode(q.seance) : q.seance)}` : ""}${mods.revealType ? ` · ${escapeHtml(q.type)}` : ""}</span>
         <h2>${escapeHtml(q.question)}</h2>${questionVisual(q, item.answered)}
         ${room.lampText ? `<div class="feedback-box" style="margin-bottom:10px;"><strong>${COURSE_RUN[runCourseOf(run)] ? COURSE_RUN[runCourseOf(run)].lamp : "Lampe de Pausanias"} :</strong> ${escapeHtml(room.lampText)}</div>` : ""}
         <div class="option-list">${runOptionsHtml(item, "data-ropt")}</div>
@@ -9777,9 +10273,8 @@ function renderRunRoom(main, run, hudHtml) {
             ${whyOthersHtml(q, item)}
           </div>` : ""}
         </div>
-        ${item.answered ? `<button type="button" class="btn btn-primary btn-block" id="run-next-q" style="margin-top:12px;">Suivant →</button>` : ""}
+        ${item.answered ? `<button type="button" class="btn btn-primary btn-block" id="run-next-q" style="margin-top:12px;">${run.finished ? "Voir la fin →" : "Suivant →"}</button>` : ""}
       </div>
-      ${!item.answered ? `<p class="rs-note" aria-hidden="true">bonne réponse = tu frappes ↑</p>` : ""}
     `;
 
     const hBtn = document.getElementById("run-hint-btn");
@@ -9840,19 +10335,21 @@ function renderRunRoom(main, run, hudHtml) {
       if (chosenBtn) chosenBtn.insertAdjacentHTML("beforeend", `<span class="opt-stamp ${right ? "ok" : "ko"}${fx && !runReduced() ? " fx" : ""}" aria-hidden="true">${right ? "TOUCHÉ !" : "RATÉ"}</span>`);
       if (fx && !runReduced()) {
         if (right && chosenBtn) runPaperBurst(chosenBtn, ["#2F6A3D", "#F5DF4D", "#85CED1", "#FAF9F6"]);
-        if (right) runPaperBurst(main.querySelector(".rs-foe > img"), ["#F5DF4D", "#85CED1", "#FAF9F6", "#FFBE98"]);
+        const foe = main.querySelector(".amas.is-foe");
+        if (foe) foe.classList.add(right ? "fx-hit" : "fx-miss"); // touché : l'amas recule et rétrécit ; raté : il se jette en avant
+        if (right) runPaperBurst(foe, ["#F5DF4D", "#85CED1", "#FAF9F6", "#FFBE98"]);
         if (!right) { const qc = main.querySelector(".run-q"); if (qc) qc.classList.add("fx-shake"); }
+        if (right && fx === "hit") runWaveSeg(main, run, room.qIndex); // l'encre se remet en place : le segment de cette question se déchiffre
         runBanner(right ? "TOUCHÉ !" : "RATÉ…", right ? "ok" : "ko", right ? `+${item.gain || 0} savoir` : (item.dmg ? `−${item.dmg} PV` : "paré !"));
       }
     }
     const nBtn = document.getElementById("run-next-q");
     if (nBtn) {
       nBtn.addEventListener("click", () => {
-        if (run.finished) { renderRun(main); return; }
+        if (run.finished) { closeRunPanel(main, () => { runShowEnd = true; renderRun(main); }); return; } // mort en pleine salle : le panneau redescend, puis la fin
         room.qIndex += 1;
         room.lampText = null;
         renderRun(main);
-        const sc = main.querySelector(".run-scene"); if (sc && sc.getBoundingClientRect().top < 0) sc.scrollIntoView({ block: "start", behavior: runReduced() ? "auto" : "smooth" });
       });
       nBtn.focus({ preventScroll: true });
     }
@@ -9865,12 +10362,11 @@ function renderRunRoom(main, run, hudHtml) {
     const ascMult = (appState.settings.ascension || 0) >= 3 ? 1.2 : 1.0;
     const healCost = Math.round(18 * discount * ascMult);
 
-    main.innerHTML = `
-      ${hudHtml}
+    openRunPanel(main).innerHTML = `
       <div class="card card-gold">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
-            <h2 style="margin:0;">🛒 L'Agora & l'Atelier</h2>
+            <h2 style="margin:0;">L'Agora & l'Atelier</h2>
             <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem;">Échange tes Drachmes contre des artefacts, des soins, ou forge tes items avec tes Fragments.</p>
           </div>
           <button type="button" class="btn btn-blue" id="agora-toggle-forge">
@@ -9936,7 +10432,7 @@ function renderRunRoom(main, run, hudHtml) {
         }
       });
     }
-    document.getElementById("agora-leave").addEventListener("click", () => { advanceRunStep(run); renderRun(main); });
+    document.getElementById("agora-leave").addEventListener("click", () => runCloseAndAdvance(main, run));
     return;
   }
 
@@ -9944,10 +10440,8 @@ function renderRunRoom(main, run, hudHtml) {
   if (room.type === "repos") {
     const restHeal = (appState.settings.ascension || 0) >= 5 ? 1 : 2;
     const qb = room.qBonus;
-    main.innerHTML = `
-      ${hudHtml}
+    openRunPanel(main).innerHTML = `
       <div class="card card-blue">
-        ${runPoseImg("assoupie", "run-rest-pose sway", "Ton personnage s'est assoupi")}
         <h2>Halte au sanctuaire — Repos ou Fouille</h2>
         ${room.mode === "choice" ? `
           <p>Choisis l'action de ton équipe :</p>
@@ -9973,6 +10467,7 @@ function renderRunRoom(main, run, hudHtml) {
 
     const rBtn = document.getElementById("repos-rest");
     if (rBtn) rBtn.addEventListener("click", () => {
+      if (room.mode !== "choice") return; // double toucher : un seul repos
       run.hp = Math.min(run.maxHp, run.hp + restHeal);
       room.mode = "done";
       room.resultMsg = `❤️ Repos réparateur : +${restHeal} Endurance récupérée !`;
@@ -9982,6 +10477,7 @@ function renderRunRoom(main, run, hudHtml) {
     });
     const dBtn = document.getElementById("repos-dig");
     if (dBtn) dBtn.addEventListener("click", () => {
+      if (room.mode !== "choice") return;
       room.qBonus = drawRunQuestions(run, 1, false).map(prepareDisplayQuestion)[0];
       if (mods.oracle.repos) eliminateOneWrong(room.qBonus);
       room.mode = "dig";
@@ -10013,7 +10509,7 @@ function renderRunRoom(main, run, hudHtml) {
       renderRun(main);
     }));
     const nBtn = document.getElementById("repos-next");
-    if (nBtn) nBtn.addEventListener("click", () => { advanceRunStep(run); renderRun(main); });
+    if (nBtn) nBtn.addEventListener("click", () => runCloseAndAdvance(main, run));
     return;
   }
 
@@ -10021,10 +10517,9 @@ function renderRunRoom(main, run, hudHtml) {
   if (room.type === "evenement") {
     const it = room.qItem;
     const q = it.q;
-    main.innerHTML = `
-      ${hudHtml}
+    openRunPanel(main).innerHTML = `
       <div class="card card-accent">
-        <span class="badge badge-gold">❓ Événement archéologique</span>
+        <span class="badge badge-gold">Fissure</span>
         <h2 style="margin:8px 0;">${escapeHtml(room.ev.titre)}</h2>
         <p>${escapeHtml(room.ev.texte)}</p>
         <p style="font-weight:700;margin-top:12px;">${escapeHtml(q.question)}</p>${questionVisual(q, room.resolved)}
@@ -10038,7 +10533,7 @@ function renderRunRoom(main, run, hudHtml) {
             ${whyOthersHtml(q, it)}
           </div>` : ""}
         </div>
-        ${room.resolved ? `${missedNotionsHtml(room.roomMissed)}<button type="button" class="btn btn-primary btn-block" id="ev-next" style="margin-top:12px;">Continuer →</button>` : ""}
+        ${room.resolved ? `${missedNotionsHtml(room.roomMissed)}<button type="button" class="btn btn-primary btn-block" id="ev-next" style="margin-top:12px;">${run.finished ? "Voir la fin →" : "Continuer →"}</button>` : ""}
       </div>
     `;
     main.querySelectorAll("[data-ev-opt]").forEach(btn => btn.addEventListener("click", () => {
@@ -10068,9 +10563,8 @@ function renderRunRoom(main, run, hudHtml) {
     }));
     const next = document.getElementById("ev-next");
     if (next) next.addEventListener("click", () => {
-      if (run.finished) { renderRun(main); return; }
-      advanceRunStep(run);
-      renderRun(main);
+      if (run.finished) { closeRunPanel(main, () => { runShowEnd = true; renderRun(main); }); return; } // mort en pleine salle : le panneau redescend, puis la fin
+      runCloseAndAdvance(main, run);
     });
     return;
   }
@@ -10093,7 +10587,7 @@ function renderForgeHtml(run) {
 
   return `
     <div class="card card-blue">
-      <h3>🔨 Atelier de Forge (${run.fragments} Fragment(s) disponibles)</h3>
+      <h3>Atelier de Forge (${run.fragments} Fragment(s) disponibles)</h3>
       <p style="font-size:0.9rem;color:var(--text-muted);">Améliore un artefact (Niv. I → II : 2 Frag. · Niv. II → III : 3 Frag.) ou fusionne deux artefacts d'une même famille (3 Frag.).</p>
 
       ${fusableFamilies.length > 0 ? `
@@ -10204,29 +10698,30 @@ function renderBossRoom(main, run, room, hudHtml) {
       saveState();
     }
     const f = o.fiche;
-    main.innerHTML = `
-      ${hudHtml}
+    openRunPanel(main).innerHTML = `
       <div class="card card-gold">
-        <h2>👑 Gardien vaincu : ${escapeHtml(o.titre)}</h2>
+        <h2>Sceau brisé : ${escapeHtml(o.titre)}</h2>
         <p>+${room.rewardDr} Drachmes · +${room.rewardFrag} Fragments · +150 Savoir${mods.bossHeal ? ` · +${mods.bossHeal} ❤️` : ""}</p>
         ${room.wonItem ? `<div class="card"><strong>🎁 ${room.wonItem.icone} ${escapeHtml(room.wonItem.nom)}</strong><p style="margin:4px 0 0;font-size:0.9rem;">📖 ${escapeHtml(room.wonItem.ficheCours)}</p></div>` : ""}
         ${room.roomErrors > 0 ? `<div class="card" style="margin-top:10px;"><h3 style="font-size:1rem;margin:0 0 6px;">📖 Fiche à revoir — ${escapeHtml(o.titre)} <small>(${escapeHtml(o.source)})</small></h3>
           <ul style="padding-left:18px;font-size:0.9rem;margin:0;">${Object.entries(FICHE_LABELS).map(([kf, lab]) => `<li><strong>${lab} :</strong> ${escapeHtml(f[kf] || "Non précisé dans le cours")}</li>`).join("")}</ul>
           <p style="margin:8px 0 0;font-size:0.9rem;"><strong>Problématique :</strong> ${escapeHtml(o.problematique)}</p></div>` : ""}
-        <button type="button" class="btn btn-primary btn-block" id="boss-continue" style="margin-top:10px;">${run.acte < 3 ? "Passer à l'acte suivant →" : "Terminer l'expédition →"}</button>
+        <button type="button" class="btn btn-primary btn-block" id="boss-continue" style="margin-top:10px;">${run.acte < 3 ? "Tourner la page →" : "Refermer la chronique →"}</button>
       </div>`;
-    document.getElementById("boss-continue").addEventListener("click", () => { advanceRunStep(run); renderRun(main); });
+    document.getElementById("boss-continue").addEventListener("click", () => runCloseAndAdvance(main, run));
+    if (!room.endWaved) { room.endWaved = true; runSegmentStates(room).forEach((v, i) => { if (v === "miss") runWaveSeg(main, run, i); }); }
     return;
   }
 
+  const mark = ok => { room.stepsOk = Array.isArray(room.stepsOk) ? room.stepsOk : []; room.stepsOk[room.step - 1] = ok; }; // v0.5.10 : un segment par étape (spec §7.4), barème inchangé
   const fail = msg => {
     room.roomErrors += 1;
-    room.stepOk = false;
+    room.stepOk = false; mark(false);
     room.stepMsg = "✗ " + applyRunDamage(run, true) + (msg ? " " + msg : "");
     playTone("ko");
   };
   const success = msg => {
-    room.stepOk = true;
+    room.stepOk = true; mark(true); room._fx = "hit";
     run.lastWrong = false;
     run.savoir += 40;
     room.stepMsg = "✓ " + msg;
@@ -10282,16 +10777,20 @@ function renderBossRoom(main, run, room, hudHtml) {
   }
 
   const canHint = !room.answered && room.freeHints > 0 && (room.step === 1 || room.step === 2);
-  main.innerHTML = `
-    ${hudHtml}
+  openRunPanel(main).innerHTML = `
     <div class="card card-accent">
-      <span class="badge badge-red">👑 Boss — étape ${room.step}/4 : ${stepNames[room.step - 1]}</span>
+      <span class="badge badge-red">${stepNames[room.step - 1]}</span>
       <h2 style="margin:8px 0;">${escapeHtml(o.titre)}</h2>
       ${body}
       ${canHint ? `<button type="button" class="btn btn-sm" id="boss-hint">💡 Éliminer une réponse (${room.freeHints})</button>` : ""}
       <div role="status" aria-live="polite">${room.stepMsg ? `<div class="feedback-box ${room.stepOk ? "ok" : "ko"}"><p style="margin:0;font-weight:700;">${escapeHtml(room.stepMsg)}</p></div>` : ""}</div>
-      ${(room.answered && room.step !== 3) || room.gridDone ? `<button type="button" class="btn btn-primary btn-block" id="boss-next" style="margin-top:12px;">${run.finished ? "Voir le bilan" : "Étape suivante →"}</button>` : ""}
+      ${(room.answered && room.step !== 3) || room.gridDone ? `<button type="button" class="btn btn-primary btn-block" id="boss-next" style="margin-top:12px;">${run.finished ? "Voir la fin →" : "Étape suivante →"}</button>` : ""}
     </div>`;
+  const bfx = room._fx; room._fx = null; // bonne étape : son segment se déchiffre, l'amas recule (seulement au rendu qui suit la réponse)
+  if (bfx === "hit" && !runReduced()) {
+    const foe = main.querySelector(".amas.is-foe"); if (foe) foe.classList.add("fx-hit");
+    runWaveSeg(main, run, room.step - 1);
+  }
 
   const hint = document.getElementById("boss-hint");
   if (hint) hint.addEventListener("click", () => {
@@ -10326,6 +10825,7 @@ function renderBossRoom(main, run, room, hudHtml) {
   main.querySelectorAll("[data-boss-grid]").forEach(cb => cb.addEventListener("change", () => { room.grid[cb.getAttribute("data-boss-grid")] = cb.checked; saveState(); }));
   const gd = document.getElementById("boss-grid-done");
   if (gd) gd.addEventListener("click", () => {
+    if (room.gridDone) return; // double toucher : une seule validation
     room.gridDone = true;
     const ratio = BOSS_GRID_IDS.filter(id => room.grid[id]).length / BOSS_GRID_IDS.length;
     if (room.writing.probl.trim().length < 15 || room.writing.plan.trim().length < 15) fail("Copie trop courte : rédige vraiment problématique et plan.");
@@ -10338,7 +10838,7 @@ function renderBossRoom(main, run, room, hudHtml) {
   const nx = document.getElementById("boss-next");
   if (nx) {
     nx.addEventListener("click", () => {
-      if (run.finished) { renderRun(main); return; }
+      if (run.finished) { closeRunPanel(main, () => { runShowEnd = true; renderRun(main); }); return; } // mort en pleine salle : le panneau redescend, puis la fin
       room.step += 1;
       room.answered = false; room.chosen = null; room.stepMsg = ""; room.stepOk = false;
       saveState(); renderRun(main);
@@ -10347,56 +10847,74 @@ function renderBossRoom(main, run, room, hudHtml) {
   }
 }
 
+/* v0.5.10 — fin du run (spec §7.5) : la page montre la courte fin (victoire : la chronique s'ouvre ; défaite : l'encre se referme),
+   déchiffrée en vague, puis le bilan monte dans le panneau ; « Rouvrir le livre » ramène à la page de départ. Direct si animations réduites ou en mode test. */
 function renderRunEndScreen(main, run) {
   const learnedQs = run.learnedQids.map(id => BANK_BY_ID[id]).filter(Boolean);
   const missedQs = run.missedQids.map(id => BANK_BY_ID[id]).filter(Boolean);
-
-  main.innerHTML = `
-    <div class="card card-accent tone-d">
-      ${runPoseImg(run.victory ? "victoire" : "boude", "run-end-pose sway", run.victory ? "Ton personnage fait le V de la victoire" : "Ton personnage boude")}
-      <span class="badge run-end-badge ${run.victory ? "badge-green" : "badge-red"}">${run.victory ? "🏆 Expédition Triomphale" : "💔 Expédition Interrompue"}</span>
-      <h1 style="margin:8px 0 6px;font-size:1.4rem;">${run.victory ? "Tu as maîtrisé les trois époques de l'art grec !" : `Chute à l'Acte ${run.acte} (Étape ${run.etape})`}</h1>
-      <p style="font-size:1.05rem;"><strong>Savoir accumulé :</strong> ${run.savoir} pts · <strong>Artefacts :</strong> ${run.inventaire.length}</p>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h2 style="font-size:1.1rem;color:var(--olive-text);">✅ Ce que tu as appris (${learnedQs.length})</h2>
-        ${learnedQs.length === 0 ? "<p>Aucune notion validée sur ce run.</p>" : `
-          <ul style="padding-left:18px;font-size:0.9rem;">
-            ${learnedQs.slice(0, 8).map(q => `<li><strong>${escapeHtml(SUJET_LABELS[q.sujet] || q.sujet)} :</strong> ${escapeHtml(q.options[0])}</li>`).join("")}
-          </ul>
-        `}
+  const win = !!run.victory, txt = win ? CHRONIQUE.victoire : CHRONIQUE.defaite;
+  const acte = Math.min(3, Math.max(1, run.acte || 1)), where = `Feuillet ${LIVRE_ROMAN[acte]} · § ${run.etape}`;
+  const anim = !AMAS_STILL && motionOK();
+  main.innerHTML = `<div class="livre livre-end${AMAS_STILL ? " livre-still" : ""}">
+    <div class="livre-bar"><b class="livre-pos">${win ? "Fin de la chronique" : escapeHtml(where)}</b></div>
+    <article class="livre-page" aria-label="${win ? "La chronique s'ouvre" : "L'encre se referme"}">
+      <p class="lp lp-done lp-fin">${anim ? `<span class="lp-seg" aria-hidden="true">${escapeHtml(scrambleText(txt, win ? "fin_v" : "fin_d"))}</span><span class="sr-only">${escapeHtml(txt)}</span>` : escapeHtml(txt)}</p>
+    </article>
+  </div>`;
+  const lv = main.querySelector(".livre");
+  const rec = runRecordText(), succ = appState.unlockedAchievements.length;
+  const panel = () => {
+    const p = document.createElement("div");
+    p.id = "run-panel"; p.className = `run-panel rp-end${anim ? " rp-enter" : ""}`;
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "rp-title");
+    p.innerHTML = `<div class="rp-head">
+        <h2 class="rp-title" id="rp-title" tabindex="-1">${win ? "Chronique déchiffrée" : "L'encre se referme"}<small>${win ? "trois feuillets" : escapeHtml(where)}</small></h2>
+        <span class="badge run-end-badge ${win ? "badge-green" : "badge-red"}">${win ? "Victoire" : "Défaite"}</span>
       </div>
-
-      <div class="card">
-        <h2 style="font-size:1.1rem;color:var(--red-text);">🩹 Ce qui résiste (${missedQs.length})</h2>
-        ${missedQs.length === 0 ? "<p>Aucune erreur : parcours sans faute !</p>" : `
-          <ul style="padding-left:18px;font-size:0.9rem;">
+      <div class="rp-body">
+        <p class="rp-sum"><strong>Savoir :</strong> ${run.savoir} pts · <strong>Reliques :</strong> ${run.inventaire.length} · <strong>Succès :</strong> ${succ} / ${SUCCESS_DEFS.length}</p>
+        ${rec ? `<p class="rp-rec">${escapeHtml(rec.replace(/^plus loin : /, "Record : "))}</p>` : ""}
+        <button type="button" class="btn btn-primary btn-block" id="run-reopen" style="margin:4px 0 12px;">Rouvrir le livre</button>
+        <div class="card">
+          <h3 style="font-size:1rem;margin:0 0 6px;color:var(--olive-text);">Ce que tu as appris (${learnedQs.length})</h3>
+          ${learnedQs.length === 0 ? `<p style="margin:0;">Aucune notion validée sur ce run.</p>` : `<ul style="padding-left:18px;font-size:0.9rem;margin:0;">
+            ${learnedQs.slice(0, 8).map(q => `<li><strong>${escapeHtml(SUJET_LABELS[q.sujet] || q.sujet)} :</strong> ${escapeHtml(q.options[0])}</li>`).join("")}
+          </ul>`}
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <h3 style="font-size:1rem;margin:0 0 6px;color:var(--red-text);">Ce qui résiste (${missedQs.length})</h3>
+          ${missedQs.length === 0 ? `<p style="margin:0;">Aucune erreur : parcours sans faute !</p>` : `<ul style="padding-left:18px;font-size:0.9rem;margin:0;">
             ${missedQs.slice(0, 8).map(q => `<li><strong>${escapeHtml(SUJET_LABELS[q.sujet] || q.sujet)} :</strong> ${escapeHtml(q.question)}</li>`).join("")}
           </ul>
-          <button type="button" class="btn btn-primary btn-block tone-ht" id="run-train-missed" style="margin-top:10px;">
-            🎯 Réviser ces ${missedQs.length} notion(s) en Entraînement
-          </button>
-        `}
-      </div>
-    </div>
-
-    <button type="button" class="btn btn-blue btn-block" id="run-close-end">Terminer et revenir à l'accueil du Run</button>
-  `;
-
-  const trainMissed = document.getElementById("run-train-missed");
-  if (trainMissed) trainMissed.addEventListener("click", () => {
-    appState.activeRun = null;
-    saveState();
-    startTrainingSession({ mode: "run_errors", label: "Erreurs du dernier Run", questions: missedQs });
-    navigateTo("entrainement");
-  });
-
-  document.getElementById("run-close-end").addEventListener("click", () => {
-    appState.activeRun = null;
-    saveState();
-    renderRun(main);
+          <button type="button" class="btn btn-block" id="run-train-missed" style="margin-top:10px;">Réviser ces ${missedQs.length} ${plural(missedQs.length, "notion", "notions")} en Entraînement</button>`}
+        </div>
+      </div>`;
+    main.appendChild(p);
+    if (lv) lv.inert = true;
+    document.body.classList.add("rp-open");
+    runSetChromeVars(); runPanelPlace(p);
+    if (anim) { const b = p.querySelector(".run-end-badge"); b.classList.add("stamp-in"); if (win) runPixelBurst(b); }
+    const trainMissed = p.querySelector("#run-train-missed");
+    if (trainMissed) trainMissed.addEventListener("click", () => {
+      appState.activeRun = null;
+      saveState();
+      startTrainingSession({ mode: "run_errors", label: "Erreurs du dernier Run", questions: missedQs });
+      navigateTo("entrainement");
+    });
+    p.querySelector("#run-reopen").addEventListener("click", () => {
+      appState.activeRun = null;
+      saveState();
+      renderRun(main);
+      window.scrollTo(0, 0);
+    });
+    p.querySelector("#rp-title").focus({ preventScroll: true });
+  };
+  if (!anim) { panel(); return; }
+  const seg = main.querySelector(".lp-fin .lp-seg");
+  decryptSeg(seg, txt).then(() => {
+    if (currentView !== "run" || !seg.isConnected) return;
+    seg.removeAttribute("aria-hidden"); const sr = seg.nextElementSibling; if (sr) sr.remove();
+    setTimeout(() => { if (currentView === "run" && seg.isConnected && !document.getElementById("run-panel")) panel(); }, 220); // on lit la fin, puis le bilan monte
   });
 }
 
@@ -10961,18 +11479,16 @@ function runSelfTests() {
       const ok = /body\.in-session \.main-wrap[^}]*max-width:\s*720px/.test(css) && /:not\(\[data-view="progres"\]\):not\(\[data-view="run"\]\) \.grid-2/.test(css);
       return ok || "règles ≥ 900 px absentes";
     });
-    t("P6.16 Carte d'acte : Boss en haut, salles en boutons + aria-label, salle courante focalisable, routes tracées", () => {
+    t("P6.16 Page d'acte (la carte est retirée, spec §7.2) : Sceau en bas, rencontres de l'étape en boutons nommés, les autres inertes", () => {
       startNewRun(null);
       const run = appState.activeRun;
       const div = document.createElement("div");
-      renderRunMap(div, run, "");
-      const nodes = Array.from(div.querySelectorAll(".run-node"));
-      const allA11y = nodes.length > 6 && nodes.every(n => n.tagName === "BUTTON" && n.getAttribute("aria-label"));
-      const ys = nodes.map(n => ({ boss: /boss/.test(n.dataset.pickNode), y: parseFloat(n.style.top) }));
-      const bossTop = Math.min(...ys.map(o => o.y)) === ys.find(o => o.boss).y;
-      const cur = nodes.filter(n => n.getAttribute("tabindex") === "0");
-      const curOk = cur.length === run.map[0].nodes.length && cur.every(n => n.classList.contains("rm-current"));
-      return (allA11y && bossTop && curOk && !!div.querySelector("svg.rmap-roads path")) || [allA11y, bossTop, curOk].map(Number).join("");
+      renderRunPage(div, run);
+      const live = Array.from(div.querySelectorAll(".amas.is-awake")), asleep = Array.from(div.querySelectorAll(".amas.is-asleep"));
+      const allA11y = live.length === run.map[0].nodes.length && live.every(n => n.tagName === "BUTTON" && n.getAttribute("aria-label") && n.closest(".lp-current"));
+      const paras = div.querySelectorAll(".lp"), bossBottom = !!paras[paras.length - 1].querySelector(".amas-boss") && div.querySelectorAll(".amas-boss").length === 1;
+      const curOk = asleep.length > 0 && asleep.every(n => n.tagName !== "BUTTON" && n.getAttribute("aria-hidden") === "true" && !n.hasAttribute("data-pick-node"));
+      return (allA11y && bossBottom && curOk) || [allA11y, bossBottom, curOk].map(Number).join("");
     });
     t("P6.17 Retour visuel : secousse / pulsation (désactivées si mouvement réduit) ; bilan des changements de boîte", () => {
       const css = Array.from(document.styleSheets).flatMap(s => { try { return Array.from(s.cssRules).map(r => r.cssText); } catch (e) { return []; } }).join("\n");
@@ -11124,14 +11640,14 @@ function runSelfTests() {
       navigateTo("accueil");
       return (ok1 && tabs && pills && at) || [ok1, tabs, pills, at].map(String).join("/");
     });
-    t("P8.2 Run : en-tête « Acte I » / « Époque archaïque » / dates ; ressources en icônes SVG, sans émojis", () => {
+    t("P8.2 Run : en-tête « Feuillet I · § 1 » (l'en-tête d'acte et ses dates disparaissent avec la carte, spec §6) ; ressources en icônes SVG, sans émojis", () => {
       const keepRun = appState.activeRun;
       try {
         appState.activeRun = null; startNewRun(); navigateTo("run");
-        const hud = document.querySelector(".run-hud");
+        const hud = document.querySelector(".livre-bar .run-hud");
         const noEmoji = hud && !/\p{Extended_Pictographic}/u.test(hud.textContent) && hud.querySelectorAll("svg.ico").length >= 5;
-        const head = document.querySelector(".act-head");
-        const okHead = head && head.querySelector(".per-kicker").textContent.trim() === "Acte I" && /archaïque/i.test(head.querySelector("h1").textContent) && /700/.test(head.querySelector(".act-dates").textContent);
+        const head = document.querySelector(".livre-bar .livre-pos");
+        const okHead = head && head.textContent.trim() === "Feuillet I · § 1" && !document.querySelector(".act-head");
         return (noEmoji && okHead) || "hud " + noEmoji + ", en-tête " + !!okHead;
       } finally { appState.activeRun = keepRun; navigateTo("accueil"); }
     });
@@ -11162,12 +11678,13 @@ function runSelfTests() {
       const strip = photoStripHtml(added.slice(0, 1)).includes("photo-credit");
       return (missing.length === 0 && okCredit && strip) || "sans photo : " + missing.join(", ") + " / crédits " + okCredit;
     });
-    t("P9.1 Run : aperçu de la carte de l'Acte I visible avant de choisir une relique, sans émoji", () => {
+    t("P9.1 Run : la page du Feuillet I (rencontres de l'étape 1 jusqu'au Sceau) visible avant de choisir une relique, sans émoji (l'aperçu de carte est retiré, spec §7.1)", () => {
       const saved = appState.activeRun, main = document.getElementById("app-main");
-      appState.activeRun = null; renderRun(main);
-      const ok = !!main.querySelector(".run-preview .rmap .run-node") && !/[▶🔒🏛📘]/u.test(main.querySelector(".run-preview").parentElement.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, ""));
-      appState.activeRun = saved;
-      return ok || "aperçu absent ou émoji";
+      appState.activeRun = null; runDraft = null; renderRun(main);
+      const st = main.querySelector(".livre-start");
+      const ok = !!st && main.querySelectorAll(".lp-current .amas").length >= 2 && !!st.querySelector(".lp-seal .amas-boss") && !main.querySelector(".run-preview, .rmap") && !/\p{Extended_Pictographic}/u.test(st.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, ""));
+      appState.activeRun = saved; runDraft = null; document.body.classList.remove("run-start");
+      return ok || "page absente ou émoji";
     });
     t("P9.2 iPhone : en-tête collant (overflow-x:clip, pas hidden) et marge sous la barre d'état ; flamme à 2 tracés", () => {
       const css = Array.from(document.querySelectorAll("style")).map(x => x.textContent).join("");
@@ -11350,15 +11867,16 @@ function runSelfTests() {
       navigateTo("accueil");
       return (perOk && nc === 1 && sumOk && prog === 1) || `cours ${nc}/${perOk} bilan ${sumOk} progrès ${prog}`;
     });
-    t("P12.1 Onglet Run : un Run relu sans migrateState (Set devenus {}) s'affiche quand même, sans planter", () => {
+    t("P12.1 Onglet Run : un Run relu sans migrateState (Set devenus {}) s'affiche quand même, sans planter ; sans salle ouverte, la page du feuillet s'affiche", () => {
       const saved = appState.activeRun, m = document.getElementById("app-main");
       startNewRun(null); enterRunNode({ id: "t12", type: "epreuve" });
       appState.activeRun = JSON.parse(JSON.stringify(appState.activeRun));
-      let err = null;
+      let err = null, page = false;
       try { navigateTo("run"); } catch (e) { err = e.message; }
       const opts = m.querySelectorAll("[data-ropt]").length;
+      try { appState.activeRun.currentRoom = null; appState.activeRun = JSON.parse(JSON.stringify(appState.activeRun)); navigateTo("run"); page = !!m.querySelector(".livre-page .lp-current .amas.is-awake"); } catch (e) { err = e.message; }
       appState.activeRun = saved; navigateTo("accueil");
-      return (!err && opts === 4) || `erreur ${err} · options ${opts}`;
+      return (!err && opts === 4 && page) || `erreur ${err} · options ${opts} · page ${page}`;
     });
     t("P12.2 Révision à l'aveugle : 15 questions, toutes les séances, pas de doublon ; séance et sujet cachés avant la réponse", () => {
       const qs = buildBlindSession(15);
@@ -11579,23 +12097,23 @@ function runSelfTests() {
       closeModal();
       return (secs >= 6 && sws === 4 && theme && ascN && clean && applied) || [secs, sws, theme, ascN, clean, applied].join(" / ");
     });
-    t("P18.11 Run : accueil en billet de métro (pastilles d'actes, trajet, relique en carte holo, record), compostage, record enregistré à la mort", () => {
-      const savedRun = appState.activeRun, savedReach = appState.bestRunReach; appState.activeRun = null; navigateTo("run");
+    t("P18.11 Run : départ sur la page du feuillet (billet, holo et compostage retirés, spec §7.1), relique par défaut « Sans relique » (+15 drachmes), toucher un amas lance le run, record « plus loin : Feuillet II, § 4 » enregistré à la mort", () => {
+      const savedRun = appState.activeRun, savedReach = appState.bestRunReach; appState.activeRun = null; runDraft = null;
       const main = document.getElementById("app-main");
-      const route = (main.querySelector(".xt-route") || {}).textContent || "";
-      const grid = main.querySelectorAll(".xt-circ").length === 2 && !/[()]/.test(route) && /^[A-ZÉ][a-zé]{3}/.test(route) && !!main.querySelector("#xt-holo b").textContent, talons = main.querySelectorAll(".xt-talon[role='radio']").length >= 2;
-      const checked = main.querySelectorAll(".xt-talon[aria-checked='true']").length === 1, rec = !!main.querySelector(".xt-record") && main.querySelector(".xt-record").textContent.trim().length > 5;
-      const noTerre = !/Expédition archéologique|Choisis ta relique/.test(main.textContent);
-      main.querySelector("#xt-go").click(); const started = !!appState.activeRun && appState.activeRun.acte === 1;
-      if (appState.activeRun) { appState.activeRun.acte = 2; appState.activeRun.etape = 4; appState.activeRun.hp = 1; appState.activeRun.lastWrong = false; }
-      appState.bestRunReach = 0; if (appState.activeRun) applyRunDamage(appState.activeRun, false);
-      const reach = appState.bestRunReach === 24;
-      appState.activeRun = null; navigateTo("run"); const recTxt = (main.querySelector(".xt-record") || {}).textContent || "";
-      const recOk = appState.runsWon > 0 || /acte II, salle 4/.test(recTxt);
-      appState.activeRun = savedRun; appState.bestRunReach = savedReach; saveState(); navigateTo("accueil");
-      return (grid && talons && checked && rec && noTerre && started && reach && recOk) || [grid, talons, checked, rec, noTerre, started, reach, recOk].join(" / ");
+      try {
+        appState.bestRunReach = 0; navigateTo("run");
+        const noRec = !main.querySelector(".livre-rec"), bm = (main.querySelector(".livre-bm .bm-name") || {}).textContent === "Sans relique";
+        const noTicket = !main.querySelector("#xt-go, .xt, .xt-talon, #xt-holo") && !/Composter|Expédition/.test(main.textContent);
+        main.querySelector(".lp-current .amas.is-awake").click(); const started = !!appState.activeRun && appState.activeRun.acte === 1 && appState.activeRun.drachmes === 40 && !appState.activeRun.inventaire.length;
+        if (appState.activeRun) { appState.activeRun.acte = 2; appState.activeRun.etape = 4; appState.activeRun.hp = 1; appState.activeRun.lastWrong = false; }
+        if (appState.activeRun) applyRunDamage(appState.activeRun, false);
+        const reach = appState.bestRunReach === 24;
+        appState.activeRun = null; navigateTo("run"); const recTxt = (main.querySelector(".livre-rec") || {}).textContent || "";
+        const recOk = recTxt === "plus loin : Feuillet II, § 4";
+        return (noRec && bm && noTicket && started && reach && recOk) || [noRec, bm, noTicket, started, reach, recOk, recTxt].join(" / ");
+      } finally { appState.activeRun = savedRun; appState.bestRunReach = savedReach; saveState(); navigateTo("accueil"); }
     });
-    t("P18.12 Boutons en dégradés granuleux : G1 principal, G2 révision, G3 Run ; sans contour noir en clair ; grain en ligne", () => {
+    t("P18.12 Boutons en dégradés granuleux : G1 principal, G2 révision, G3 Run (bouton principal de l'onglet, le billet est retiré) ; sans contour noir en clair ; grain en ligne", () => {
       const prevTh = document.documentElement.getAttribute("data-theme"), root = getComputedStyle(document.documentElement);
       const noise = root.getPropertyValue("--gr-noise"), inline = /data:image\/svg\+xml/.test(noise) && !/https?:\/\/(?!www\.w3\.org)/.test(decodeURIComponent(noise));
       document.documentElement.setAttribute("data-theme", "light"); navigateTo("accueil");
@@ -11603,7 +12121,7 @@ function runSelfTests() {
       const g1 = !!rs && /radial-gradient/.test(rs.backgroundImage) && rs.borderTopWidth === "0px" && rs.color === "rgb(20, 38, 42)";
       selectedSeanceId = COURS[0].id; navigateTo("cours"); const rv = document.getElementById("btn-test-seance");
       const g2 = !!rv && /rgb\(227, 246, 246\)/.test(getComputedStyle(rv).backgroundImage);
-      const sv = appState.activeRun; appState.activeRun = null; navigateTo("run"); const go = document.getElementById("xt-go");
+      const sv = appState.activeRun; appState.activeRun = null; navigateTo("run"); const go = document.createElement("button"); go.className = "btn btn-primary"; go.textContent = "Continuer"; document.getElementById("app-main").appendChild(go); // billet retiré (spec §7.1) : un bouton principal de l'onglet Run
       const g3 = !!go && /rgb\(252, 244, 198\)/.test(getComputedStyle(go).backgroundImage);
       document.documentElement.setAttribute("data-theme", "dark"); const dk = !!go && getComputedStyle(go).color === "rgb(255, 255, 255)";
       appState.activeRun = sv; if (prevTh) document.documentElement.setAttribute("data-theme", prevTh); else document.documentElement.removeAttribute("data-theme"); navigateTo("accueil");
@@ -11634,7 +12152,7 @@ function runSelfTests() {
       const sp = document.querySelector(".nav-btn>span:not(.nav-icon)"), hidden = !portrait || (sp && sp.getBoundingClientRect().width <= 1);
       return (rule && names && hidden) || [rule, names, hidden].join(" / ");
     });
-    t("P18.16 Chapka : forme 0–100 (tirelire 14 jours), dort dans le Run, badge en anneau + pioche après le nom, avatar migré", () => {
+    t("P18.16 Chapka : forme 0–100 (tirelire 14 jours), absente de l'onglet Run (son dodo est retiré, spec §2), badge en anneau + pioche après le nom, avatar migré", () => {
       const log = {}; const f0 = chapkaForme(log); for (let i = -3; i <= 0; i++) log[todayKey(i)] = 20;
       const f4 = chapkaForme(log), lazy = {}; lazy[todayKey(-10)] = 30; const fLazy = chapkaForme(lazy);
       const today = {}; today[todayKey(0)] = 0; const noToday = chapkaForme(today) === 0;
@@ -11642,7 +12160,7 @@ function runSelfTests() {
       const mig = migrateState({ avatar: { kind: "xx", bg: 99 } }).avatar, migOk = mig.kind === "chapka" && mig.bg === 0 && migrateState({}).avatar.emoji === "🦉";
       const dort = !/M14292 20499/.test(decodeURIComponent(chapkaDortSrc())) && /M14292 20499/.test(RUN_ART.poses.assoupie);
       const keep = appState.activeRun; appState.activeRun = null; navigateTo("run");
-      const nap = document.querySelector("#chapka-nap .cn-who img"), napOk = !!nap && /Chapka/.test(document.getElementById("chapka-who").getAttribute("aria-label"));
+      const napOk = !document.querySelector("#app-main #chapka-nap, #app-main .chapka-paper") && !/chapka/i.test(document.getElementById("app-main").innerHTML);
       appState.activeRun = keep; navigateTo("progres");
       const ring = document.getElementById("av-open"), nm = document.querySelector(".badge-card .rank-name");
       const badgeOk = !!ring && /--f:\s*\d/.test(ring.getAttribute("style")) && !!ring.querySelector(".av-in img, .av-in .av-emo") && !!nm && nm.lastElementChild && nm.lastElementChild.tagName.toLowerCase() === "svg" && /Chapka/.test(document.querySelector(".badge-card .av-mood").textContent);
@@ -11660,6 +12178,330 @@ function runSelfTests() {
       const hl = getComputedStyle(document.querySelector(".tile strong"), "::before").backgroundImage, hlOk = /gradient/.test(hl);
       appState.activityLog = JSON.parse(keep); navigateTo("progres");
       return (pages && washi && notesOk && dayOk && best && barOk && hlOk) || [pages, washi, notesOk, dayOk, best, barOk, hlOk, notes.join(" | ")].join(" / ");
+    });
+    t("P19.1 Chronique : 3 feuillets × 6 paragraphes + ouvertures + 2 fins ; brouillage déterministe, même longueur, espaces gardés ; segments recollables ; aucun glyphe vide", () => {
+      const F = CHRONIQUE.feuillets, shape = F.length === 3 && F.every(f => f.ouverture && f.paras.length === 6 && f.paras.every(Boolean)) && !!CHRONIQUE.victoire && !!CHRONIQUE.defaite;
+      const all = [...F.flatMap(f => [f.ouverture, ...f.paras]), CHRONIQUE.victoire, CHRONIQUE.defaite];
+      const bad = [];
+      all.forEach((s, k) => {
+        const a = scrambleText(s, "a");
+        if (a !== scrambleText(s, "a") || a === scrambleText(s, "b") || a.length !== s.length) bad.push("brouillage " + k);
+        for (let i = 0; i < s.length; i++) {
+          if ((s[i] === " ") !== (a[i] === " ")) { bad.push("espace " + k + ":" + i); break; }
+          if (/\p{L}/u.test(s[i]) && (a[i] === s[i] || !CHRON_GLYPHS.includes(a[i]))) { bad.push("lettre " + k + ":" + i); break; }
+        }
+      });
+      F.forEach((f, fi) => f.paras.forEach((p, pi) => [3, 4, 5, 6].forEach(n => { const sg = chronSegments(p, n); if (sg.length !== n || sg.join(" ") !== p || sg.some(x => !x)) bad.push(`segments ${fi}.${pi}×${n}`); })));
+      const paraOk = chronPara(1, 1) === F[0].paras[0] && chronPara(3, 6) === F[2].paras[5];
+      const sp = document.createElement("span"); sp.style.cssText = "position:absolute;left:-9999px;top:0;white-space:pre;font:" + getComputedStyle(document.body).font; document.body.appendChild(sp);
+      const w = c => { sp.textContent = c; return sp.getBoundingClientRect().width; };
+      const tofu = w("￿"), empty = [...CHRON_GLYPHS].filter(c => { const x = w(c); return !(x > 0) || Math.abs(x - tofu) < 0.01; });
+      sp.remove();
+      const noEmoji = !/\p{Extended_Pictographic}/u.test(CHRON_GLYPHS), noChapka = !all.some(s => /chapka/i.test(s));
+      return (shape && !bad.length && paraOk && !empty.length && noEmoji && noChapka) || [shape, bad.slice(0, 5).join(","), paraOk, "vides:" + empty.join(""), noEmoji, noChapka].join(" / ");
+    });
+    t("P19.2 Amas : 6 formes, légendes au vocabulaire du livre sans emoji, déterministes ; vivant = bouton nommé, endormi = inerte", () => {
+      const asc0 = appState.settings.ascension, run = { acte: 2, etape: 1, map: generateActMap(2, []) }, bad = [];
+      const nodes = [["a2_s1_n0", "epreuve"], ["a2_s3_n2", "elite"], ["a2_s3_n0", "agora"], ["a2_s5_n1", "repos"], ["a2_s2_n2", "evenement"], ["a2_boss", "boss"]].map(([id, type]) => ({ id, type }));
+      const box = document.createElement("div");
+      try {
+        appState.settings.ascension = 0;
+        nodes.forEach(n => {
+          const a = amasHtml(n, run, "awake"), s = amasHtml(n, run, "asleep"), lg = amasLegend(n, run);
+          box.innerHTML = a; const b = box.firstElementChild, lab = b ? b.getAttribute("aria-label") || "" : "";
+          if (!b || b.tagName !== "BUTTON" || b.getAttribute("type") !== "button" || b.dataset.pickNode !== n.id || !b.classList.contains("amas-" + n.type) || !b.classList.contains("is-awake")) bad.push("vivant " + n.type);
+          if (!lab.startsWith(RUN_LIVRE[n.type]) || !lg.startsWith(RUN_LIVRE[n.type])) bad.push("nom " + n.type);
+          if (!b || !b.querySelector(".amas-body[aria-hidden='true']") || !b.querySelector(".amas-cap") || b.querySelector(".amas-cap").textContent !== lg) bad.push("contenu " + n.type);
+          if (a !== amasHtml(n, run, "awake") || s !== amasHtml(n, run, "asleep")) bad.push("déterminisme " + n.type);
+          box.innerHTML = s; const z = box.firstElementChild;
+          if (/<button|data-pick-node/.test(s) || !z || z.getAttribute("aria-hidden") !== "true" || !z.classList.contains("is-asleep")) bad.push("endormi " + n.type);
+          if (amasHtml(n, run, "gone") !== "") bad.push("disparu " + n.type);
+          if (/\p{Extended_Pictographic}/u.test(lg + lab)) bad.push("emoji " + n.type);
+        });
+        const lines = n => { box.innerHTML = amasHtml(n, run, "awake"); return box.querySelectorAll(".amas-l").length; };
+        if (lines(nodes[0]) !== 3 || lines(nodes[1]) < 5 || lines(nodes[1]) > 6 || lines(nodes[5]) < 6) bad.push("formes " + nodes.map(lines).join(","));
+        box.innerHTML = amasHtml(nodes[4], run, "awake"); if (!box.querySelector(".amas-q")) bad.push("fissure sans ?");
+        const L = nodes.map(n => amasLegend(n, run));
+        if (L[0] !== "Écho · 3 questions" || L[1] !== "Nœud · 5 questions · relique rare" || L[2] !== "Passeur · échanges" || L[3] !== "Halte · repos" || L[4] !== "Fissure · ?" || L[5] !== (PLAYABLE_WORKS.length ? "Sceau · 4 étapes" : "Sceau · 6 questions")) bad.push("légendes " + L.join(" | "));
+        appState.settings.ascension = 4; if (amasLegend(nodes[0], run) !== "Écho · 4 questions") bad.push("ascension");
+        amasTick(document.body); if (amasTimer) bad.push("frémit en ?test=1");
+      } finally { appState.settings.ascension = asc0; }
+      return !bad.length || bad.join(" / ");
+    });
+    t("P19.3 Départ : page de chronique, aucun billet ni accordéon ni Chapka ; ? et marque-page présents ; 2–3 amas vivants ; toucher un amas lance le run sur la carte affichée et entre dans la bonne rencontre", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; runDraft = null; navigateTo("run");
+        const noOld = !m.querySelector("#xt-go, .xt-more, #chapka-nap, .xt, .rmap") && !/chapka/i.test(m.innerHTML);
+        const tools = !!m.querySelector(".livre-help") && !!m.querySelector(".livre-bm");
+        const live = m.querySelectorAll(".lp-current .amas.is-awake").length, liveOk = live >= 2 && live <= 3;
+        const shape = map => JSON.stringify(map.map(st => st.nodes)), draft = runDraft && runDraft.map, memo = draft ? shape(draft) : "";
+        const b = m.querySelector(".lp-current .amas.is-awake"), node = draft && b && draft[0].nodes.find(n => n.id === b.dataset.pickNode);
+        if (!b || !node) return "aucun amas vivant ou carte de départ absente";
+        b.click(); const r = appState.activeRun;
+        const started = !!r && shape(r.map) === memo && r.acte === 1 && r.etape === 1 && !!r.currentRoom && r.currentRoom.type === node.type && r.map[0].chosenNodeId === node.id && runDraft === null;
+        return (noOld && tools && liveOk && started) || [noOld, tools, live, started].join(" / ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.4 Départ sans défilement à 390 × 844", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main"), box = document.createElement("div");
+      try {
+        appState.activeRun = null;
+        const map = generateActMap(1, []); map[0].nodes = ["epreuve", "evenement", "epreuve"].map((type, i) => ({ id: `a1_s1_n${i}`, type }));
+        const longest = runStarters().filter(s => s.id).sort((a, b) => b.nom.length - a.nom.length)[0];
+        runDraft = { map, starterId: longest ? longest.id : null }; navigateTo("run");
+        // vraie page : à 390 px de large, rien ne défile
+        const realOk = innerWidth > 600 || document.documentElement.scrollHeight <= innerHeight + 1;
+        const ch = runChromeHeights(), navH = ch.nav || (parseFloat(getComputedStyle(document.querySelector(".nav-btn")).minHeight) + 1); // sur ordinateur la barre est sur le côté : hauteur de la barre du bas du téléphone
+        const H = 844 - navH - ch.top, src = m.querySelector(".livre-start");
+        if (!src) return "pas de .livre-start";
+        box.style.cssText = `position:fixed;left:-3000px;top:0;width:390px;height:${H}px;overflow:hidden`;
+        const st = src.cloneNode(true); st.style.height = H + "px"; box.appendChild(st); document.body.appendChild(box);
+        st.querySelector(".lp-open").textContent = CHRONIQUE.feuillets.map(f => f.ouverture).sort((a, b) => b.length - a.length)[0];
+        const R = box.getBoundingClientRect(), inside = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.left >= R.left - .5 && r.right <= R.right + .5 && r.top >= R.top - .5 && r.bottom <= R.bottom + .5; };
+        const am = [...st.querySelectorAll(".lp-current .amas")], amOk = am.length === 3 && am.every(inside);
+        const help = inside(st.querySelector(".livre-help")), bm = inside(st.querySelector(".livre-bm")), noScroll = st.scrollHeight <= st.clientHeight + 1;
+        const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join(""); } catch (e) { return ""; } }).join("");
+        const sized = /\.livre-start\s*\{[^}]*height:\s*calc\(100dvh - var\(--nav-h\) - var\(--top-h\)\)[^}]*overflow-y:\s*auto/.test(css);
+        return (realOk && amOk && help && bm && noScroll && sized) || [realOk, amOk, help, bm, noScroll, sized, H].join(" / ");
+      } finally { box.remove(); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.5 Pendant un run : passé déchiffré, étape en cours vivante, suite endormie, Sceau en bas ; brouillage masqué aux lecteurs d'écran", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        r.map[0].chosenNodeId = r.map[0].nodes[0].id; r.map[1].chosenNodeId = r.map[1].nodes[0].id; r.etape = 3;
+        navigateTo("run");
+        const done = [...m.querySelectorAll(".lp-done")], doneOk = done.length === 2 && done.every((p, i) => p.textContent.replace(/\s+/g, " ").trim() === chronPara(1, i + 1)) && m.querySelectorAll(".lp-done .lp-word").length === 2;
+        const cur = m.querySelectorAll(".lp-current .amas.is-awake").length === r.map[2].nodes.length;
+        const nx = [...m.querySelectorAll(".lp-next .amas")], nextOk = nx.length > 0 && nx.every(a => a.classList.contains("is-asleep") && !a.closest("button"));
+        const paras = m.querySelectorAll(".livre-page .lp"), last = paras[paras.length - 1], seal = paras.length === 6 && !!last && !!last.querySelector(".amas-boss");
+        const sealed = [...m.querySelectorAll(".lp-current, .lp-next")].every(p => p.getAttribute("aria-label") === "paragraphe scellé");
+        const glyph = new RegExp("[" + [...CHRON_GLYPHS].filter(c => !"œæ".includes(c)).join("") + "]"), walk = document.createTreeWalker(m.querySelector(".livre"), NodeFilter.SHOW_TEXT);
+        let leak = 0; for (let n = walk.nextNode(); n; n = walk.nextNode()) if (glyph.test(n.nodeValue) && !n.parentElement.closest("[aria-hidden='true']")) leak++;
+        const bar = m.querySelector(".livre-bar"), hud = !!bar && !!bar.querySelector(".run-hud.compact") && /Feuillet I · § 3/.test(bar.textContent);
+        return (doneOk && cur && nextOk && seal && sealed && !leak && hud) || [doneOk, cur, nextOk, seal, sealed, leak, hud].join(" / ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.6 Rencontre dans un panneau : dialogue nommé au vocabulaire du livre, page visible derrière, aucune scène dessinée ni Chapka ; pas de fermeture en plein combat ; Continuer referme et avance", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        const nd = r.map[0].nodes.find(n => n.type === "epreuve") || r.map[0].nodes[0]; nd.type = "epreuve";
+        enterRunNode(nd); navigateTo("run");
+        const p = document.getElementById("run-panel"), lab = p && document.getElementById(p.getAttribute("aria-labelledby") || "-");
+        const dialog = !!p && p.getAttribute("role") === "dialog" && p.getAttribute("aria-modal") === "true" && !!lab && /Écho/.test(lab.textContent) && m.contains(p) && !!p.querySelector(".rp-body [data-ropt]");
+        const page = !!m.querySelector(".livre-page") && !!m.querySelector(".lp-current .amas.is-foe");
+        const noArt = !m.querySelector(".run-scene") && ![...m.querySelectorAll("img")].some(i => /personnage|chapka/i.test(i.alt || "")) && !/chapka/i.test(m.innerHTML);
+        const meter = /lettres restantes/.test(p.textContent) && !!p.querySelector(".rp-letters");
+        const noClose = r.currentRoom.qIndex < r.currentRoom.items.length && ![...p.querySelectorAll("button")].some(b => /fermer|quitter|close|✕/i.test((b.getAttribute("aria-label") || "") + b.textContent + b.id));
+        const trap = p.contains(document.activeElement);
+        const step = r.etape; r.currentRoom.qIndex = r.currentRoom.items.length; renderRun(m);
+        const cont = document.getElementById("room-continue"), inPanel = !!cont && document.getElementById("run-panel").contains(cont);
+        cont.click();
+        const closed = r.etape === step + 1 && !document.getElementById("run-panel") && !r.currentRoom && !!m.querySelector(".lp-current .amas.is-awake");
+        const back = !!document.activeElement && (!!document.activeElement.closest(".lp-current") || document.activeElement.classList.contains("livre-page"));
+        return (dialog && page && noArt && meter && noClose && trap && inPanel && closed && back) || [dialog, page, noArt, meter, noClose, trap, inPanel, closed, back].join(" / ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.7 Déchiffrement : une bonne réponse déchiffre exactement un segment, une mauvaise aucun ; double toucher compté une fois ; fin de salle : ratés en encre pâlie", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        const nd = r.map[0].nodes[0]; nd.type = "epreuve";
+        enterRunNode(nd); const room = r.currentRoom; room.items = room.items.slice(0, 3); navigateTo("run");
+        const clear = () => m.querySelectorAll(".lp-current .lp-seg:not(.is-sealed)").length;
+        const bad = i => { const it = room.items[i]; return it.displayOptions.findIndex((_, k) => k !== it.correctIndex && !(it.eliminated && it.eliminated.has && it.eliminated.has(k))); };
+        const segs = m.querySelectorAll(".lp-current .lp-seg").length === 3 && runSegmentStates(room).join() === "locked,locked,locked", c0 = clear();
+        m.querySelector(`[data-ropt="${room.items[0].correctIndex}"]`).click(); const c1 = clear();
+        m.querySelector("#run-next-q").click();
+        m.querySelector(`[data-ropt="${bad(1)}"]`).click(); const c2 = clear();
+        m.querySelector("#run-next-q").click();
+        const b = m.querySelector(`[data-ropt="${room.items[2].correctIndex}"]`); b.click(); const sv = r.savoir, learned = r.learnedQids.length;
+        b.click(); const b2 = m.querySelector(`[data-ropt="${room.items[2].correctIndex}"]`); if (b2) b2.click();
+        const c3 = clear(), once = r.savoir === sv && r.learnedQids.length === learned;
+        m.querySelector("#run-next-q").click(); // fin de salle : le panneau montre la récompense, la page tout le paragraphe
+        const txt = chronPara(r.acte, r.etape), cur = m.querySelector(".lp-current .lp-txt");
+        const end = clear() === 3 && m.querySelectorAll(".lp-current .lp-seg.is-pale").length === 1 && !!m.querySelector('.lp-current .lp-seg.is-pale[data-seg="1"]') && cur.textContent === txt && runSegmentStates(room).join() === "ok,miss,ok";
+        document.getElementById("room-continue").click();
+        const done = m.querySelector('.lp-done[data-step="1"]'), kept = !!done && done.textContent.replace(/\s+/g, " ").trim() === txt && done.querySelectorAll(".lp-seg.is-pale").length === 1;
+        const noRoom = runSegmentStates({ type: "agora" }).length === 0 && runSegmentStates({ type: "repos" }).length === 0 && runSegmentStates({ type: "evenement" }).length === 0;
+        const boss = runSegmentStates({ type: "boss", step: 3 }).join() === "ok,ok,locked,locked" && runSegmentStates({ type: "boss", step: 3, stepsOk: [true, false, true] }).join() === "ok,miss,ok,locked" && runSegmentStates({ type: "elite", siege: true, items: Array.from({ length: 6 }, () => ({})) }).length === 6;
+        return (segs && c0 === 0 && c1 === 1 && c2 === 1 && c3 === 2 && once && end && kept && noRoom && boss) || ["segs " + segs, c0, c1, c2, c3, "once " + once, "end " + end, "kept " + kept, noRoom, "boss " + boss].join(" / ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.8 Encre pâlie lisible : contraste ≥ 4,5:1 en clair et en sombre", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main"), root = document.documentElement, prev = root.getAttribute("data-theme");
+      const rgb = c => c.match(/[\d.]+/g).map(Number);
+      const lum = a => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(a[0]) + 0.7152 * f(a[1]) + 0.0722 * f(a[2]); };
+      const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const out = [];
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        const nd = r.map[0].nodes[0]; nd.type = "epreuve"; enterRunNode(nd);
+        const room = r.currentRoom; room.items.forEach((it, i) => { it.answered = true; it.chosenIndex = i === 0 ? (it.correctIndex + 1) % it.displayOptions.length : it.correctIndex; });
+        room.qIndex = room.items.length; navigateTo("run");
+        const seg = m.querySelector(".lp-current .lp-seg.is-pale"), page = m.querySelector(".livre-page");
+        if (!seg || !page) return "pas de segment pâli";
+        for (const th of ["light", "dark"]) {
+          root.setAttribute("data-theme", th);
+          let op = 1; for (let e = seg; e && e !== page.parentElement; e = e.parentElement) op *= +getComputedStyle(e).opacity;
+          const c = rgb(getComputedStyle(seg).color), bg = rgb(getComputedStyle(page).backgroundColor), a = (c[3] === undefined ? 1 : c[3]) * op;
+          const mix = c.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a)), k = ratio(mix, bg);
+          if (k < 4.5) out.push(th + " " + k.toFixed(2));
+        }
+        return out.length === 0 || out.join(", ");
+      } finally { if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.9 Ancien run en pleine salle : s'ouvre sur le bon feuillet avec la salle dans le panneau, sans erreur", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main");
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        r.acte = 2; r.etape = 4; r.map = generateActMap(2, r.inventaire);
+        for (let k = 0; k < 3; k++) r.map[k].chosenNodeId = r.map[k].nodes[0].id;
+        const nd = r.map[3].nodes[0]; nd.type = "elite"; enterRunNode(nd);
+        const room = r.currentRoom; room.items.slice(0, 2).forEach(it => { it.answered = true; it.chosenIndex = it.correctIndex; }); room.qIndex = 2;
+        // forme v3 d'avant la mise à jour : sérialisée (Set → {}), sans aucun champ nouveau
+        const raw = JSON.parse(JSON.stringify(r)); raw.v = 3;
+        raw.map.forEach(st => { delete st.segN; delete st.pale; }); ["stepsOk", "endWaved"].forEach(k => delete raw.currentRoom[k]);
+        appState.activeRun = migrateState({ version: 3, activeRun: raw }).activeRun;
+        let err = ""; try { navigateTo("run"); } catch (e) { err = e.message; }
+        const p = document.getElementById("run-panel"), title = document.getElementById("rp-title");
+        const feuillet = /Feuillet II · § 4/.test(m.querySelector(".livre-pos")?.textContent || "") && m.querySelector(".livre-page")?.getAttribute("aria-label") === "Feuillet II";
+        const panel = !!p && !!title && /Nœud/.test(title.textContent) && /question 3 \/ 5/.test(title.textContent) && !!p.querySelector(".rp-body [data-ropt]");
+        const done = m.querySelectorAll(".lp-done").length === 3 && [...m.querySelectorAll(".lp-done")].every((d, i) => d.textContent.replace(/\s+/g, " ").trim() === chronPara(2, i + 1));
+        const segs = m.querySelectorAll(".lp-current .lp-seg").length === 5 && m.querySelectorAll(".lp-current .lp-seg.is-ok").length === 2;
+        return (!err && feuillet && panel && done && segs) || [err, "feuillet " + feuillet, "panneau " + panel, "faits " + done, "segments " + segs].join(" / ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.10 Sceau brisé : feuillet suivant, carte de l'acte suivant ; fin de run : texte de fin + « Rouvrir le livre »", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main"), out = [];
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        r.etape = 6; for (let k = 0; k < 5; k++) r.map[k].chosenNodeId = r.map[k].nodes[0].id;
+        const oldMap = r.map; enterRunNode(r.map[5].nodes[0]); const room = r.currentRoom;
+        if (room.type === "boss") { room.step = 5; room.stepsOk = [true, false, true, true]; } else { room.items.forEach(it => { it.answered = true; it.chosenIndex = it.correctIndex; }); room.qIndex = room.items.length; }
+        navigateTo("run");
+        const cont = document.getElementById("boss-continue") || document.getElementById("room-continue");
+        if (!cont || !/Tourner la page/.test(cont.textContent)) out.push("bouton « Tourner la page » absent");
+        if (cont) cont.click();
+        if (typeof runTurnPage !== "function") out.push("runTurnPage absente");
+        if (r.acte !== 2 || r.etape !== 1 || r.map === oldMap) out.push(`acte ${r.acte} étape ${r.etape}`);
+        if (room.type === "boss" && String(oldMap[5].pale) !== "1") out.push("Sceau : encre pâlie perdue " + oldMap[5].pale);
+        if (!/Feuillet II · § 1/.test(m.querySelector(".livre-pos")?.textContent || "")) out.push("pas de « Feuillet II »");
+        if ((m.querySelector(".lp-open")?.textContent || "") !== CHRONIQUE.feuillets[1].ouverture) out.push("ouverture du feuillet II illisible");
+        const live = [...m.querySelectorAll(".lp-current .amas.is-awake")].map(a => a.dataset.pickNode).join();
+        if (live !== r.map[0].nodes.map(n => n.id).join()) out.push("amas vivants ≠ run.map[0]");
+        if (document.getElementById("run-panel") || document.querySelector(".page-flip")) out.push("panneau ou calque restant");
+        // défaite en pleine salle
+        r.inventaire = []; r.egideUsedRun = 0; const nd = r.map[0].nodes[0]; nd.type = "epreuve"; enterRunNode(nd); r.hp = 1; r.lastWrong = false; navigateTo("run"); // sans relique : rien ne pare le coup
+        const it = r.currentRoom.items[0], bad = it.displayOptions.findIndex((_, k) => k !== it.correctIndex);
+        m.querySelector(`[data-ropt="${bad}"]`).click();
+        if (!r.finished || r.victory) out.push("pas de défaite");
+        m.querySelector("#run-next-q").click();
+        const page = m.querySelector(".livre-page"), reopen = [...m.querySelectorAll("#run-panel button")].find(b => b.textContent.trim() === "Rouvrir le livre");
+        if (!page || page.textContent.replace(/\s+/g, " ").trim() !== CHRONIQUE.defaite) out.push("texte de défaite absent");
+        if (!reopen || !/savoir/i.test(document.getElementById("run-panel")?.textContent || "")) out.push("bilan / « Rouvrir le livre » absents");
+        else { const b = reopen.getBoundingClientRect(), pr = document.getElementById("run-panel").getBoundingClientRect(); if (b.top < pr.top || b.bottom > pr.bottom + 0.5 || b.bottom > innerHeight + 0.5) out.push(`« Rouvrir le livre » sous le pli (${Math.round(b.bottom)} > ${Math.round(Math.min(pr.bottom, innerHeight))})`); }
+        if (/:[^:]*:/.test(document.querySelector("#run-panel .rp-rec")?.textContent || "")) out.push("record : double deux-points");
+        if (reopen) { reopen.click(); if (appState.activeRun || !m.querySelector(".livre-start .lp-current .amas.is-awake") || document.getElementById("run-panel")) out.push("Rouvrir : pas de nouveau départ"); }
+        // victoire
+        startNewRun(null); Object.assign(appState.activeRun, { acte: 3, etape: 6, finished: true, victory: true }); navigateTo("run");
+        if ((m.querySelector(".livre-page")?.textContent || "").replace(/\s+/g, " ").trim() !== CHRONIQUE.victoire) out.push("texte de victoire absent");
+        return out.length === 0 || out.join(" ; ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.11 Mouvement réduit : aucun amas ni segment animé, panneau direct, « −N PV » seul", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main"), mo = motionOK, out = [], prevJ = runJuicePrev;
+      try {
+        motionOK = () => false; document.querySelectorAll(".rj-burst, .run-vignette, .fx-banner").forEach(x => x.remove());
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun; navigateTo("run");
+        const aw = m.querySelector(".amas.is-awake");
+        if (!aw || !aw.classList.contains("amas-still") || getComputedStyle(aw.querySelector(".amas-body")).animationName !== "none") out.push("amas vivant animé");
+        amasTick(m); if (amasTimer) out.push("lettres qui frémissent");
+        const nd = r.map[0].nodes[0]; nd.type = "epreuve"; enterRunNode(nd); r.lastWrong = false; navigateTo("run");
+        const p = document.getElementById("run-panel"), cs = p && getComputedStyle(p);
+        if (!p || p.classList.contains("rp-enter") || cs.animationName !== "none" || cs.transitionDuration.split(",").some(d => parseFloat(d) > 0)) out.push("panneau animé");
+        const it = r.currentRoom.items[0];
+        m.querySelector(`[data-ropt="${it.correctIndex}"]`).click();
+        if (m.querySelector(".is-waving") || m.querySelector(".lp-current .amas.fx-hit:not(.amas-still)")) out.push("segment ou amas animé");
+        m.querySelector("#run-next-q").click();
+        const it2 = r.currentRoom.items[1], bad = it2.displayOptions.findIndex((_, k) => k !== it2.correctIndex), hp = r.hp;
+        m.querySelector(`[data-ropt="${bad}"]`).click();
+        const still = m.querySelector('[data-hud="hp"] .rj-still');
+        if (r.hp < hp && (!still || still.textContent !== `−${hp - r.hp} PV`)) out.push("« −N PV » absent");
+        if (m.querySelector(".rj-float") || document.querySelector(".run-vignette, .fx-banner") || m.querySelector(".livre-page.run-hit")) out.push("effets animés en mouvement réduit");
+        let sync = false; runTurnPage(m, 1, () => { sync = true; }); if (!sync) out.push("page qui tourne non directe");
+        return out.length === 0 || out.join(" ; ");
+      } finally { motionOK = mo; runJuicePrev = prevJ; document.querySelectorAll(".rj-burst, .run-vignette, .fx-banner").forEach(x => x.remove()); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.12 Sceau (rédaction) : l'auto-évaluation ne se valide qu'une fois au double toucher ; changer d'onglet oublie le panneau du Run", () => {
+      const keep = appState.activeRun, out = [];
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        r.etape = 6; for (let k = 0; k < 5; k++) r.map[k].chosenNodeId = r.map[k].nodes[0].id;
+        enterRunNode(r.map[5].nodes[0]); const room = r.currentRoom;
+        if (room.type === "boss") {
+          room.step = 3; room.answered = true; room.writing = { probl: "Comment le sculpteur fixe-t-il un idéal ?", plan: "I. Le canon. II. Le mouvement retenu." };
+          BOSS_GRID_IDS.forEach(id => { room.grid[id] = true; });
+          navigateTo("run");
+          const gd = document.getElementById("boss-grid-done"), sv = r.savoir;
+          if (!gd) out.push("pas de bouton de validation");
+          else { gd.click(); gd.click(); if (r.savoir !== sv + 40 || room.stepsOk.filter(v => v === true).length !== 1) out.push(`validé deux fois (savoir +${r.savoir - sv})`); }
+        }
+        runPanelReturn = true; runPanelKey = "1:6:9"; navigateTo("accueil");
+        if (runPanelReturn || runPanelKey !== null) out.push("navigateTo ne remet pas le panneau à zéro");
+        return out.length === 0 || out.join(" ; ");
+      } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
+    });
+    t("P19.13 Rencontre ouverte : le paragraphe en cours (Sceau compris) au-dessus du panneau ; PV, drachmes, fragments dans son en-tête, « −N PV » visible ; changer d'onglet retire la page qui tourne", () => {
+      const keep = appState.activeRun, m = document.getElementById("app-main"), out = [], mo = motionOK, prevJ = runJuicePrev;
+      const above = lbl => { // au moins la première ligne du paragraphe en cours entre le haut de l'écran et le haut du panneau
+        const cur = m.querySelector(".lp-current"), p = document.getElementById("run-panel");
+        if (!cur || !p) { out.push(lbl + " : pas de paragraphe ou de panneau"); return; }
+        const c = cur.getBoundingClientRect(), pt = p.getBoundingClientRect().top;
+        if (c.top < 0 || c.top + Math.min(24, c.height) > pt + 0.5) out.push(`${lbl} : paragraphe à ${Math.round(c.top)} px, panneau à ${Math.round(pt)} px`);
+      };
+      const inPanel = (el, lbl) => {
+        const p = document.getElementById("run-panel"); if (!el || !p) { out.push(lbl + " absent du panneau"); return; }
+        const a = el.getBoundingClientRect(), b = p.getBoundingClientRect();
+        if (a.top < b.top - 1 || a.bottom > b.bottom + 1 || a.left < b.left - 1 || a.right > b.right + 1 || a.top < 0 || a.bottom > innerHeight) out.push(lbl + " hors du panneau visible");
+      };
+      const hpEl = () => document.querySelector('#run-panel [data-hud="hp"]');
+      const hpOk = (r, lbl) => { const h = hpEl(); if (!h || h.getAttribute("role") !== "img" || h.getAttribute("aria-label") !== `${r.hp} points de vie sur ${r.maxHp}`) out.push(lbl + " : PV du panneau ≠ run"); };
+      const bad = it => it.displayOptions.findIndex((_, k) => k !== it.correctIndex && !(it.eliminated && it.eliminated.has && it.eliminated.has(k)));
+      try {
+        appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
+        r.inventaire = []; r.egideUsedRun = 0; r.hp = r.maxHp = 30; r.lastWrong = false;
+        r.map[0].chosenNodeId = r.map[0].nodes[0].id; r.map[1].chosenNodeId = r.map[1].nodes[0].id; r.etape = 3;
+        const nd = r.map[2].nodes[0]; nd.type = "epreuve"; enterRunNode(nd); navigateTo("run");
+        hpOk(r, "ouverture");
+        const dr = document.querySelector('#run-panel [data-hud="drachmes"]'), fr = document.querySelector('#run-panel [data-hud="fragments"]');
+        if (!dr || dr.getAttribute("aria-label") !== `${r.drachmes} drachmes`) out.push("drachmes absentes de l'en-tête");
+        if (!fr || fr.getAttribute("aria-label") !== `${r.fragments} fragments`) out.push("fragments absents de l'en-tête");
+        inPanel(hpEl(), "PV"); inPanel(dr, "drachmes");
+        m.querySelector(`[data-ropt="${r.currentRoom.items[0].correctIndex}"]`).click();
+        above("§ 3 après une bonne réponse");
+        m.querySelector("#run-next-q").click();
+        let h0 = r.hp; m.querySelector(`[data-ropt="${bad(r.currentRoom.items[1])}"]`).click();
+        if (r.hp >= h0) out.push("la mauvaise réponse ne coûte pas de PV");
+        else { hpOk(r, "après erreur"); inPanel(document.querySelector("#run-panel .rj-float.rj-bad"), "« −N PV » flottant"); }
+        above("§ 3 après une erreur");
+        motionOK = () => false; // mouvement réduit : « −N PV » immobile, lui aussi dans le panneau
+        m.querySelector("#run-next-q").click();
+        h0 = r.hp; m.querySelector(`[data-ropt="${bad(r.currentRoom.items[2])}"]`).click();
+        if (r.hp < h0) { const st = document.querySelector("#run-panel .rj-still"); if (!st || st.textContent !== `−${h0 - r.hp} PV`) out.push("« −N PV » immobile absent du panneau"); else inPanel(st, "« −N PV » immobile"); }
+        motionOK = mo;
+        // le Sceau, dernier paragraphe de la page
+        r.currentRoom = null; r.hp = r.maxHp; r.etape = 6; for (let k = 2; k < 5; k++) r.map[k].chosenNodeId = r.map[k].nodes[0].id;
+        enterRunNode(r.map[5].nodes[0]); navigateTo("run");
+        if (!m.querySelector(".lp-current .lp-seal, .lp-current.lp-seal") && m.querySelector(".lp-current") !== [...m.querySelectorAll(".livre-page .lp")].pop()) out.push("le Sceau n'est pas le paragraphe en cours");
+        above("Sceau"); hpOk(r, "Sceau");
+        // page qui tourne laissée derrière soi
+        const fl = document.createElement("div"); fl.className = "page-flip run-flip"; document.body.appendChild(fl);
+        navigateTo("accueil"); if (fl.isConnected) { fl.remove(); out.push("la page qui tourne reste sur l'autre onglet"); }
+        return out.length === 0 || out.join(" ; ");
+      } finally { motionOK = mo; runJuicePrev = prevJ; document.querySelectorAll(".rj-burst, .run-vignette, .fx-banner, .run-flip").forEach(x => x.remove()); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
@@ -11688,15 +12530,15 @@ function runSelfTests() {
       navigateTo("accueil");
       return (tr && scale && tip && near) || [tr, scale, tip, near].map(String).join("/") + " " + gv.join(",");
     });
-    t("P13.5 Run en papier découpé : 6 cartes intégrées sans routes figées, 7 lieux, 4 poses ; balancement ±3° (coupé si mouvement réduit) ; pose du combat selon la réponse", () => {
+    t("P13.5 Run en papier découpé : 6 cartes, 7 lieux, 4 poses gardés dans le code mais ni carte (page du feuillet, spec §7.2) ni scène ni pose en combat (panneau, spec §7.3) ; balancement ±3° (coupé si mouvement réduit) ; l'amas encaisse, lettres restantes selon la réponse", () => {
       const keep = appState.activeRun, m = document.getElementById("app-main");
       try {
         const art = RUN_MAP_KEYS.every(k => /^<svg/.test(RUN_ART.maps[k]) && !/dasharray/.test(RUN_ART.maps[k])) && Object.keys(RUN_ART.lieux).length === 7 && ["victoire", "assoupie", "attend", "boude"].every(k => /^<svg/.test(RUN_ART.poses[k]));
         appState.activeRun = null; startNewRun(null);
         const r = appState.activeRun, cartesOk = r.cartes.length === 3 && new Set(r.cartes).size === 3;
         navigateTo("run");
-        const map = m.querySelector(".rmap"), hero = m.querySelector(".rmap-hero.sway");
-        const places = [...m.querySelectorAll(".rnode img")].every(i => /^data:image\/svg\+xml/.test(i.src)) && m.querySelectorAll(".rmap-acts li").length === 3 && !!m.querySelector(".rmap-acts li.on[aria-current]");
+        const map = !m.querySelector(".rmap, .rmap-acts") && !!m.querySelector(".livre-page"), hero = !m.querySelector(".rmap-hero");
+        const places = Object.values(RUN_ART.lieux).every(v => /^<svg/.test(v));
         const css = Array.from(document.querySelectorAll("style")).map(x => x.textContent).join("");
         const sway = /@keyframes rn-sway\{from\{transform:rotate\(-3deg\)\}to\{transform:rotate\(3deg\)\}\}/.test(css) && /prefers-reduced-motion: no-preference\)\{\.sway\{/.test(css);
         // combat : on entre dans la première épreuve disponible
@@ -11704,17 +12546,19 @@ function runSelfTests() {
         let pose = true;
         if (nd.type === "epreuve") {
           enterRunNode(nd); navigateTo("run");
-          const idle = !!m.querySelector(".run-scene .rs-hero[alt*='bras croisés']") && !!m.querySelector(".run-q .option-btn");
+          const lt = () => (m.querySelector("#run-panel .rp-letters") || { getAttribute: () => "" }).getAttribute("aria-label");
+          const idle = !m.querySelector(".run-scene, .rs-hero") && !!m.querySelector("#run-panel .run-q .option-btn") && !!m.querySelector(".lp-current .amas.is-foe") && /^100 % de lettres restantes/.test(lt());
           const it = r.currentRoom.items[0];
           m.querySelector(`[data-ropt="${it.correctIndex}"]`).click();
-          const win = !!m.querySelector(".rs-hero[alt*='victoire']") && !!m.querySelector(".rs-hit") && /\d+ % de vie/.test(m.querySelector(".rs-hp").getAttribute("aria-label"));
+          const win = !m.querySelector(".run-scene, .rs-hero") && /^(\d+) % de lettres restantes/.test(lt()) && +lt().match(/^\d+/)[0] < 100;
           pose = idle && win;
         }
         return (art && cartesOk && !!map && !!hero && places && sway && pose) || [art, cartesOk, !!map, !!hero, places, sway, pose].map(String).join("/");
       } finally { appState.activeRun = keep; saveState(); navigateTo("accueil"); }
     });
-    t("P13.6 Gamefeel du combat : bonne réponse = verte + tampon TOUCHÉ + éclats ; mauvaise = rouge + RATÉ + secousse ; effets ≤ 400 ms", () => {
+    t("P13.6 Gamefeel du combat : bonne réponse = verte + tampon TOUCHÉ + éclats, l'amas recule ; mauvaise = rouge + RATÉ + secousse, l'amas frappe et la page tremble ; effets ≤ 400 ms, immobiles en mode test", () => {
       const keep = appState.activeRun, m = document.getElementById("app-main");
+      const still = sel => { const b = m.querySelector(sel + " .amas-body"); return !!b && (!AMAS_STILL || getComputedStyle(b).animationName === "none"); }; // classe posée, mais rien ne bouge en ?test=1
       try {
         appState.activeRun = null; startNewRun(null); const r = appState.activeRun;
         const nd = r.map[0].nodes.find(n => n.type === "epreuve"); if (!nd) return true;
@@ -11722,14 +12566,14 @@ function runSelfTests() {
         const it = r.currentRoom.items[0];
         m.querySelector(`[data-ropt="${it.correctIndex}"]`).click();
         const okBtn = m.querySelector(`[data-ropt="${it.correctIndex}"]`);
-        const hit = !!m.querySelector(".run-scene.is-hit") && (runReduced() || /TOUCHÉ/.test(document.querySelector(".fx-banner.ok")?.textContent || "")) && /TOUCHÉ/.test(okBtn.querySelector(".opt-stamp.ok")?.textContent || "") && getComputedStyle(okBtn).backgroundColor !== getComputedStyle(m.querySelector(".run-q")).backgroundColor && (runReduced() || (!!m.querySelector(".run-scene.fx-hit") && !!document.querySelector(".rj-burst.fx-paper, .run-q")));
+        const hit = !!m.querySelector("#run-panel .run-q") && (runReduced() || /TOUCHÉ/.test(document.querySelector(".fx-banner.ok")?.textContent || "")) && /TOUCHÉ/.test(okBtn.querySelector(".opt-stamp.ok")?.textContent || "") && getComputedStyle(okBtn).backgroundColor !== getComputedStyle(m.querySelector(".run-q")).backgroundColor && (runReduced() || (still(".lp-current .amas.is-foe.fx-hit") && !!document.querySelector(".rj-burst.fx-paper, .run-q")));
         m.querySelector("#run-next-q").click();
         const it2 = r.currentRoom.items[1], bad = it2.displayOptions.findIndex((_, i) => i !== it2.correctIndex && !(it2.eliminated && it2.eliminated.has && it2.eliminated.has(i)));
         m.querySelector(`[data-ropt="${bad}"]`).click();
-        const miss = !!m.querySelector(".run-scene.is-miss") && (runReduced() || /RATÉ/.test(document.querySelector(".fx-banner.ko")?.textContent || "")) && !!m.querySelector(`[data-ropt="${bad}"] .opt-stamp.ko`) && (runReduced() || (!!m.querySelector(".run-scene.fx-miss") && !!m.querySelector(".run-q.fx-shake")));
+        const miss = !!m.querySelector("#run-panel .run-q") && (runReduced() || /RATÉ/.test(document.querySelector(".fx-banner.ko")?.textContent || "")) && !!m.querySelector(`[data-ropt="${bad}"] .opt-stamp.ko`) && (runReduced() || (still(".lp-current .amas.is-foe.fx-miss") && !!m.querySelector(".run-q.fx-shake") && !!m.querySelector(".livre-page.run-hit")));
         const css = Array.from(document.querySelectorAll("style")).map(x => x.textContent).join("");
         const durs = (css.match(/fx-[a-z-]+ (\d+)ms/g) || []).map(x => +x.match(/(\d+)ms/)[1]);
-        const okDur = durs.length >= 10 && durs.every(x => x <= 400);
+        const okDur = durs.length >= 6 && durs.every(x => x <= 400) && /@keyframes amas-hit\{/.test(css) && /@keyframes amas-lunge\{/.test(css) && /:not\(\.amas-still\)\.fx-hit \.amas-body\{animation:amas-hit/.test(css) && /:not\(\.amas-still\)\.fx-miss \.amas-body\{animation:amas-lunge/.test(css);
         return (hit && miss && okDur) || [hit, miss, okDur].map(String).join("/");
       } finally { document.querySelectorAll(".rj-burst, .run-vignette, .fx-banner").forEach(x => x.remove()); appState.activeRun = keep; saveState(); navigateTo("accueil"); }
     });
@@ -11741,23 +12585,21 @@ function runSelfTests() {
       appState.settings.examDate = prev; navigateTo("accueil");
       return bad.length === 0 || "nombres coupés : " + bad.join(", ");
     });
-    t("P11.9 Run plus vivant : dégât (cœur + carte + bord rouge + −N), gains (+N échelonnés), salles qui éclosent, butin, nouvel acte ; tout ≤ 400 ms", () => {
+    t("P11.9 Run plus vivant : dégât (cœur + page qui tremble + amas qui frappe + bord rouge + −N), gains (+N échelonnés) ; tout ≤ 400 ms (panneau des rencontres, spec §7.3)", () => {
       const m = document.getElementById("app-main"), saved = appState.activeRun, prevJ = runJuicePrev;
-      const run = { acte: 1, etape: 2, hp: 5, maxHp: 6, drachmes: 10, fragments: 1, savoir: 0, mult: 1, inventaire: [], finished: false, currentRoom: null, map: generateActMap(1, []) };
-      m.innerHTML = `<div class="run-hud"><span class="hud-stat" data-hud="hp">5/6</span><span class="hud-stat" data-hud="drachmes">10</span><span class="hud-stat" data-hud="fragments">1</span><span class="hud-stat" data-hud="savoir">0</span></div><div class="card act-head"><span class="per-kicker">Acte</span><h1 class="per-title">x</h1></div>${runMapHtml(run, runNodeLabels())}`;
+      const run = { acte: 1, etape: 2, hp: 5, maxHp: 6, drachmes: 10, fragments: 1, savoir: 0, mult: 1, inventaire: [], finished: false, currentRoom: { type: "epreuve" }, map: generateActMap(1, []) };
+      m.innerHTML = `<div class="livre${AMAS_STILL ? " livre-still" : ""}"><div class="livre-bar"><div class="run-hud compact"><span class="hud-stat" data-hud="hp">5/6</span><span class="hud-stat" data-hud="drachmes">10</span><span class="hud-stat" data-hud="fragments">1</span><span class="hud-stat" data-hud="savoir">0</span></div></div><article class="livre-page"><div class="lp lp-current">${amasHtml(run.map[1].nodes[0], run, "foe")}</div></article></div><div id="run-panel" class="run-panel"><div class="rp-body"><div class="card run-q"></div></div></div>`;
       runJuicePrev = null; runJuice(m, run);
-      const nodesIn = m.querySelectorAll(".rn-in.node-in").length > 0;
-      run.hp = 3; run.drachmes = 25; run.savoir = 30; run.acte = 2;
+      run.hp = 3; run.drachmes = 25; run.savoir = 30;
       runJuice(m, run);
-      const hit = m.querySelector('[data-hud="hp"].hit') && /−2/.test(m.querySelector('[data-hud="hp"] .rj-bad').textContent) && m.querySelector(".card.run-hit") && document.querySelector(".run-vignette");
+      const hit = m.querySelector('[data-hud="hp"].hit') && /−2/.test(m.querySelector('[data-hud="hp"] .rj-bad').textContent) && m.querySelector(".livre-page.run-hit") && (!AMAS_STILL || getComputedStyle(m.querySelector(".livre-page")).animationName === "none") && m.querySelector(".amas.is-foe.fx-miss") && !m.querySelector("#run-panel.run-hit, .run-q.run-hit") && document.querySelector(".run-vignette"); // en ?test=1 la classe est posée mais la page ne bouge pas
       const gains = m.querySelectorAll(".rj-gold").length === 2 && m.querySelector('[data-hud="savoir"] .rj-gold').style.getPropertyValue("--d") === "60ms";
-      const act = !!m.querySelector(".act-head.act-new");
       const css = Array.from(document.querySelectorAll("style")).map(s => s.textContent).join("");
-      const durs = (css.match(/rj-[a-z-]+ (\d+)ms/g) || []).map(x => +x.match(/(\d+)ms/)[1]);
-      const okDur = durs.length >= 8 && durs.every(x => x <= 400);
+      const durs = (css.match(/rj-[a-z-]+ (\d+)ms/g) || []).map(x => +x.match(/(\d+)ms/)[1]), amasD = (css.match(/(?:rp|amas)-(?:up|down|jolt|hit|lunge) (\d+)ms/g) || []).map(x => +x.match(/(\d+)ms/)[1]);
+      const okDur = durs.length >= 8 && durs.every(x => x <= 400) && amasD.length === 5 && amasD.every(x => x <= 400);
       document.querySelectorAll(".run-vignette").forEach(x => x.remove());
       appState.activeRun = saved; runJuicePrev = prevJ; navigateTo("accueil");
-      return (nodesIn && hit && gains && act && okDur) || `salles ${nodesIn} dégât ${!!hit} gains ${gains} acte ${act} durées ${okDur}`;
+      return (hit && gains && okDur) || `dégât ${!!hit} gains ${gains} durées ${okDur}`;
     });
     t("P2.21/23 SVG : tholos d'Épidaure = 26 colonnes extérieures, Érechthéion = 6 cariatides", () => {
       const th = SVG_DIAGRAMS.find(d => d.id === "svg_plan_tholos").render();
@@ -11974,7 +12816,7 @@ function runSelfTests() {
         return (okRoom && label && dmg && reward) || [okRoom, label, dmg, reward].map(String).join("/");
       });
     });
-    t("P15.7 Disquette 03 insérée : accueil, classeur, Entraîner et écran de Run adaptés", () => {
+    t("P15.7 Disquette 03 insérée : accueil, classeur, Entraîner et départ du Run adaptés (règles « ? » : Sceau = Pesée du cœur ; marque-page : reliques de l'Égypte)", () => {
       const m = document.getElementById("app-main");
       return withCourse("egypte", () => {
         navigateTo("accueil");
@@ -11983,7 +12825,9 @@ function runSelfTests() {
         navigateTo("cours"); const tabs = m.querySelectorAll('.binder-tab[role="tab"]').length === 7 && m.querySelectorAll(".bs-notion").length > 0;
         navigateTo("entrainement"); const tr = getComputedStyle(document.getElementById("mg-plan")).display === "none";
         appState.activeRun = null; navigateTo("run");
-        const run = /Pesée du cœur/.test(m.textContent) && /Crosse et fléau/.test(m.textContent) && !/Siège/.test(m.textContent);
+        m.querySelector(".livre-help").click(); const rules = document.getElementById("modal-content").textContent; closeModal();
+        m.querySelector(".livre-bm").click(); const relics = document.getElementById("modal-content").textContent; closeModal();
+        const run = /Pesée du cœur/.test(rules) && /Crosse et fléau/.test(relics) && !/Siège/.test(rules + relics + m.textContent);
         navigateTo("accueil");
         return (disk && hid && tabs && tr && run) || [disk, hid, tabs, tr, run].map(String).join("/");
       });
@@ -12038,7 +12882,7 @@ function runSelfTests() {
         && b.seances.length === 1 && b.seances[0].questions[0].e === "Le tympan." && ucStoreSeance(b.seances[0], "grece").code === "CM4" && ucStoreSeance(a.seances[0], "grece").titre === "Les cathédrales";
       return ok || JSON.stringify([a.seances, b.seances, a.warnings, b.warnings]).slice(0, 400);
     });
-    t("P16.3 Matière ajoutée : disquette 04, 3 actes répartis sur le semestre, fiche, lecture et Run « Grand oral » ; disquettes d'origine intactes", () => {
+    t("P16.3 Matière ajoutée : disquette 04, 3 actes répartis sur le semestre, fiche, lecture et Run « Grand oral » (dans les règles « ? » du livre) ; disquettes d'origine intactes", () => {
       const p = ucBuild(ucParseText(ucFixture(3, 11, false))), extra = ucBuild(ucParseText(ucFixture(1, 2, false)));
       const fake = { userCourses: [{ id: "utest", name: "Histoire test", short: "Test", color: UC_COLORS[1], icon: "book" }], userSeances: p.seances.map(s => ucStoreSeance(s, "utest")).concat(extra.seances.map(s => ucStoreSeance(s, "nantes"))) };
       const m = document.getElementById("app-main"), qid = fake.userSeances[0].questions[0].id;
@@ -12054,7 +12898,9 @@ function runSelfTests() {
           coursMode = "lecture"; navigateTo("cours"); coursMode = "classeur";
           const lect = /point clé/.test(m.textContent) && m.querySelector(".postit strong, .postit b") && !m.querySelector(".rd-ticket");
           appState.activeRun = null; navigateTo("run");
-          const run = /Grand oral/.test(m.textContent) && /Tablette de comptes/.test(m.textContent);
+          m.querySelector(".livre-help").click(); const rules = document.getElementById("modal-content").textContent; closeModal();
+          m.querySelector(".livre-bm").click(); const relics = document.getElementById("modal-content").textContent; closeModal();
+          const run = /Grand oral/.test(rules) && /Tablette de comptes/.test(relics);
           return [shape, cours, !!lect, run];
         });
         installUserContent({ userCourses: [], userSeances: [] });
