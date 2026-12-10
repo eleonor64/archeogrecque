@@ -182,6 +182,19 @@ v0.4.90 — palette Pantone et lecteur à gemme (guide DESIGN.md). Fin de la ter
     Écrin des semestres : 6 pierres, une taille chacune (émeraude, poire, brillant, prisme, marquise, trillion) ; les
     disquettes 01-03 sont du S3 ; un semestre sans disquette n'est pas insérable. Gros chiffres : jours avant l'examen
     en haut (ou « fixer la date »), séances au classeur, cartes à revoir, % de maîtrise. Champ semester (défaut s3).
+v0.4.99 — classeur C1 : une seule coulée Aqua → Very Peri → rose → pêche → Illuminating, chaque intercalaire en prend une
+    tranche (tampon et marge de la feuille aussi), avec du grain ; disquettes en dégradé (Grèce Aurore, Nantes Lagune, Égypte
+    Braise) ; trame T1 : grain fin sur dégradé doux à la place du tramage pixel et de la demi-teinte à points ;
+    à chaque arrivée sur l'accueil, la disquette fait « poussoir » (ressort d'un cran, avalée) avec un reflet sur le dégradé ;
+    barre du bas : icônes seules sur téléphone en portrait ; nouvelles icônes I1 (lecteur de disquette pour Accueil, deux cartes
+    pour Entraîner, billet pour Run, carnet de bord pour Stats).
+    (v0.4.97 à v0.4.99 partent ensemble, cache agora-v4.20.)
+v0.4.98 — boutons en dégradés granuleux, une famille par rôle : Aurore (Reprendre, actions principales), Lagune
+    (Réviser, Entraîner, interrupteurs et choix des réglages), Braise (Run). Sombre saturé à texte blanc, clair pastel à texte
+    encre, sans contour noir.
+v0.4.97 — accueil du Run en billet de métro : carton gris, code-barres, date empilée, pastilles I → III, tampon
+    d'ascension ; la relique choisie devient une carte holographique granuleuse collée au billet ; ligne du record (nouveau
+    champ bestRunReach) ; « Composter et partir » (perforation) ; règles et aperçu de la carte repliés.
 v0.4.96 — réglages redessinés : sections (apparence, examen, révision, sons, Run, sauvegarde), interrupteurs carrés
     Aqua, thème et ascension en choix segmentés, textes raccourcis, plus d'emoji ni de « Marbre & Terre cuite ».
 v0.4.95 — correctif classeur : l'intercalaire choisi ne gonfle plus vers la gauche ni par-dessus la feuille (retrait du
@@ -206,7 +219,7 @@ v0.4.91 — mouvement (tableau de timing dans DESIGN.md §9) : blocs qui entrent
     l'agrandit plus (le petit billet de l'onglet Entraîner prenait la hauteur du grand). Classeur : intercalaires aux
     couleurs Pantone (clair / foncé en alternance) et trame de chaque fiche de la couleur de son intercalaire ; marge de la
     couleur de l'intercalaire et anneaux en métal qui passent dans des trous perforés.
-Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (166 tests, dont 1 asynchrone).
+Tests : ouvrir index.html?test=1 → runSelfTests() dans la console (171 tests, dont 1 asynchrone).
 -->
 <html lang="fr">
 <head>
@@ -1356,6 +1369,8 @@ details>summary{list-style-position:inside}
 .nav-btn[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;width:30px;height:4px;margin-left:-15px;background:currentColor}
 .nav-btn .ico{stroke-width:1.9}
 @media (max-width:899px){.nav-btn>span:not(.nav-icon){position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap}.nav-btn{min-height:60px;gap:4px}.nav-btn .ico{width:24px;height:24px}}
+/* v0.4.99 — téléphone en portrait : icônes seules (le nom reste lu par les lecteurs d'écran, masqué visuellement) */
+@media (max-width:899px) and (orientation:portrait){.nav-btn>span:not(.nav-icon){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.nav-btn{min-height:56px;gap:0}.nav-btn .ico{width:26px;height:26px}}
 @media (min-width:900px){.nav-btn[aria-current="page"]{background:var(--bg-subtle);color:var(--terra-text)}.nav-btn[aria-current="page"]::before{top:50%;left:0;width:4px;height:28px;margin:-14px 0 0}.nav-btn{border-radius:var(--radius);font-size:.95rem}}
 /* v4.1 — Accueil « lecteur de disquette » (étape 2) */
 :root{--acryl:rgba(255,255,255,.26);--wall:rgba(255,255,255,.95);--edge:rgba(20,38,42,.16);--block-op:1;--note:#6667AB;--hand:"Bradley Hand","Noteworthy","Segoe Print","Chalkboard SE",cursive}
@@ -1375,8 +1390,14 @@ details>summary{list-style-position:inside}
 .drive-block{position:absolute;left:-16px;top:52px;width:200px;height:112px;background:var(--terracotta) var(--tone-hero) no-repeat right bottom/240px 170px;opacity:var(--block-op)}
 .disk{position:absolute;left:calc(50% - 70px);top:0;width:140px;height:146px;border-radius:3px 13px 3px 3px;background:var(--dk,#6667AB);box-shadow:3px 3px 0 var(--cast);transition:transform 260ms cubic-bezier(.3,1.5,.5,1)}
 .disk.ejecting{transform:translateY(-22px)}
-.disk.inserting{animation:disk-in 320ms cubic-bezier(.3,1.4,.5,1)}
-@keyframes disk-in{from{transform:translateY(-26px)}to{transform:none}}
+/* v0.4.99 — D3 + reflet : la disquette ressort d'un cran puis le lecteur l'avale (poussoir), un reflet balaie le dégradé */
+.disk.inserting{animation:disk-in 380ms cubic-bezier(.3,1.6,.5,1)}
+@keyframes disk-in{0%{transform:none}35%{transform:translateY(-12px)}70%{transform:translateY(4px)}100%{transform:none}}
+.disk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:160% 0;opacity:0}
+.disk.inserting::after{animation:disk-sheen 360ms cubic-bezier(.2,.8,.2,1) 120ms}
+@keyframes disk-sheen{0%{opacity:1;background-position:160% 0}100%{opacity:1;background-position:-60% 0}}
+.disk.inserting.after-splash{animation-delay:calc(var(--splash-ms,620ms) + 120ms)}.disk.inserting.after-splash::after{animation-delay:calc(var(--splash-ms,620ms) + 240ms)} /* au lancement : après l'écran « Allumage » */
+@media (prefers-reduced-motion:reduce){.disk.inserting,.disk.inserting::after{animation:none}}
 .disk-shutter{position:absolute;top:0;left:38px;width:64px;height:32px;background:#C9CDD0;border-radius:0 0 2px 2px}
 .disk-shutter::after{content:"";position:absolute;top:5px;left:41px;width:12px;height:22px;background:var(--dk,#6667AB);border-radius:1px}
 .disk-label{position:absolute;left:10px;right:10px;bottom:9px;height:90px;background:#FAF9F6;border-radius:2px;padding:5px;display:flex;flex-direction:column;gap:3px}
@@ -1972,7 +1993,7 @@ body[data-view="cours"].reading .app-header{position:static}
 @keyframes mv-pop{from{opacity:0;transform:scale(.85)}}
 .leitner>div>i{transform-origin:50% 100%;animation:mv-grow 320ms cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 140ms)}
 .act-bars>span{transform-origin:50% 100%;animation:mv-grow 300ms cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 15ms + 160ms)}
-.mode-grid>*,.mg-list>*,.succ-grid>*,[data-start-run]{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 180ms)}
+.mode-grid>*,.mg-list>*,.succ-grid>*{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 180ms)}
 .tiles>.tile{animation:mv-pop 240ms cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 100ms)}
 /* v0.4.95 : la page qui tourne vit dans un calque à part, rogné au bord droit de la feuille : elle ne déborde jamais
    sur les intercalaires, qui ne bougent pas (pas de z-index ni d'animation sur eux). */
@@ -2018,6 +2039,97 @@ body[data-view="cours"].reading .app-header{position:static}
 .st-btns .btn{justify-content:center;gap:6px;min-height:44px}
 .st-save textarea{width:100%;box-sizing:border-box;font-size:.82rem;resize:vertical}
 .st-danger{display:block;width:100%;margin:22px 0 4px;min-height:46px;background:none;border:1.5px solid var(--border);border-radius:2px;color:var(--red-text,#BB2649);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+/* v0.4.97 — Run : billet d'expédition façon ticket de métro (carton gris, code-barres, pastilles d'actes) + relique en carte holographique granuleuse */
+.xt{position:relative;display:flex;align-items:center;margin:14px 0 4px 6px;max-width:560px}
+.xt-stock{position:relative;flex:1;min-width:0;display:flex;background:#D9D7D2;color:#14262A;border-radius:8px;box-shadow:3px 4px 0 rgba(20,38,42,.28);transform:rotate(-2deg);z-index:1}
+.xt-bars{flex:none;width:40px;border-right:2px dashed #A9A6A0;margin:10px 0;padding:0 9px;background:repeating-linear-gradient(90deg,#14262A 0 2px,transparent 2px 4px,#14262A 4px 5px,transparent 5px 7px,#14262A 7px 10px,transparent 10px 12px) content-box}
+.xt-body{flex:1;min-width:0;padding:12px 12px 12px 12px}
+.xt-title{margin:0;font-family:var(--font-sans);font-size:2.05rem;line-height:1;font-weight:800;letter-spacing:-.055em;color:#14262A}
+.xt-box{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 8px;font-size:.6rem;font-weight:800;letter-spacing:.08em}
+.xt-box span{border:1.2px solid #14262A;border-radius:2px;padding:1px 5px}
+.xt-box .xt-stamp{border-color:#BB2649;color:#BB2649;transform:rotate(-4deg)}
+.xt-line{display:flex;align-items:center;gap:8px}
+.xt-date{margin:0;display:flex;flex-direction:column;font-size:1.05rem;font-weight:900;line-height:.88;letter-spacing:-.03em}
+.xt-dim{color:transparent;-webkit-text-stroke:1px #8C8984}
+.xt-circ{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;letter-spacing:-.04em}
+.xt-c1{background:#85CED1;color:#14262A}.xt-c3{background:#6667AB;color:#F0EEE9}
+.xt-arrow{width:30px;height:30px;flex:none;color:#14262A}
+.xt-hole{position:absolute;right:16px;bottom:12px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 1px 1px 0 rgba(0,0,0,.35);transform:scale(0)}
+.xt-holo{position:relative;flex:none;width:92px;height:128px;margin-left:-14px;border-radius:7px;overflow:hidden;transform:rotate(5deg);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;color:#F0EEE9;box-shadow:3px 4px 0 rgba(0,0,0,.3);--a:#FFBE98;--b:#6667AB}
+.xt-holo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 22%,var(--a),var(--b) 58%,#14262A)}
+.xt-holo::after{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.xt-holo>*{position:relative;z-index:1}
+.xt-holo .ico{width:30px;height:30px;stroke-width:1.3}
+.xt-holo b{font-size:.68rem;font-weight:800;line-height:1.15}
+.xt-holo[data-h="1"]{--a:#F5DF4D;--b:#FFBE98}.xt-holo[data-h="1"] b,.xt-holo[data-h="1"] .ico{color:#14262A}
+.xt-holo[data-h="2"]{--a:#85CED1;--b:#6667AB}
+.xt-holo[data-h="3"]{--a:#FFBE98;--b:#A47864}
+.xt-holo[data-h="4"]{--a:#F5DF4D;--b:#85CED1}.xt-holo[data-h="4"] b,.xt-holo[data-h="4"] .ico{color:#14262A}
+.xt-route{margin:12px 2px 0;font-size:.8rem;font-weight:700;color:var(--text-muted)}
+.xt-kick{margin:16px 2px 8px;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--text-muted)}
+.xt-talons{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;margin:0 -2px;max-width:564px}
+.xt-talons::-webkit-scrollbar{display:none}
+.xt-talon{flex:none;width:132px;min-height:70px;text-align:left;padding:8px 10px;border:1.5px dashed var(--border);border-radius:4px;background:var(--bg);color:var(--text-muted);font:inherit;cursor:pointer;transition:transform 160ms cubic-bezier(.3,1.5,.5,1),border-color 160ms ease-out}
+.xt-chip{display:block;width:22px;height:6px;border-radius:2px;margin-bottom:6px;background:linear-gradient(90deg,#FFBE98,#6667AB)}
+.xt-talon[data-h="1"] .xt-chip{background:linear-gradient(90deg,#F5DF4D,#FFBE98)}.xt-talon[data-h="2"] .xt-chip{background:linear-gradient(90deg,#85CED1,#6667AB)}
+.xt-talon[data-h="3"] .xt-chip{background:linear-gradient(90deg,#FFBE98,#A47864)}.xt-talon[data-h="4"] .xt-chip{background:linear-gradient(90deg,#F5DF4D,#85CED1)}
+.xt-talon b{display:flex;align-items:center;gap:4px;font-size:.82rem;font-weight:800;line-height:1.2}
+.xt-talon b .ico{width:13px;height:13px;flex:none}
+.xt-talon small{display:block;margin-top:3px;font-size:.72rem;line-height:1.25}
+.xt-talon[aria-checked="true"]{border:2px solid var(--text);color:var(--text);background:var(--bg-elevated);transform:translateY(-3px);box-shadow:2px 2px 0 var(--cast)}
+.xt-talon[aria-disabled="true"]{opacity:.6}
+.xt-talon:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.xt-desc{margin:4px 2px 0;min-height:1.3em;font-size:.8rem;color:var(--text-muted)}
+.xt-record{display:flex;align-items:center;gap:6px;margin:12px 2px 10px;font-size:.84rem;font-weight:700;color:var(--text-muted)}
+.xt-record .ico{width:16px;height:16px;flex:none}
+.xt-go{min-height:52px}
+.xt-record,.xt-go,.xt-more,.xt-route{max-width:560px}
+.xt-more{margin-top:10px;border:1.5px solid var(--border);border-radius:2px;padding:0 14px}
+.xt-more summary{min-height:46px;display:flex;align-items:center;font-weight:800;font-size:.88rem;cursor:pointer;list-style:none}
+.xt-more summary::-webkit-details-marker{display:none}
+.xt-more summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform 160ms ease-out}
+.xt-more[open] summary::after{transform:rotate(-135deg)}
+.xt-more[open]{padding-bottom:12px}
+.xt-more .run-preview{border:0;box-shadow:none;padding:0;background:none}
+.punched .xt-hole{transform:scale(1);transition:transform 220ms cubic-bezier(.3,1.6,.5,1)}
+.punched .xt-holo{transform:rotate(9deg) translate(10px,-6px);transition:transform 260ms cubic-bezier(.3,1.5,.5,1) 100ms}
+@media (max-width:380px){.xt-circ{width:40px;height:40px;font-size:1rem}.xt-title{font-size:1.7rem}.xt-holo{width:80px;height:114px}}
+@media (prefers-reduced-motion:no-preference){
+  .xt-stock{animation:xt-in 320ms cubic-bezier(.3,1.3,.5,1) backwards}
+  .xt-holo{animation:xt-holo 300ms cubic-bezier(.3,1.7,.5,1) 240ms backwards}
+  .xt-holo.swap{animation:xt-swap 260ms cubic-bezier(.3,1.7,.5,1)}
+  .xt-circ{animation:xt-pop 220ms cubic-bezier(.3,1.7,.5,1) backwards}.xt-c1{animation-delay:200ms}.xt-c3{animation-delay:300ms}
+  @keyframes xt-in{from{transform:rotate(-10deg) translateY(24px);opacity:0}}
+  @keyframes xt-holo{from{transform:rotate(16deg) translateX(30px);opacity:0}}
+  @keyframes xt-swap{from{transform:rotate(-4deg) translateY(-10px) scale(.92)}}
+  @keyframes xt-pop{from{transform:scale(0)}}
+}
+/* v0.4.98 — boutons en dégradés granuleux, une famille par rôle : G1 Aurore (actions principales), G2 Lagune (révision,
+   interrupteurs), G3 Braise (Run). Sombre : saturé, texte blanc. Clair : pastel, texte encre, sans contour (ombre décalée). Grain en SVG en ligne. */
+:root{--gr-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");--g-fg:#14262A;--g-shadow:none;
+  --g1:radial-gradient(130% 170% at 0% 0%,#FFF0E6 0,#F8D3E4 30%,#D6CEF3 65%,#B9B2EA 100%);
+  --g2:radial-gradient(130% 170% at 0% 100%,#E3F6F6 0,#C6ECED 30%,#D4D1F3 70%,#BEB8EC 100%);
+  --g3:radial-gradient(130% 170% at 100% 0%,#FCF4C6 0,#FFE0CC 35%,#F8CAD6 70%,#DCCBEA 100%)}
+:root[data-theme="dark"]{--g-fg:#fff;--g-shadow:0 1px 2px rgba(0,0,0,.45);
+  --g1:radial-gradient(130% 170% at 0% 0%,#F7B9A0 0,#C97AAE 20%,#6E5FBE 50%,#262058 88%);
+  --g2:radial-gradient(130% 170% at 0% 100%,#8FD3D6 0,#6FB9C4 16%,#7A72CC 52%,#332D78 90%);
+  --g3:radial-gradient(120% 190% at 100% 0%,#F2DB62 0,#F09A78 14%,#C95F86 38%,#5A3F82 78%,#2B1F48 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-fg:#fff;--g-shadow:0 1px 2px rgba(0,0,0,.45);
+  --g1:radial-gradient(130% 170% at 0% 0%,#F7B9A0 0,#C97AAE 20%,#6E5FBE 50%,#262058 88%);
+  --g2:radial-gradient(130% 170% at 0% 100%,#8FD3D6 0,#6FB9C4 16%,#7A72CC 52%,#332D78 90%);
+  --g3:radial-gradient(120% 190% at 100% 0%,#F2DB62 0,#F09A78 14%,#C95F86 38%,#5A3F82 78%,#2B1F48 100%)}}
+html body .btn-primary:not(.ticket),html body .btn.btn-ink.btn-ink{--g:var(--g1);background:var(--gr-noise) 0 0/160px 160px,var(--g);background-blend-mode:overlay,normal;color:var(--g-fg);border:0;text-shadow:var(--g-shadow);box-shadow:2px 2px 0 var(--cast)}
+html body .btn-primary:not(.ticket):hover:not(:disabled),html body .btn.btn-ink.btn-ink:hover:not(:disabled){background:var(--gr-noise) 0 0/160px 160px,var(--g);background-blend-mode:overlay,normal;color:var(--g-fg);filter:saturate(1.15) brightness(1.04)}
+html body .btn.btn-ink .dot{background:var(--g-fg);opacity:.9}
+html body #btn-test-seance.btn-ink,html body[data-view="entrainement"] .btn-primary:not(.ticket){--g:var(--g2)}
+html body[data-view="run"] .btn-primary:not(.ticket),html body .xt-go{--g:var(--g3)}
+.st-sw:checked{background:var(--gr-noise) 0 0/160px 160px,var(--g2);background-blend-mode:overlay,normal}
+.st-sw:checked::after{background:var(--g-fg)}
+.st-seg input:checked+span{background:var(--gr-noise) 0 0/160px 160px,var(--g2);background-blend-mode:overlay,normal;color:var(--g-fg);text-shadow:var(--g-shadow)}
+/* v0.4.99 — classeur C1 (intercalaires, tampon et marge en dégradé granuleux) et disquettes en dégradé */
+.binder-tab,.bs-stamp span{background:var(--gr-noise) 0 0/160px 160px,var(--tab-g,var(--tab,var(--per,#6667AB))) !important;background-blend-mode:overlay,normal}
+.binder-sheet.per-card{border-image:var(--spine-g,linear-gradient(var(--spine,var(--per)),var(--spine,var(--per)))) 1}
+.disk,.disk-pick .mini{background:var(--gr-noise) 0 0/160px 160px,var(--dk-g,var(--dk,#6667AB));background-blend-mode:overlay,normal}
 .bs-stamp span{white-space:nowrap;letter-spacing:-.03em} /* v0.4.91 : « TD04 » ne se coupe plus */
 /* v0.4.91 — classeur : marge de la couleur de l'intercalaire ; anneaux en métal qui passent dans des trous perforés */
 .binder-sheet.per-card{border-left:4px solid var(--spine,var(--per))}
@@ -2065,7 +2177,7 @@ body[data-view="cours"].reading .app-header{position:static}
 <nav class="nav-bar" aria-label="Navigation principale">
   <span class="nav-brand" aria-hidden="true">AGORA</span>
   <button type="button" class="nav-btn" data-tab="accueil">
-    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span>
+    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V4h10v5"/><path d="M7 14h6"/><circle cx="17" cy="15.5" r="1"/></svg></span>
     <span>Accueil</span>
   </button>
   <button type="button" class="nav-btn" data-tab="cours">
@@ -2073,15 +2185,15 @@ body[data-view="cours"].reading .app-header{position:static}
     <span>Cours</span>
   </button>
   <button type="button" class="nav-btn" data-tab="entrainement">
-    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20 20 4M14 4h6v6M4 14l6 6"/></svg></span>
+    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="13" height="16" rx="2" transform="rotate(8 13 11)"/><rect x="4" y="5" width="13" height="16" rx="2"/><path d="M8 11h5M8 15h3"/></svg></span>
     <span>Entraîner</span>
   </button>
   <button type="button" class="nav-btn" data-tab="run">
-    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/></svg></span>
+    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/></svg></span>
     <span>Run</span>
   </button>
   <button type="button" class="nav-btn" data-tab="progres">
-    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+    <span class="nav-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h3M3 12h3M3 17h3"/><path d="M9 16l3-3 2 2 3-5"/></svg></span>
     <span>Stats</span>
   </button>
 </nav>
@@ -4413,6 +4525,7 @@ function defaultState() {
     runsWon: 0,
     runsPlayed: 0,
     bestRunScore: 0,
+    bestRunReach: 0, // v0.4.97 : plus loin atteint dans un run (acte × 10 + salle), pour la ligne du record
     forgeCount: 0,
     unlockedAchievements: [],
     activeRun: null,
@@ -5054,6 +5167,7 @@ function updateHeaderBadges() {
 function navigateTo(view) {
   if (view !== "cours") coursMode = "classeur";
   document.body.classList.remove("reading");
+  if (view === "accueil" && currentView !== "accueil") homeDiskInserted = false; // v0.4.99 : le « clic » de la disquette à chaque arrivée sur l'accueil
   currentView = view;
   document.body.setAttribute("data-view", view);
   setSessionMode(false);
@@ -5292,38 +5406,27 @@ function marbleField(seed) {
     return 0.5 + 0.5 * Math.sin(x * 0.4 + 18 * h(x + 3 * bx, y + 3 * by));
   };
 }
-function ditherTone(w, h, cell, rgba, seed) {
-  const dpr = Math.min(3, window.devicePixelRatio || 1), c = document.createElement("canvas");
-  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-  const x2 = c.getContext("2d"), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], m = marbleField(seed);
-  x2.fillStyle = rgba;
-  const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), s = cell * dpr, px = Math.max(1, s - dpr * 0.6);
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const cx = (i + 0.5) / cols, cy = (j + 0.5) / rows;
-    const fade = Math.max(0, 1 - Math.hypot(1 - cx, cy * 0.85) / 1.05);     // dense au coin haut-droit, s'éteint vers le texte
-    const v = Math.min(1, Math.max(0, (m(i * cell / 50, j * cell / 50) - 0.2) / 0.65));
-    const t = v * Math.pow(fade, 0.8) * 1.6;
-    if (t > (B[(j % 4) * 4 + (i % 4)] + 0.5) / 16) x2.fillRect(i * s, j * s, px, px);
+// v0.4.99 — trame T1 : grain fin sur un dégradé doux (remplace le tramage pixel de Bayer et la demi-teinte à points).
+// Chaque pixel prend l'alpha du dégradé × un tirage aléatoire : la teinte s'estompe en grain, sans motif répété.
+function grainTone(w, h, rgba, seed, fadeAt) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), c = document.createElement("canvas");
+  const W = c.width = Math.round(w * dpr), H = c.height = Math.round(h * dpr);
+  const x2 = c.getContext("2d"), img = x2.createImageData(W, H), d = img.data, r = toneRng(seed), m = marbleField(seed);
+  const col = (rgba.match(/[\d.]+/g) || [0, 0, 0, .4]).map(Number), A = (col[3] == null ? 1 : col[3]) * 255;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const u = x / W, v = y / H, f = fadeAt(u, v);
+    if (f <= 0) continue;
+    const veil = 0.6 + 0.4 * m(u * 4.8, v * 3.4);                           // marbrure très douce, à peine visible
+    const g = r(), a = A * f * veil * (g < 0.5 ? g * 1.3 : 0.65 + (g - 0.5) * 0.9);
+    const k = (y * W + x) * 4; d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = a;
   }
+  x2.putImageData(img, 0, 0);
   return `url("${c.toDataURL("image/png")}")`;
 }
-function halftoneTone(w, h, step, rgba, seed) {
-  const dpr = Math.min(3, window.devicePixelRatio || 1), c = document.createElement("canvas");
-  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-  const x2 = c.getContext("2d"), f = toneNoise(seed), r = toneRng(seed + 3);
-  x2.scale(dpr, dpr); x2.fillStyle = rgba;
-  const k = Math.SQRT1_2;
-  for (let u = -h; u < w + h; u += step) for (let v = -w; v < w + h; v += step) {
-    const x = (u - v) * k, y = (u + v) * k;                                  // trame inclinée à 45°
-    if (x < -step || y < -step || x > w + step || y > h + step) continue;
-    const fade = Math.max(0, (x / w - 0.35) / 0.65);                          // seulement la partie droite du bouton
-    const t = (0.35 + 0.9 * f(x / 22, y / 22)) * fade;
-    const rad = step * 0.56 * Math.sqrt(Math.min(1, t));
-    if (rad < 0.35) continue;
-    x2.beginPath(); x2.ellipse(x + (r() - 0.5) * 0.5, y + (r() - 0.5) * 0.5, rad * (0.85 + r() * 0.3), rad * (0.85 + r() * 0.3), r() * Math.PI, 0, Math.PI * 2); x2.fill();
-  }
-  return `url("${c.toDataURL("image/png")}")`;
-}
+// même signature qu'avant : coin haut-droit dense, s'éteint vers le texte
+function ditherTone(w, h, cell, rgba, seed) { return grainTone(w, h, rgba, seed, (u, v) => Math.pow(Math.max(0, 1 - Math.hypot(1 - u, v * 0.85) / 1.05), 0.9) * 1.25); }
+// talon du billet « Prochaine étape » : seulement la partie droite
+function halftoneTone(w, h, step, rgba, seed) { return grainTone(w, h, rgba, seed, u => Math.max(0, (u - 0.3) / 0.7) * 1.3); }
 const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte foncé reste ≥ 4,5:1
 (function initTone() {
   try {
@@ -5341,7 +5444,7 @@ const TONE_CTA_INK = "rgba(20,38,42,.22)"; // encre sur le talon aqua : le texte
 })();
 const plural = (n, one, many) => (Math.abs(n) > 1 ? many : one); // 0 et 1 au singulier (usage français)
 /* v3.6 — version visible en bas de l'Accueil et de Progrès (vérifier sur le téléphone que la mise à jour est arrivée) */
-const APP_VERSION = "0.4.96", APP_CACHE = "agora-v4.19";
+const APP_VERSION = "0.4.99", APP_CACHE = "agora-v4.20";
 function appVersionHtml() {
   return `<p class="app-version" data-app-version>Agora v${APP_VERSION} <span class="av-cache"></span></p>`;
 }
@@ -5355,6 +5458,9 @@ function fillAppVersion(root) {
 }
 
 /* v4.1 — disquettes : un cours = une disquette (v4.6 : Nantes ; v4.7 : Égypte). */
+// v0.4.99 : disquettes en dégradé granuleux, une famille par cours (Grèce Aurore, Nantes Lagune, Égypte Braise) ; cours ajoutés : leur couleur en dégradé
+const DISK_GRAD = { grece: "linear-gradient(150deg,#F7B9A0,#C97AAE 35%,#6E5FBE 75%,#262058)", nantes: "linear-gradient(150deg,#8FD3D6,#7A72CC 60%,#332D78)", egypte: "linear-gradient(150deg,#F2DB62,#F09A78 35%,#C95F86 70%,#5A3F82)" };
+const diskGrad = k => DISK_GRAD[k.id] || `linear-gradient(150deg,color-mix(in srgb,${k.color} 55%,#fff),${k.color} 50%,color-mix(in srgb,${k.color} 60%,#14262A))`;
 const COURSE_DISKS = [{ id: "grece", code: "01", name: "Grèce antique", short: "Archéo grecque", sub: "de l'Archaïque à l'Hellénistique", color: "#6667AB", icon: "temple" },
   { id: "nantes", code: "02", name: "Nantes à travers le temps", short: "Nantes", sub: "de Condevicnum à la ville des Lumières", color: "#A47864", icon: "castle" },
   { id: "egypte", code: "03", name: "Égypte ancienne", short: "Égypte", sub: "de Nagada à la momie", color: "#D9A520", icon: "pyramid" }];
@@ -5372,7 +5478,7 @@ let gemUid = 0, gemJustSet = false;
 function motionOK() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 // Compte de 0 à la valeur affichée (le texte final est déjà dans le DOM : sans animation, rien ne change).
 // v0.4.93 : rang de chaque élément d'une série (--i) pour les entrées en cascade des onglets Cours, Entraîner, Run, Stats.
-const MV_SERIES = [".leitner>div", ".mode-grid>*", ".mg-list>*", ".binder-tab", ".bs-works>li", ".tiles>.tile", ".act-bars>span", ".succ-grid>*", "[data-start-run]", ".seance-row"];
+const MV_SERIES = [".leitner>div", ".mode-grid>*", ".mg-list>*", ".binder-tab", ".bs-works>li", ".tiles>.tile", ".act-bars>span", ".succ-grid>*", ".xt-talon", ".seance-row"];
 function motionStagger(root) { MV_SERIES.forEach(sel => root.querySelectorAll(sel).forEach((el, i) => el.style.setProperty("--i", Math.min(i, 14)))); }
 function countUp(el, delay) {
   const node = el && el.firstChild; if (!node || node.nodeType !== 3) return;
@@ -5415,7 +5521,7 @@ function openDiskDrawer(eject) {
   const d = document.getElementById("home-disk");
   const show = () => {
     const cur = currentDisk();
-    openModal(`DISQUETTES · ${String(COURSE_DISKS.length).padStart(2, "0")}`, `<div class="disk-grid">${COURSE_DISKS.map(k => `<button type="button" class="disk-pick" data-disk="${k.id}" aria-current="${k.id === cur.id}" aria-label="${escapeHtml(k.name)}${k.id === cur.id ? ", en lecture" : ""}"><span class="mini" style="--dk:${k.color}"><b>${k.code}</b></span><span class="nm">${escapeHtml(k.short)}</span><span class="st">${k.id === cur.id ? "en lecture" : withCourse(k.id, courseMasteryPct) + " %"}</span></button>`).join("")}</div>
+    openModal(`DISQUETTES · ${String(COURSE_DISKS.length).padStart(2, "0")}`, `<div class="disk-grid">${COURSE_DISKS.map(k => `<button type="button" class="disk-pick" data-disk="${k.id}" aria-current="${k.id === cur.id}" aria-label="${escapeHtml(k.name)}${k.id === cur.id ? ", en lecture" : ""}"><span class="mini" style="--dk:${k.color};--dk-g:${diskGrad(k)}"><b>${k.code}</b></span><span class="nm">${escapeHtml(k.short)}</span><span class="st">${k.id === cur.id ? "en lecture" : withCourse(k.id, courseMasteryPct) + " %"}</span></button>`).join("")}</div>
       <button type="button" class="disk-add" id="disk-add">+ Ajouter un cours</button>`, close => {
       document.getElementById("active-modal-backdrop").classList.add("disk-sheet");
       document.getElementById("disk-add").addEventListener("click", () => { close(); ucTarget = "new"; navigateTo("ajout"); });
@@ -5467,7 +5573,7 @@ function renderAccueil(main) {
 
       <section aria-label="Cours dans le lecteur">
         <div class="drive-zone">
-          <div class="disk${homeDiskInserted ? "" : " inserting"}" id="home-disk" style="--dk:${disk.color}" aria-hidden="true">
+          <div class="disk${homeDiskInserted ? "" : " inserting"}${!homeDiskInserted && document.getElementById("splash") ? " after-splash" : ""}" id="home-disk" style="--dk:${disk.color};--dk-g:${diskGrad(disk)}" aria-hidden="true">
             <i class="disk-shutter"></i>
             <div class="disk-label"><div class="disk-cover">${svgIcon(disk.icon || "temple")}</div><span class="disk-name">${disk.code} · ${escapeHtml(disk.short.toUpperCase())}</span></div>
           </div>
@@ -5658,9 +5764,12 @@ function quizVocab(key) {
   navigateTo("entrainement");
 }
 /* v4.4 — couleur propre à chaque intercalaire (maquette du classeur) */
-// v0.4.91 : intercalaires aux couleurs Pantone, clair / foncé en alternance pour que deux voisins se distinguent
-const SEANCE_TAB_COLORS = ["#85CED1", "#6667AB", "#F5DF4D", "#1F6F75", "#FFBE98", "#0F4C81", "#C9B8E6", "#8E6352"];
-const SEANCE_TAB_LIGHT = ["#85CED1", "#F5DF4D", "#FFBE98", "#C9B8E6"];
+// v0.4.99 : palette C1, une seule coulée Aqua → Very Peri → rose → pêche → Illuminating ; chaque intercalaire en prend une tranche
+// (dégradé de STOPS[i] à STOPS[i+1]) ; SEANCE_TAB_COLORS = teinte du milieu, celle qui sert au contraste du numéro (≥ 4,5:1)
+const SEANCE_TAB_STOPS = ["#C6ECED", "#85CED1", "#6F68C4", "#55569C", "#7A4C98", "#B0517E", "#E9907E", "#FFCB9E", "#F5DF4D"];
+const SEANCE_TAB_COLORS = ["#A5DDDF", "#7A9BCA", "#625FB0", "#67519A", "#954E8B", "#CC707E", "#F4AD8E", "#FAD575"];
+const SEANCE_TAB_LIGHT = ["#A5DDDF", "#7A9BCA", "#CC707E", "#F4AD8E", "#FAD575"];
+const seanceTabGrad = (i, deg = 135) => { const k = i % SEANCE_TAB_COLORS.length; return `linear-gradient(${deg}deg,${SEANCE_TAB_STOPS[k]},${SEANCE_TAB_STOPS[k + 1]})`; };
 const seanceToneCache = {};
 // Trame de la fiche = même couleur que son intercalaire (plus dense pour les teintes claires, sinon elle disparaît sur le papier)
 function seanceTone(id) {
@@ -5671,7 +5780,7 @@ function seanceTone(id) {
     return (seanceToneCache[c] = ditherTone(240, 170, 2, `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`, 30 + i * 7));
   } catch (e) { return "none"; }
 }
-function seanceTabStyle(id) { const i = Math.max(0, COURS.findIndex(c => c.id === id)), c = SEANCE_TAB_COLORS[i % SEANCE_TAB_COLORS.length]; return `--tab:${c};--tab-fg:${SEANCE_TAB_LIGHT.includes(c) ? "#14262A" : "#FAF9F6"}`; }
+function seanceTabStyle(id) { const i = Math.max(0, COURS.findIndex(c => c.id === id)), c = SEANCE_TAB_COLORS[i % SEANCE_TAB_COLORS.length]; return `--tab:${c};--tab-g:${seanceTabGrad(i)};--tab-fg:${SEANCE_TAB_LIGHT.includes(c) ? "#14262A" : "#FAF9F6"}`; }
 function renderCours(main) {
   const fiche = COURS.find(c => c.id === selectedSeanceId) || COURS[0];
   document.body.classList.toggle("reading", coursMode === "lecture");
@@ -5697,7 +5806,7 @@ function renderCours(main) {
       <ul class="cr-results" id="cr-results" aria-live="polite"></ul>
 
       <section class="binder" aria-label="Classeur des séances">
-        <div class="binder-sheet per-card per per-${per} tone-d" style="--spine:${SEANCE_TAB_COLORS[Math.max(0, COURS.findIndex(c => c.id === fiche.id)) % SEANCE_TAB_COLORS.length]};--tone-d:${seanceTone(fiche.id).replace(/"/g, "&quot;")}" role="tabpanel" aria-label="${escapeHtml(fiche.code)}">
+        <div class="binder-sheet per-card per per-${per} tone-d" style="--spine:${SEANCE_TAB_COLORS[Math.max(0, COURS.findIndex(c => c.id === fiche.id)) % SEANCE_TAB_COLORS.length]};--spine-g:${seanceTabGrad(Math.max(0, COURS.findIndex(c => c.id === fiche.id)), 180)};--tone-d:${seanceTone(fiche.id).replace(/"/g, "&quot;")}" role="tabpanel" aria-label="${escapeHtml(fiche.code)}">
           <div class="rings" aria-hidden="true">${"<i></i>".repeat(7)}</div>
           <div class="bs-top">
             <div class="bs-stamp per-${per}" aria-hidden="true"><span style="${seanceTabStyle(fiche.id)}">${escapeHtml(seanceCode(fiche.id).replace(/-.*/, ""))}<small>SÉANCE</small></span></div>
@@ -8950,57 +9059,78 @@ function renderRun(main) {
       { id: "it_stylet_phidias", nom: "Stylet de Phidias", unlockXp: 2000, desc: "1 indice 50/50 gratuit par salle." }
     ];
 
+    // v0.4.97 — accueil du Run en billet d'expédition (direction R1c + record) : un seul objet, le billet, avec talon détachable pour la relique
+    const actShort = n => { const m = ((ACT_META[n] || {}).nom || "").replace(/\(.*?\)/g, "").split(/\s[—–-]\s/).pop().replace(/^\s*(Époque|Epoque)\s+/i, "").trim(); return m ? m.charAt(0).toUpperCase() + m.slice(1) : "Acte " + n; };
+    const bossWord = cr ? cr.boss : "boss", bossPl = cr ? (cr.boss === "Siège" ? "sièges" : cr.boss.toLowerCase()) : "boss";
+    const reach = appState.bestRunReach || 0, romans = ["", "I", "II", "III"];
+    const recordTxt = appState.runsWon ? `Record : expédition bouclée · ${appState.runsWon} ${plural(appState.runsWon, "victoire", "victoires")} · meilleur Savoir ${appState.bestRunScore}`
+      : reach ? `Record : acte ${romans[Math.floor(reach / 10)] || Math.floor(reach / 10)}, salle ${reach % 10}`
+      : appState.runsPlayed ? `${appState.runsPlayed} ${plural(appState.runsPlayed, "départ", "départs")}, pas encore de record enregistré` : "Premier départ : le record t'attend";
+    const firstOpen = starters.findIndex(st => appState.xp >= st.unlockXp);
+    const asc = appState.settings.ascension || 0;
     main.innerHTML = `
-      <div class="card card-accent tone-d">
-        <span class="badge badge-terracotta">Mode roguelite · 3 actes · bonus de motivation</span>
-        <h1 style="margin:8px 0 6px;font-size:1.4rem;">L'Expédition archéologique</h1>
-        <p style="margin:0;color:var(--text-muted);">${cr ? cr.intro : `Chaque acte puise dans les questions de sa période réelle (archaïque → classique → hellénistique). Chaque Boss est un mini-commentaire d'œuvre. Pour préparer l'épreuve, l'Atelier commentaire reste prioritaire.`}</p>
-      </div>
-
-
-      <div class="grid-2">
-        <div class="card">
-          <h2 style="font-size:1.12rem;">Choisis ta relique de départ</h2>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-            ${starters.map(st => {
-              const unlocked = appState.xp >= st.unlockXp;
-              return `<button type="button" class="btn btn-block" style="justify-content:space-between;text-align:left;" data-start-run="${st.id || ""}" ${!unlocked ? "disabled" : ""}>
-                <span><strong>${escapeHtml(st.nom)}</strong><br>
-                  <small style="color:var(--text-muted);">${unlocked ? escapeHtml(st.desc) : `Débloqué à ${st.unlockXp} XP de fouilleur`}</small></span>
-                <span class="relic-ico" aria-hidden="true">${svgIcon(unlocked ? "play" : "lock")}</span>
-              </button>`;
-            }).join("")}
+      <div class="xt" id="xt">
+        <div class="xt-stock">
+          <span class="xt-bars" aria-hidden="true"></span>
+          <div class="xt-body">
+            <h1 class="xt-title">Expédition</h1>
+            <p class="xt-box"><span>VALABLE 3 ACTES</span><span>N° ${String(appState.runsPlayed + 1).padStart(2, "0")}</span><span class="xt-stamp" title="${escapeHtml(ASCENSION_DESC[asc] || "")}">ASC ${asc}</span></p>
+            <div class="xt-line">
+              <p class="xt-date" aria-label="Date du billet">${(() => { const d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear() % 100].map((n, k) => `<span${k === 2 ? ' class="xt-dim"' : ""}>${String(n).padStart(2, "0")}</span>`).join(""); })()}</p>
+              <span class="xt-circ xt-c1" title="${escapeHtml(actShort(1))}">I</span>
+              <svg class="xt-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>
+              <span class="xt-circ xt-c3" title="${escapeHtml(actShort(3))}">III</span>
+            </div>
           </div>
+          <span class="xt-hole" aria-hidden="true"></span>
         </div>
-
-        <div class="card card-blue">
-          <h2 style="font-size:1.12rem;">Règles & pédagogie du run</h2>
-          <ul style="padding-left:20px;margin:8px 0;">
+        <div class="xt-holo" id="xt-holo" aria-hidden="true"><span class="xt-holo-ico"></span><b></b></div>
+      </div>
+      <p class="xt-route">${escapeHtml(actShort(1))} → ${escapeHtml(actShort(3))} · 18 salles · 3 ${escapeHtml(bossPl)} · ${computeMaxHp([])} endurance</p>
+      <p class="xt-kick">RELIQUE DE DÉPART</p>
+      <div class="xt-talons" role="radiogroup" aria-label="Relique de départ">
+        ${starters.map((st, n) => {
+          const unlocked = appState.xp >= st.unlockXp;
+          return `<button type="button" class="xt-talon" role="radio" aria-checked="${n === firstOpen}" data-relic="${st.id || ""}" data-h="${n % 5}" ${!unlocked ? 'aria-disabled="true"' : ""}>
+            <i class="xt-chip" aria-hidden="true"></i>
+            <b>${unlocked ? "" : svgIcon("lock")}${escapeHtml(st.nom.replace(/\s*\(.*\)$/, ""))}</b>
+            <small>${unlocked ? escapeHtml(st.id ? st.desc : "+15 drachmes au départ.") : `À ${st.unlockXp} XP`}</small>
+          </button>`;
+        }).join("")}
+      </div>
+      <p class="xt-desc" id="xt-desc" aria-live="polite"></p>
+      <p class="xt-record">${svgIcon("history")}${escapeHtml(recordTxt)}</p>
+      <button type="button" class="btn btn-primary btn-block xt-go" id="xt-go">Composter et partir</button>
+      <details class="xt-more"><summary>Règles du run</summary>
+        <p style="margin:8px 0 0;color:var(--text-muted);">${cr ? cr.intro : `Chaque acte puise dans les questions de sa période réelle (archaïque → classique → hellénistique). Chaque Boss est un mini-commentaire d'œuvre. Pour préparer l'épreuve, l'Atelier commentaire reste prioritaire.`}</p>
+        <ul style="padding-left:20px;margin:8px 0;">
             <li><strong>Tirage adaptatif :</strong> priorité aux cartes Leitner 1-2 et jamais vues, dans la période de l'acte.</li>
             <li><strong>Endurance exigeante :</strong> 6 points ; une erreur coûte 1, une erreur au Boss 2, et chaque erreur d'affilée +1. Le Repos rend 2 points, chaque nouvel acte 2.</li>
             <li><strong>Réinjection des erreurs :</strong> une question ratée revient au plus tôt 3 salles plus tard ; ses fiches s'affichent en fin de salle.</li>
             <li>${cr ? cr.bossRule : "<strong>Boss :</strong> fiche, comparaison, problématique + plan rédigés avec grille d'auto-évaluation, puis erreur à repérer."}</li>
             <li><strong>Atelier & fusions :</strong> améliore tes items (Niv. I → III) ou fusionne deux items d'une même famille.</li>
           </ul>
-          <p style="margin:8px 0 0;"><span class="badge badge-gold">${escapeHtml(ASCENSION_DESC[appState.settings.ascension || 0])}</span></p>
-        </div>
-      </div>
-
-      <div class="card run-preview">
-        <div class="act-top"><span class="per-kicker">Aperçu · Acte I</span><span class="badge">6 étapes</span></div>
+      </details>
+      <details class="xt-more"><summary>Aperçu de la carte · acte I</summary>
+        <div class="run-preview">
         <p style="margin:6px 0 12px;color:var(--text-muted);font-size:.9rem;">À chaque étape, tu choisis ta salle en montant vers ${PLAYABLE_WORKS.length ? "le Boss" : courseRun().boss === "Siège" ? "le Siège" : "la " + courseRun().boss} : musée, bibliothèque, théâtre, marché, forêt, lac, et le temple tout en haut.</p>
         <div aria-hidden="true" inert>${runMapHtml({ acte: 1, etape: 0, cartes: RUN_MAP_KEYS.slice(0, 3), map: generateActMap(1, []) }, runNodeLabels(), { preview: true })}</div>
-      </div>
+        </div>
+      </details>
     `;
-
-    main.querySelectorAll("[data-start-run]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-start-run") || null;
-        startNewRun(id);
-        if (!id && appState.activeRun) appState.activeRun.drachmes += 15;
-        saveState();
-        renderRun(main);
-      });
+    const talons = [...main.querySelectorAll(".xt-talon")], desc = main.querySelector("#xt-desc");
+    const XT_ICO = ["laurel", "scroll", "lamp", "temple", "star"], holo = main.querySelector("#xt-holo");
+    const setHolo = b => { const n = talons.indexOf(b), st = starters[n]; if (!st) return; holo.dataset.h = String(n % 5); holo.querySelector(".xt-holo-ico").innerHTML = svgIcon(XT_ICO[n % 5]); holo.querySelector("b").textContent = st.nom.replace(/\s*\(.*\)$/, ""); holo.classList.remove("swap"); void holo.offsetWidth; holo.classList.add("swap"); };
+    const pick = b => { setHolo(b); talons.forEach(t => t.setAttribute("aria-checked", String(t === b))); const st = starters[talons.indexOf(b)]; desc.textContent = st ? (appState.xp >= st.unlockXp ? st.desc : `${st.nom.replace(/\s*\(.*\)$/, "")} : débloquée à ${st.unlockXp} XP de fouilleur (tu en as ${appState.xp}).`) : ""; };
+    talons.forEach(b => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") === "true") { desc.textContent = `Débloquée à ${starters[talons.indexOf(b)].unlockXp} XP de fouilleur (tu en as ${appState.xp}).`; return; } pick(b); }));
+    if (talons[firstOpen]) pick(talons[firstOpen]);
+    main.querySelector("#xt-go").addEventListener("click", () => {
+      const sel = talons.find(t => t.getAttribute("aria-checked") === "true");
+      const id = sel ? (sel.getAttribute("data-relic") || null) : null;
+      const go = () => { startNewRun(id); if (!id && appState.activeRun) appState.activeRun.drachmes += 15; saveState(); renderRun(main); };
+      // compostage : perforation sur le billet + talon qui se détache, puis la carte de l'acte (360 ms au total)
+      if (motionOK() && !/[?&]test=1\b/.test(location.search)) { main.querySelector("#xt").classList.add("punched"); main.querySelector("#xt-go").disabled = true; setTimeout(go, 360); }
+      else go();
     });
     return;
   }
@@ -9344,6 +9474,7 @@ function applyRunDamage(run, isBoss = false) {
   if (run.hp === 0) {
     run.finished = true;
     run.victory = false;
+    appState.bestRunReach = Math.max(appState.bestRunReach || 0, run.acte * 10 + run.etape);
     appState.xp += Math.round(run.savoir * 0.25 * mods.xpMult);
     saveState();
   }
@@ -9371,6 +9502,7 @@ function advanceRunStep(run) {
     run.finished = true;
     run.victory = true;
     appState.runsWon += 1;
+    appState.bestRunReach = 36;
     if (run.savoir > appState.bestRunScore) appState.bestRunScore = run.savoir;
     appState.xp += Math.round((150 + run.savoir * 0.4) * mods.xpMult);
     checkAchievements();
@@ -10717,11 +10849,12 @@ function runSelfTests() {
       const raw = (src.match(/[;"\s{]color:\s*var\(--(terracotta|egyptian-blue|cinnabar|olive)\)/g) || []).length;
       return (bad.length === 0 && raw === 0) || (bad.join(", ") + " · couleurs brutes : " + raw);
     });
-    t("P6.20 UI mobile : nav icône + libellé court, « Réviser » sur une ligne, frise pleine largeur et défilante", () => {
+    t("P6.20 UI mobile : nav icône seule en portrait (libellé court ailleurs), « Réviser » sur une ligne, frise pleine largeur et défilante", () => {
       const lab = document.querySelector('.nav-btn[data-tab="cours"] > span:not(.nav-icon)');
       const narrow = window.innerWidth < 900;
       trainingSession = null; navigateTo("accueil");
-      const navOk = lab && lab.textContent.trim() === "Cours" && lab.getBoundingClientRect().width > 1 && (!narrow || lab.getBoundingClientRect().right <= window.innerWidth);
+      const portrait = matchMedia("(max-width:899px) and (orientation:portrait)").matches; // v0.4.99 : en portrait, icônes seules (nom masqué visuellement)
+      const navOk = lab && lab.textContent.trim() === "Cours" && (portrait ? lab.getBoundingClientRect().width <= 1 : lab.getBoundingClientRect().width > 1 && (!narrow || lab.getBoundingClientRect().right <= window.innerWidth));
       const fig = document.getElementById("fig-svg_frise_chronologique"); const card = document.querySelector("#app-main .grid-2");
       const figOk = fig && card && Math.abs(fig.getBoundingClientRect().width - card.getBoundingClientRect().width) <= 2 && fig.querySelector(".svg-stage.wide");
       const btn = document.querySelector("[data-train-sujet]");
@@ -11164,9 +11297,9 @@ function runSelfTests() {
       const root = document.documentElement, prev = root.getAttribute("data-theme"), out = {};
       for (const th of ["light", "dark"]) { root.setAttribute("data-theme", th); const cs = getComputedStyle(root); out[th] = ["--terracotta", "--bg-elevated", "--text"].map(v => cs.getPropertyValue(v).trim().toUpperCase()).join(" "); }
       if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev);
-      const b = document.createElement("button"); b.className = "btn btn-primary"; document.body.appendChild(b); const bg = getComputedStyle(b).backgroundColor, fg = getComputedStyle(b).color; b.remove();
+      const b = document.createElement("button"); b.className = "btn btn-primary"; document.body.appendChild(b); const bg = /radial-gradient/.test(getComputedStyle(b).backgroundImage) ? "dégradé" : getComputedStyle(b).backgroundColor, fg = getComputedStyle(b).color; b.remove(); // v0.4.98 : bouton principal en dégradé granuleux Aurore
       const terra = /#(C0623A|AD5530)|rgba?\((192, 98, 58|173, 85, 48)/i.test(Array.from(document.styleSheets).map(sh => { try { return Array.from(sh.cssRules).map(r => r.cssText).join(""); } catch (e) { return ""; } }).join(""));
-      return (out.light === "#85CED1 #FAF9F6 #14262A" && out.dark === "#85CED1 #1C1C1E #F5F5F7" && bg === "rgb(133, 206, 209)" && fg === "rgb(20, 38, 42)" && !terra) || JSON.stringify(out) + " " + bg + " " + fg + " terre cuite " + terra;
+      return (out.light === "#85CED1 #FAF9F6 #14262A" && out.dark === "#85CED1 #1C1C1E #F5F5F7" && bg === "dégradé" && /rgb\((20, 38, 42|255, 255, 255)\)/.test(fg) && !terra) || JSON.stringify(out) + " " + bg + " " + fg + " terre cuite " + terra;
     });
     t("P17.2 Lecteur à gemme : pierre du S3 sertie (halo, reflet, éclats), écrin de 6 pierres aux tailles différentes, semestres sans disquette non insérables", () => {
       trainingSession = null; navigateTo("accueil"); const m = document.getElementById("app-main");
@@ -11279,6 +11412,61 @@ function runSelfTests() {
       const applied = appState.settings.theme === "dark"; appState.settings.theme = prev; applyTheme(); saveState();
       closeModal();
       return (secs >= 6 && sws === 4 && theme && ascN && clean && applied) || [secs, sws, theme, ascN, clean, applied].join(" / ");
+    });
+    t("P18.11 Run : accueil en billet de métro (pastilles d'actes, trajet, relique en carte holo, record), compostage, record enregistré à la mort", () => {
+      const savedRun = appState.activeRun, savedReach = appState.bestRunReach; appState.activeRun = null; navigateTo("run");
+      const main = document.getElementById("app-main");
+      const route = (main.querySelector(".xt-route") || {}).textContent || "";
+      const grid = main.querySelectorAll(".xt-circ").length === 2 && !/[()]/.test(route) && /^[A-ZÉ][a-zé]{3}/.test(route) && !!main.querySelector("#xt-holo b").textContent, talons = main.querySelectorAll(".xt-talon[role='radio']").length >= 2;
+      const checked = main.querySelectorAll(".xt-talon[aria-checked='true']").length === 1, rec = !!main.querySelector(".xt-record") && main.querySelector(".xt-record").textContent.trim().length > 5;
+      const noTerre = !/Expédition archéologique|Choisis ta relique/.test(main.textContent);
+      main.querySelector("#xt-go").click(); const started = !!appState.activeRun && appState.activeRun.acte === 1;
+      if (appState.activeRun) { appState.activeRun.acte = 2; appState.activeRun.etape = 4; appState.activeRun.hp = 1; appState.activeRun.lastWrong = false; }
+      appState.bestRunReach = 0; if (appState.activeRun) applyRunDamage(appState.activeRun, false);
+      const reach = appState.bestRunReach === 24;
+      appState.activeRun = null; navigateTo("run"); const recTxt = (main.querySelector(".xt-record") || {}).textContent || "";
+      const recOk = appState.runsWon > 0 || /acte II, salle 4/.test(recTxt);
+      appState.activeRun = savedRun; appState.bestRunReach = savedReach; saveState(); navigateTo("accueil");
+      return (grid && talons && checked && rec && noTerre && started && reach && recOk) || [grid, talons, checked, rec, noTerre, started, reach, recOk].join(" / ");
+    });
+    t("P18.12 Boutons en dégradés granuleux : G1 principal, G2 révision, G3 Run ; sans contour noir en clair ; grain en ligne", () => {
+      const prevTh = document.documentElement.getAttribute("data-theme"), root = getComputedStyle(document.documentElement);
+      const noise = root.getPropertyValue("--gr-noise"), inline = /data:image\/svg\+xml/.test(noise) && !/https?:\/\/(?!www\.w3\.org)/.test(decodeURIComponent(noise));
+      document.documentElement.setAttribute("data-theme", "light"); navigateTo("accueil");
+      const res = document.getElementById("home-resume"), rs = res && getComputedStyle(res);
+      const g1 = !!rs && /radial-gradient/.test(rs.backgroundImage) && rs.borderTopWidth === "0px" && rs.color === "rgb(20, 38, 42)";
+      selectedSeanceId = COURS[0].id; navigateTo("cours"); const rv = document.getElementById("btn-test-seance");
+      const g2 = !!rv && /rgb\(227, 246, 246\)/.test(getComputedStyle(rv).backgroundImage);
+      const sv = appState.activeRun; appState.activeRun = null; navigateTo("run"); const go = document.getElementById("xt-go");
+      const g3 = !!go && /rgb\(252, 244, 198\)/.test(getComputedStyle(go).backgroundImage);
+      document.documentElement.setAttribute("data-theme", "dark"); const dk = !!go && getComputedStyle(go).color === "rgb(255, 255, 255)";
+      appState.activeRun = sv; if (prevTh) document.documentElement.setAttribute("data-theme", prevTh); else document.documentElement.removeAttribute("data-theme"); navigateTo("accueil");
+      return (inline && g1 && g2 && g3 && dk) || [inline, g1, g2, g3, dk].join(" / ");
+    });
+    t("P18.13 Classeur C1 en dégradés granuleux, disquettes en dégradé, trame T1 en grain (plus de Bayer)", () => {
+      selectedSeanceId = COURS[0].id; navigateTo("cours");
+      const tabs = [...document.querySelectorAll(".binder-tab")], tb = tabs[2] && getComputedStyle(tabs[2]).backgroundImage;
+      const tabsOk = !!tb && /linear-gradient/.test(tb) && /data:image\/svg/.test(tb) && SEANCE_TAB_STOPS.length === SEANCE_TAB_COLORS.length + 1;
+      const sheet = document.querySelector(".binder > .binder-sheet"), spine = !!sheet && /linear-gradient/.test(getComputedStyle(sheet).borderImageSource);
+      navigateTo("accueil"); const dk = document.getElementById("home-disk"), diskOk = !!dk && /linear-gradient/.test(getComputedStyle(dk).backgroundImage);
+      const grain = /^function grainTone/m.test(document.documentElement.innerHTML) || typeof grainTone === "function";
+      const noBayer = !/B = \[0, 8, 2, 10/.test(ditherTone.toString());
+      return (tabsOk && spine && diskOk && grain && noBayer) || [tabsOk, spine, diskOk, grain, noBayer].join(" / ");
+    });
+    t("P18.14 Accueil : la disquette joue le poussoir + reflet à chaque arrivée (pas en re-rendu), sous 400 ms", () => {
+      navigateTo("progres"); navigateTo("accueil"); const d1 = document.getElementById("home-disk"), on = !!d1 && d1.classList.contains("inserting");
+      renderAccueil(document.getElementById("app-main")); const d2 = document.getElementById("home-disk"), off = !!d2 && !d2.classList.contains("inserting");
+      const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join(""); } catch (e) { return ""; } }).join("");
+      const fast = /\.disk\.inserting\s*\{[^}]*380ms/.test(css) && /disk-sheen/.test(css);
+      return (on && off && fast) || [on, off, fast].join(" / ");
+    });
+    t("P18.15 Barre du bas : icônes seules en portrait sur téléphone, nom gardé pour les lecteurs d'écran", () => {
+      const css = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join(""); } catch (e) { return ""; } }).join("");
+      const rule = /orientation:\s*portrait[^{]*\{[^@]*\.nav-btn > span:not\(\.nav-icon\)\s*\{[^}]*clip/.test(css);
+      const names = [...document.querySelectorAll(".nav-btn")].every(b => b.textContent.trim().length >= 3);
+      const portrait = matchMedia("(max-width:899px) and (orientation:portrait)").matches;
+      const sp = document.querySelector(".nav-btn>span:not(.nav-icon)"), hidden = !portrait || (sp && sp.getBoundingClientRect().width <= 1);
+      return (rule && names && hidden) || [rule, names, hidden].join(" / ");
     });
     t("P13.3 Cours : classeur (anneaux, intercalaire par séance, flèches), lecture qui défile (sommaire, définition dépliée sous le mot), retour au classeur", () => {
       trainingSession = null; coursMode = "classeur"; navigateTo("cours"); const m = document.getElementById("app-main");
@@ -11793,7 +11981,8 @@ const ICONS = {
   lamp: '<path d="M3 13c3 2 9 2 13 0l4-3h-4c-1-2-4-2-6-1M8 9c0-2 1-3 1-5M7 17h8M9 17v3h4v-3"/>',
   pin: '<path d="M9 3h6l-1 6 3 3H7l3-3-1-6zM12 12v9"/>',
   alert: '<path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.01"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>'
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>'
 };
 function svgIcon(name, cls) {
   return `<svg class="ico${cls ? " " + cls : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ""}</svg>`;

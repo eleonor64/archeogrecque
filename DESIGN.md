@@ -67,6 +67,10 @@ Agora a déjà ses antidotes, à garder : coins de 2 px, ombres nettes décalée
 
 **Fond noir complet #000000**, comme Twitter/X, TikTok, YouTube et Livres d'Apple que tu utilises tous les jours (choix du 2026-12-09, contre le conseil « pas de noir pur » des articles). La profondeur vient des surfaces gris Apple (#1C1C1E, #2C2C2E), le texte est #F5F5F7 et le secondaire #98989F. Les ombres papier décalées deviennent gris foncé #3A3A3C, sinon elles disparaissent sur le noir. L'aqua reste pleine sur le noir, avec du texte noir posé dessus.
 
+**Dégradés granuleux (2026-12-10).** Pas de marbre ni de dégradé en fond, ni dans l'appli ni au lancement (essayé en v0.4.98, retiré à la demande). Les dégradés granuleux de la famille M1b vont sur les boutons d'interface (v0.4.98), une famille par rôle : **Aurore** (pêche → Very Peri) pour les actions principales, **Lagune** (Aqua → lavande) pour la révision, Entraîner et les interrupteurs, **Braise** (Illuminating → pêche → rose) pour le Run. Sombre : saturé, texte blanc avec une légère ombre. Clair : pastel, texte encre, **sans contour noir** (ombre décalée seule). Les boutons secondaires restent sobres.
+
+**Classeur C1 et disquettes (v0.4.99).** Intercalaires : une seule coulée Aqua → Very Peri → rose → pêche → Illuminating, chaque intercalaire en prend une tranche, avec du grain ; le tampon de la fiche et la marge suivent leur intercalaire. Numéro en encre ou en blanc selon la teinte du milieu (≥ 4,5:1). Disquettes : un dégradé granuleux par cours, étiquette blanche simple. **Trames T1** : grain fin sur un dégradé doux, plus de tramage pixel (Bayer) ni de demi-teinte à points.
+
 ### Chaque état se dessine
 
 Bouton et champ : normal, survol, appuyé (enfoncé de 2 px), focus (contour visible au clavier), désactivé. En général, c'est la même couleur une marche plus claire ou plus foncée.
@@ -156,8 +160,13 @@ Règles : rien qu'on attend ne dure plus de 400 ms ; **ressorts** pour ce que le
 | Gros chiffres (cartes à revoir, séances, % maîtrisé, 4 tuiles des Stats) | donner envie | comptent de 0 à leur valeur en gardant l'unité (« 12 j »), +40 ms entre tuiles | 380 ms · décélération | chiffre fixe |
 | Boîtes de Leitner, barres d'activité | lire une quantité | chaque barre pousse depuis sa base, de gauche à droite (+40 ms ; +15 ms pour les jours) | 320 ms · ressort / 300 ms · décélération | barres déjà hautes |
 | Vignettes de modes, succès, reliques, tuiles | montrer qu'il y a des objets à prendre | éclosion 0,85 → 1 en série (+30 ms) | 240 ms · ressort | grille posée |
-| Classeur : changer de séance | feuilleter un vrai classeur | la page tourne autour des anneaux : séance suivante, l'ancienne feuille se soulève et part vers la gauche (0 → −100°, elle s'assombrit) ; séance précédente, la feuille revient de la gauche et se rabat ; l'intercalaire choisi avance d'un cran | 360 ms · courbe en S · intercalaire 200 ms · ressort | feuille remplacée d'un coup |
+| Classeur : changer de séance | feuilleter un vrai classeur | la page tourne autour des anneaux : séance suivante, l'ancienne feuille se soulève et part vers la gauche (0 → −100°, elle s'assombrit) ; séance précédente, la feuille revient de la gauche et se rabat ; intercalaires immobiles, page rognée au bord de la feuille (v0.4.95) | 360 ms · courbe en S · intercalaire 200 ms · ressort | feuille remplacée d'un coup |
 | Stats : badge de rang | objet suspendu à un cordon | le badge se balance depuis le haut (−4° → −1°, sans sortir des marges) et se stabilise | 400 ms · ressort | badge posé |
 | Barres de progression (séance, XP du rang) | relier le % à la barre | remplissage depuis 0 | 400 ms · décélération, +160 ms | barre déjà pleine |
+| Accueil : disquette (D3 + reflet, v0.4.99) | une disquette qu'on enfonce dans le lecteur | à chaque arrivée sur l'accueil, la disquette ressort d'un cran (−12 px) puis le lecteur l'avale (+4 px, retour à 0) ; un reflet blanc balaie le plastique en dégradé ; la diode clignote deux fois | 380 ms · ressort · reflet 360 ms à +120 ms · diode 120 ms × 2 à +320 ms | disquette posée, sans reflet |
+| Run : billet de métro (arrivée) | un ticket qu'on pose sur la table | le carton arrive en pivotant (−10° → −2°, monte de 24 px) ; les pastilles I et III éclosent (+200 / +300 ms) ; la carte holo de la relique vient se coller de droite (16° → 5°) | 320 ms · ressort · pastilles 220 ms · carte 300 ms à +240 ms | billet posé |
+| Run : choix de la relique | changer de carte | le talon choisi se soulève de 3 px ; la carte holo se rabat sur le billet avec la nouvelle relique (−4°, −10 px, 0,92 → 1) | 160 ms · ressort / 260 ms · ressort | changement immédiat |
+| Run : composter et partir | poinçonner un ticket | une perforation ronde apparaît sur le carton (0 → 1) et la carte holo se soulève (9°), puis la carte de l'acte arrive | 220 ms · ressort + 260 ms à +100 ms (total 360 ms) | départ immédiat |
+| Run : ligne du record | rappeler le défi | rien : la ligne est posée avec les cases, sans animation à elle | — | — |
 
 Le lancement est la seule séquence au-delà de 400 ms : rien ne l'attend (l'appli se charge dessous) et un toucher la passe.
